@@ -1,4 +1,5 @@
 // Main application initialization
+import { bus } from './event-bus.js';
 import {
   gameState,
   updatePlayer,
