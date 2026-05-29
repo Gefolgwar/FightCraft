@@ -8,14 +8,12 @@ import {
   STATIC_MONSTER_KEY,
   recalculateStats,
 } from "./gameState.js";
+import { saveGame, loadGame, initSaveSystem, restoreBigInts } from "../player/save-load.js";
 import { ITEMS_DB, MONSTER_LIBRARY, CITY_ANCHORS } from "../gameplay/data.js";
 import {
   initFirebase,
-  savePlayerToCloud,
-  loadPlayerFromCloud,
   getCurrentUser,
   subscribeToPlayersRTDB,
-  saveCharacter,
   getCharacter,
   logout,
   subscribeToSpawnedObjects,
@@ -550,18 +548,7 @@ async function init() {
     }, 1000);
   });
 
-  // Save Logic Optimization: Remove 60s timer and use debounced events
-  let saveTimeout = null;
-  window.triggerSave = (immediate = false) => {
-    if (immediate) {
-      saveGame();
-      return;
-    }
-    if (saveTimeout) clearTimeout(saveTimeout);
-    saveTimeout = setTimeout(() => {
-      saveGame();
-    }, 5000); // Wait 5s after last change before saving
-  };
+  initSaveSystem();
 
   // Show multiplayer panel
   const mpPanel = document.getElementById("multiplayer-panel");
@@ -985,60 +972,10 @@ function updateRegeneration() {
 }
 
 // ==================== SAVE/LOAD ====================
-export async function saveGame() {
-  if (window._isSwitching) return;
-  const now = Date.now();
-  Object.keys(gameState.inactiveMonsters).forEach((id) => {
-    if (gameState.inactiveMonsters[id] < now)
-      delete gameState.inactiveMonsters[id];
-  });
-
-  const data = JSON.parse(
-    JSON.stringify({
-      ...gameState,
-      combat: null,
-      player: {
-        ...gameState.player,
-        xp: gameState.player.xp.toString(),
-        xpToNext: gameState.player.xpToNext.toString(),
-      },
-    }),
-  );
-
-  const isTestMode =
-    !!(window._controllingPlayer && window._controllingPlayer.id) ||
-    gameState.isTestPlayer === true ||
-    gameState.player?.isTestPlayer === true;
-
-  if (isTestMode) {
-    const testCharId =
-      (window._controllingPlayer && window._controllingPlayer.id) ||
-      (gameState.id && gameState.id !== window._currentCharacterId
-        ? gameState.id
-        : null);
-
-    if (window._currentUserId && testCharId) {
-      saveCharacter(window._currentUserId, testCharId, data);
-    }
-  } else {
-    localStorage.setItem("fightcraft_v3", JSON.stringify(data));
-    if (window._currentUserId && window._currentCharacterId) {
-      saveCharacter(window._currentUserId, window._currentCharacterId, data);
-    }
-  }
-}
-
-export async function loadGame() {
-  const cloudData = await loadPlayerFromCloud();
-  if (cloudData) return cloudData;
-  const localSaved = localStorage.getItem("fightcraft_v3");
-  return localSaved ? JSON.parse(localSaved) : null;
-}
+// Extracted to ../player/save-load.js — re-exported below for backward compatibility
+export { saveGame, loadGame };
 
 // resetGame is defined as window.resetGame below (avoiding duplicate)
-
-// ==================== STATS ====================
-// getPlayerStats removed and centralized in gameState.js
 
 // ==================== QUEST PROGRESS ====================
 export function updateQuestProgress() {
