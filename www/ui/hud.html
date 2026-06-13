@@ -1,0 +1,204 @@
+<!-- Top HUD -->
+<div class="absolute top-0 left-0 right-0 z-[1000] p-3">
+    <div class="menu-panel rounded-xl p-4 max-w-md mx-auto">
+        <div class="flex items-center gap-3">
+            <div
+                class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center text-lg font-bold border-2 border-purple-400">
+                <span id="player-level">1</span>
+            </div>
+            <div class="flex-1 space-y-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-red-400 w-8">HP</span>
+                    <div class="flex-1 h-4 bg-gray-800 rounded overflow-hidden relative">
+                        <div class="hp-bar stat-bar" id="player-hp" style="width: 100%"></div>
+                        <span class="regen-indicator text-green-400" id="regen-indicator">+</span>
+                    </div>
+                    <span class="text-xs w-20 text-right" id="player-hp-text">100/100</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-yellow-400 w-8">XP</span>
+                    <div class="flex-1 h-2 bg-gray-800 rounded overflow-hidden">
+                        <div class="xp-bar stat-bar" id="player-xp" style="width: 0%"></div>
+                    </div>
+                    <span class="text-xs w-20 text-right" id="player-xp-text">0/500</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="flex-1 text-xs text-yellow-300">
+                        💰 <span id="player-gold">0</span>
+                        <span class="text-green-400 ml-2" title="Storage">📦 <span
+                                id="player-storage-gold">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- District Status HUD -->
+<div id="district-hud" class="absolute top-[115px] left-0 right-0 z-[950] hidden flex justify-center">
+    <div
+        class="bg-black/80 backdrop-blur border border-purple-500/50 rounded-b-xl px-4 py-3 flex items-center gap-4 text-xs shadow-lg">
+        <div class="flex items-center gap-1">
+            <span class="text-gray-400">📍 District</span>
+            <span class="font-bold text-white" id="district-name">Unknown</span>
+        </div>
+        <div class="w-[1px] h-4 bg-gray-600"></div>
+        <div class="flex items-center gap-1">
+            <span class="text-yellow-500">👑</span>
+            <span class="font-bold text-yellow-200" id="district-king">No King</span>
+        </div>
+        <div class="w-[1px] h-4 bg-gray-600"></div>
+        <!-- Added Tax Field -->
+        <div class="flex items-center gap-1">
+            <span class="text-gray-400">Tax:</span>
+            <span class="font-bold text-white" id="district-tax">5%</span>
+        </div>
+        <div class="w-[1px] h-4 bg-gray-600"></div>
+        <div id="district-status" class="text-xs text-green-400">🛡️ Secure</div>
+    </div>
+</div>
+
+<!-- Income Ticker (Hidden by default, shown when occupying castles) -->
+<div id="income-tracker"
+    class="hidden absolute top-[130px] left-1/2 -translate-x-1/2 z-[1001] w-52 bg-slate-900/80 backdrop-blur-md rounded-xl border border-yellow-600/50 p-2 flex items-center gap-3 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+    <div
+        class="w-10 h-10 rounded-lg bg-yellow-600/20 flex items-center justify-center text-xl shadow-inner border border-yellow-500/30">
+        💰</div>
+    <div class="flex-1">
+        <div class="flex justify-between text-[10px] uppercase font-bold tracking-tight">
+            <span class="text-yellow-500" id="income-amount">+0 Gold</span>
+            <span class="text-gray-400" id="income-timer">--:--</span>
+        </div>
+        <div class="h-2 bg-black/40 rounded-full overflow-hidden mt-1 border border-white/5">
+            <div id="income-progress"
+                class="h-full bg-gradient-to-r from-yellow-600 to-yellow-400 transition-all duration-1000 shadow-[0_0_10px_rgba(234,179,8,0.5)]"
+                style="width: 0%"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Menu Bar -->
+<div class="absolute bottom-0 left-0 right-0 z-[1000] p-3">
+    <div class="menu-panel rounded-xl p-2 max-w-md mx-auto">
+        <div class="flex justify-around">
+            <button onclick="openMenu('character')"
+                class="flex flex-col items-center p-2 hover:bg-purple-900/50 rounded-lg transition">
+                <span class="text-2xl">👤</span>
+                <span class="text-xs mt-1">Hero</span>
+            </button>
+            <button onclick="openMenu('inventory')"
+                class="flex flex-col items-center p-2 hover:bg-purple-900/50 rounded-lg transition">
+                <span class="text-2xl">🎒</span>
+                <span class="text-xs mt-1">Inventory</span>
+            </button>
+            <button onclick="centerOnPlayer()"
+                class="flex flex-col items-center p-3 bg-purple-600 hover:bg-purple-500 rounded-full -mt-6 shadow-lg transition">
+                <span class="text-2xl">📍</span>
+            </button>
+            <button onclick="openMenu('quests')"
+                class="flex flex-col items-center p-2 hover:bg-purple-900/50 rounded-lg transition">
+                <span class="text-2xl">📜</span>
+                <span class="text-xs mt-1">Quests</span>
+            </button>
+            <button onclick="openMenu('statistics')"
+                class="flex flex-col items-center p-2 hover:bg-purple-900/50 rounded-lg transition">
+                <span class="text-2xl">🏆</span>
+                <span class="text-xs mt-1">Stats</span>
+            </button>
+            <button onclick="openMenu('settings')"
+                class="flex flex-col items-center p-2 hover:bg-purple-900/50 rounded-lg transition">
+                <span class="text-2xl">⚙️</span>
+                <span class="text-xs mt-1">Menu</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Event Log Button -->
+<button onclick="toggleEventLog()" id="event-log-btn"
+    class="absolute bottom-24 right-3 z-[1001] p-3 bg-purple-600 hover:bg-purple-500 rounded-full shadow-lg">
+    <span class="text-2xl">📋</span>
+</button>
+
+<!-- District Toggle FAB -->
+<button onclick="toggleDistrictVisibility()" id="district-toggle-btn"
+    class="absolute top-[180px] right-3 z-[1001] w-12 h-12 backdrop-blur border border-purple-500/50 rounded-full flex items-center justify-center shadow-lg transition-all hover:bg-black/80 bg-black/60">
+    <span class="text-2xl" id="district-toggle-icon">🗺️</span>
+</button>
+
+<!-- Debug Console Button (Admin only) -->
+<button onclick="toggleDebugConsole()" id="debug-console-btn"
+    class="absolute bottom-40 right-3 z-[1001] p-3 bg-slate-700 hover:bg-slate-600 rounded-full shadow-lg hidden">
+    <span class="text-2xl">💻</span>
+</button>
+
+<!-- Event Log Panel -->
+<div id="event-log-panel"
+    class="absolute bottom-[196px] right-3 z-[1002] hidden w-80 max-h-96 menu-panel rounded-xl overflow-hidden flex flex-col">
+    <div class="p-3 border-b border-purple-900/50 flex justify-between items-center">
+        <h3 class="font-bold text-purple-300">📋 Event Log</h3>
+        <div class="flex gap-2">
+            <button onclick="clearEventLog()"
+                class="text-xs px-2 py-1 bg-red-600 hover:bg-red-500 rounded">Clear</button>
+            <button onclick="toggleEventLog()" class="text-lg hover:text-purple-400">✕</button>
+        </div>
+    </div>
+    <div id="event-log-content" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm"></div>
+</div>
+
+<!-- Debug Console Panel -->
+<div id="debug-console-panel"
+    class="absolute bottom-40 right-3 z-[1002] hidden w-80 max-h-96 bg-black/90 border border-slate-700 rounded-xl shadow-2xl overflow-hidden flex flex-col backdrop-blur-md">
+    <div class="p-3 border-b border-slate-700 flex justify-between items-center bg-slate-800/50">
+        <h3 class="font-bold text-green-400 font-mono text-sm">💻 System Console</h3>
+        <div class="flex gap-2">
+            <button onclick="clearDebugConsole()"
+                class="text-[10px] px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded text-gray-300 border border-slate-600">Clear</button>
+            <button onclick="toggleDebugConsole()" class="text-gray-400 hover:text-white">✕</button>
+        </div>
+    </div>
+    <div id="debug-console-content" class="flex-1 overflow-y-auto p-2 font-mono text-[10px] space-y-1">
+        <div class="text-gray-500 italic">-- System console initialized --</div>
+    </div>
+</div>
+
+<!-- Notifications -->
+<div id="notifications" class="absolute top-24 right-3 z-[1001] space-y-2 max-w-xs"></div>
+
+<!-- Debug Panel with Coordinates -->
+<div id="debug-panel" class="debug-panel hidden" style="display:none !important;">
+    <div class="mb-1">
+        <span class="text-gray-500">lat:</span>
+        <span id="debug-lat" class="text-green-400">50.4501</span>
+    </div>
+    <div class="mb-1">
+        <span class="text-gray-500">lng:</span>
+        <span id="debug-lng" class="text-green-400">30.5234</span>
+    </div>
+    <div class="mb-1">
+        <span class="text-gray-500">🏙️</span>
+        <span id="debug-city" class="text-cyan-400">-</span>
+    </div>
+    <div class="mb-2">
+        <span class="text-gray-500">🏃</span>
+        <span id="debug-speed" class="text-yellow-400">1x</span>
+    </div>
+    <hr class="border-gray-600 my-2">
+    <input type="text" id="teleport-lat-old" placeholder="lat" class="mb-1">
+    <input type="text" id="teleport-lng-old" placeholder="lng" class="mb-1">
+    <button onclick="teleportToCoords()">📍 Teleport</button>
+</div>
+
+<!-- Speed Control -->
+<div id="speed-control" class="speed-control hidden" style="display:none !important;">
+    <div class="flex gap-1">
+        <button onclick="setMoveSpeed(0.5)" class="speed-btn" data-speed="0.5">0.5x</button>
+        <button onclick="setMoveSpeed(1)" class="speed-btn active" data-speed="1">1x</button>
+        <button onclick="setMoveSpeed(2)" class="speed-btn" data-speed="2">2x</button>
+        <button onclick="setMoveSpeed(5)" class="speed-btn" data-speed="5">5x</button>
+    </div>
+</div>
+
+<div id="joystick-container" class="joystick-container hidden">
+    <div id="joystick-knob" class="joystick-knob"></div>
+</div>

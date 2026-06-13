@@ -1,5 +1,5 @@
-﻿import { getUsageStatsFC, clearUsageStatsFC, isAdmin, initFirebase } from './firebase-service.js';
-import { AdminBundler } from '../maintenance/admin-bundler.js?v=debug_b7';
+import { getUsageStatsFC, clearUsageStatsFC, isAdmin, initFirebase } from './firebase-service.js';
+import { AdminBundler } from '../admin/admin-bundler.js?v=debug_b7';
 
 let chart = null;
 let currentSort = { column: 'timestamp', direction: 'desc' };

@@ -3,6 +3,8 @@ import { gameState } from '../player/index.js';
 import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
 import { updateCombatPlayerEquipment, updateCombatUI } from './combat-ui.js';
 import { closeVictory, victory, defeat } from './combat-resolution.js';
+import { bus } from '../core/event-bus.js';
+
 
 // ==================== COMBAT STATE ====================
 let selectedAttackZone = null;
@@ -112,6 +114,8 @@ export function startCombat(monster, isStatic = false) {
     document.querySelectorAll('.enemy-zone').forEach(z => z.classList.remove('selected-attack'));
     document.querySelectorAll('.defense-btn').forEach(b => b.classList.remove('selected-defense'));
     document.getElementById('attack-btn').disabled = true;
+
+    bus.emit('combat:started', { monster: combatMonster, isStatic });
 }
 
 

@@ -31,7 +31,7 @@
         <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
         <!-- H3 -->
         <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
-        <script type="module" src="../components/admin-header.js"></script>
+        <script type="module" src="../admin/components/admin-header.js"></script>
     </head>
 
     <body
@@ -634,12 +634,12 @@
             } from "../firebase/firebase-service.js";
             import { CITY_ANCHORS } from "../gameplay/data.js";
             import { OverpassService } from "./overpass-service.js";
-            import { generateCitadelsAndZones } from "../maintenance/admin-citadel-generator.js";
+            import { generateCitadelsAndZones } from "../admin/admin-citadel-generator.js";
             import {
                 regenerateCityTerritory,
                 getTerritoryZones,
             } from "./territory-service.js";
-            import { BulkActions } from "../maintenance/template-bulk-actions.js";
+            import { BulkActions } from "../admin/template-bulk-actions.js";
             import { computeSnapshotStats } from "../gameplay/snapshot-stats.js";
 
             let map;
@@ -3273,6 +3273,6 @@
                 window.generateProceduralWorld();
             };
         </script>
-        <script type="module" src="../maintenance/admin-world.js"></script>
+        <script type="module" src="../admin/admin-world.js"></script>
     </body>
 </html>

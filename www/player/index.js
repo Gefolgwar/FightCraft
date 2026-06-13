@@ -8,7 +8,7 @@ export {
     STATIC_MONSTER_KEY,
 } from './game-state.js';
 
-export { recalculateStats } from './stats.js';
+export { recalculateStats, addXP } from './stats.js';
 
 export {
     updateEquipment,

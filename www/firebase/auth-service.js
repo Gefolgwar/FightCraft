@@ -23,7 +23,7 @@ export function isModerator() {
 export async function logout() {
   try {
     await signOut(auth);
-    window.location.href = "../auth-ui/login.html";
+    window.location.href = "../auth/login.html";
   } catch (error) {
     console.error("Logout error:", error);
   }

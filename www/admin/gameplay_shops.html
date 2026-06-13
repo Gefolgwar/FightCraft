@@ -3,21 +3,21 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Admin: Monster Generation</title>
+        <title>Admin: Shop Generation</title>
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <link rel="stylesheet" href="../css/style.css" />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
         />
-        <script type="module" src="../components/admin-header.js"></script>
+        <script type="module" src="./components/admin-header.js"></script>
     </head>
 
     <body
         class="bg-gray-900 text-white font-sans h-screen flex flex-col overflow-hidden"
     >
         <!-- Header -->
-        <admin-header current-page="monsters"></admin-header>
+        <admin-header current-page="shops"></admin-header>
 
         <!-- Main Layout -->
         <div class="flex flex-1 overflow-hidden relative">
@@ -28,12 +28,12 @@
                 <div
                     class="p-3 border-b border-gray-700 flex justify-between items-center bg-gray-800"
                 >
-                    <h2 class="font-bold text-gray-300">Templates</h2>
+                    <h2 class="font-bold text-gray-300">Shop Templates</h2>
                     <div class="flex gap-1">
                         <button
                             onclick="
                                 window
-                                    .createDefaultMonsterTemplates?.()
+                                    .createDefaultShopTemplates?.()
                                     .then(() => window.location.reload())
                             "
                             class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded text-xs text-gray-400"
@@ -54,7 +54,7 @@
                         type="text"
                         id="template-search"
                         placeholder="Search templates..."
-                        class="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-sm text-gray-300 focus:outline-none focus:border-purple-500"
+                        class="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-sm text-gray-300 focus:outline-none focus:border-blue-500"
                     />
                 </div>
                 <div
@@ -68,7 +68,7 @@
                 </div>
             </aside>
 
-            <!-- Main Content: Generation Dashboard -->
+            <!-- Main Content: Configuration Dashboard -->
             <main
                 class="flex-1 flex flex-col p-6 overflow-y-auto bg-gray-900"
                 id="main-content"
@@ -78,15 +78,15 @@
 
                 <!-- Content (Hidden until verified) -->
                 <div id="admin-panel" class="hidden flex-1 flex flex-col gap-6">
-                    <!-- Monster Config Management -->
+                    <!-- Shop Config Management -->
                     <div id="tab-snapshot" class="tab-content">
                         <div
                             class="bg-gray-800 rounded-xl p-5 border border-gray-700 shadow-lg"
                         >
                             <h2
-                                class="text-lg font-bold text-purple-300 mb-4 flex items-center"
+                                class="text-lg font-bold text-blue-300 mb-4 flex items-center"
                             >
-                                <i class="fas fa-skull mr-2"></i> Monster
+                                <i class="fas fa-store mr-2"></i> Shop
                                 Configuration
                             </h2>
 
@@ -124,7 +124,7 @@
                                         </button>
                                     </div>
                                     <div class="text-[10px] text-gray-500 mt-1">
-                                        Select a snapshot to load monster config
+                                        Select a snapshot to load shop config
                                     </div>
                                 </div>
 
@@ -228,15 +228,15 @@
                                     </div>
                                 </div>
                                 <div
-                                    class="mt-2 flex justify-between items-center text-[10px] bg-purple-900/20 px-2 py-1 rounded border border-purple-800/30"
+                                    class="mt-2 flex justify-between items-center text-[10px] bg-blue-900/20 px-2 py-1 rounded border border-blue-800/30"
                                 >
                                     <span
-                                        class="text-purple-400 font-bold uppercase"
+                                        class="text-blue-400 font-bold uppercase"
                                         >📊 Total Objects</span
                                     >
                                     <span
                                         id="stat-total"
-                                        class="text-purple-300 font-mono font-bold"
+                                        class="text-blue-300 font-mono font-bold"
                                         >0</span
                                     >
                                 </div>
@@ -289,8 +289,8 @@
                                                 colspan="7"
                                                 class="p-4 text-center text-gray-500 italic"
                                             >
-                                                Select a snapshot to load
-                                                monster configuration
+                                                Select a snapshot to load shop
+                                                configuration
                                             </td>
                                         </tr>
                                     </tbody>
@@ -321,7 +321,7 @@
                             class="bg-gray-800 rounded-xl p-5 border border-gray-700 shadow-lg flex-1 mt-4"
                         >
                             <div class="flex justify-between items-center mb-4">
-                                <h2 class="text-lg font-bold text-purple-300">
+                                <h2 class="text-lg font-bold text-blue-300">
                                     <i class="fas fa-database mr-2"></i>
                                     Operation Log
                                 </h2>
@@ -350,18 +350,20 @@
                 </div>
             </main>
         </div>
+
+        <!-- Template Modal -->
         <div
             id="template-modal"
             class="fixed inset-0 z-[100] bg-black/80 hidden flex items-center justify-center p-4"
         >
             <div
-                class="bg-gray-800 rounded-xl w-full max-w-2xl shadow-2xl border border-gray-600 flex flex-col max-h-[90vh]"
+                class="bg-gray-800 rounded-xl w-full max-w-lg shadow-2xl border border-gray-600 flex flex-col max-h-[90vh]"
             >
                 <div
                     class="p-4 border-b border-gray-700 flex justify-between items-center"
                 >
                     <h3 class="text-lg font-bold text-white">
-                        <i class="fas fa-edit text-purple-400 mr-2"></i>Edit
+                        <i class="fas fa-edit text-blue-400 mr-2"></i>Edit Shop
                         Template
                     </h3>
                     <button
@@ -376,116 +378,43 @@
                     <input type="hidden" id="tpl-id" />
 
                     <!-- Basic Info -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="label-text">Name</label>
-                            <input
-                                type="text"
-                                id="tpl-name"
-                                class="input-field"
-                                placeholder="e.g. Goblin Warrior"
-                            />
-                        </div>
-                        <div>
-                            <label class="label-text">Icon (Emoji/URL)</label>
-                            <input
-                                type="text"
-                                id="tpl-icon"
-                                class="input-field"
-                                placeholder="👹"
-                            />
-                        </div>
-                    </div>
-
-                    <!-- Stats -->
-                    <h4 class="text-sm font-bold text-purple-300 mt-2">
-                        Base Stats
-                    </h4>
-                    <div class="grid grid-cols-4 gap-3">
-                        <div>
-                            <label class="label-text">Base HP</label>
-                            <input
-                                type="number"
-                                id="tpl-hp"
-                                class="input-field"
-                                value="100"
-                            />
-                        </div>
-                        <div>
-                            <label class="label-text">Damage</label>
-                            <input
-                                type="number"
-                                id="tpl-dmg"
-                                class="input-field"
-                                value="10"
-                            />
-                        </div>
-                        <div>
-                            <label class="label-text">Defense</label>
-                            <input
-                                type="number"
-                                id="tpl-def"
-                                class="input-field"
-                                value="0"
-                            />
-                        </div>
-                        <div>
-                            <label class="label-text">XP Reward</label>
-                            <input
-                                type="number"
-                                id="tpl-xp"
-                                class="input-field"
-                                value="50"
-                            />
-                        </div>
-                    </div>
-
-                    <!-- Generation Rules -->
-                    <h4 class="text-sm font-bold text-purple-300 mt-2">
-                        Generation Rules
-                    </h4>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="label-text">Default Weight %</label>
-                            <input
-                                type="number"
-                                id="tpl-weight"
-                                class="input-field"
-                                value="10"
-                                min="0"
-                                max="100"
-                            />
-                        </div>
-                        <div>
-                            <label class="label-text">Biome / Tag</label>
-                            <select
-                                id="tpl-tag"
-                                class="input-field bg-gray-900 text-white"
-                            >
-                                <option value="generic">
-                                    Generic (Anywhere)
-                                </option>
-                                <option value="park">Nature/Park</option>
-                                <option value="water">Waterfront</option>
-                                <option value="city">Urban Center</option>
-                                <option value="dungeon">
-                                    Dungeon/Historic
-                                </option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Loot Drop (Visual only for now) -->
                     <div>
-                        <label class="label-text"
-                            >Loots (Comma separated IDs)</label
-                        >
+                        <label class="label-text">Shop Name</label>
                         <input
                             type="text"
-                            id="tpl-loot"
+                            id="tpl-name"
                             class="input-field"
-                            placeholder="potion_small, gold_coin_small"
+                            placeholder="e.g. Alchemist"
                         />
+                    </div>
+                    <div>
+                        <label class="label-text">Icon</label>
+                        <input
+                            type="text"
+                            id="tpl-icon"
+                            class="input-field"
+                            placeholder="⚗️"
+                        />
+                    </div>
+                    <div>
+                        <label class="label-text">OSM Tag Match</label>
+                        <input
+                            type="text"
+                            id="tpl-osm"
+                            class="input-field"
+                            placeholder="amenity=pharmacy"
+                        />
+                        <p class="text-[10px] text-gray-500 mt-1">
+                            Key=Value pair to match from OpenStreetMap
+                        </p>
+                    </div>
+                    <div>
+                        <label class="label-text">Inventory (JSON Array)</label>
+                        <textarea
+                            id="tpl-inventory"
+                            class="input-field h-24 font-mono text-xs"
+                            placeholder='[{"id":"potion_hp","price":50}]'
+                        ></textarea>
                     </div>
                 </div>
 
@@ -538,11 +467,11 @@
 
             .input-field:focus {
                 outline: none;
-                border-color: #8b5cf6;
+                border-color: #3b82f6;
             }
         </style>
 
         <!-- Scripts -->
-        <script type="module" src="../maintenance/admin-monsters.js"></script>
+        <script type="module" src="./admin-shops.js"></script>
     </body>
 </html>

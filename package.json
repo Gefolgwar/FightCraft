@@ -4,10 +4,10 @@
   "description": "Geolocation RPG game - explore the world, fight monsters!",
   "main": "index.js",
   "scripts": {
-    "test": "npx vitest run --config tests/vitest.config.js",
-    "test:watch": "npx vitest --config tests/vitest.config.js",
-    "test:ui": "npx vitest --ui --config tests/vitest.config.js",
-    "test:coverage": "npx vitest run --coverage --config tests/vitest.config.js",
+    "test": "npx vitest run --config scripts/tests/vitest/vitest.config.js",
+    "test:watch": "npx vitest --config scripts/tests/vitest/vitest.config.js",
+    "test:ui": "npx vitest --ui --config scripts/tests/vitest/vitest.config.js",
+    "test:coverage": "npx vitest run --coverage --config scripts/tests/vitest/vitest.config.js",
     "start": "npx http-server ./ -p 8080 -c1",
     "build": "echo 'No build needed' && exit 0",
     "cap:init": "cap init FightCraft com.fightcraft.game --web-dir www",
@@ -40,6 +40,6 @@
   "devDependencies": {
     "@capacitor/cli": "^5.7.0",
     "happy-dom": "^20.9.0",
-    "vitest": "^4.1.4"
+    "vitest": "^3.2.6"
   }
 }

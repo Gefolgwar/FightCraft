@@ -1,8 +1,9 @@
 // Combat Resolution -- victory, defeat, flee, cleanup, arena boundary
-import { gameState, getStaticMonsters, recalculateStats, saveGame } from '../player/index.js';
+import { gameState, recalculateStats, updateSpawnedObject, getPlayerStats, setSelectedAttackZone, setSelectedDefenseZone } from '../core/gameState.js';
+import { renderStaticMonsters, updateHUD, addEventLog, showNotification, claimCastle, saveGame } from '../auth-ui/ui-controller.js';
+import { bus } from '../core/event-bus.js';
 import { ITEMS_DB, GRID_SETTINGS } from '../world/index.js';
-import { showNotification, addEventLog, updateHUD } from '../auth-ui/ui-controller.js';
-import { renderStaticMonsters, isInsideArena } from '../map/map.js';
+import { renderStaticMonsters, isInsideArena } from '../map/index.js';
 import { claimCastle, getCurrentUser, removeArenaRTDB, updatePlayerStatus, updateSpawnedObject } from '../firebase/firebase-service.js';
 import { setSelectedAttackZone, setSelectedDefenseZone } from './combat-engine.js';
 
@@ -119,6 +120,7 @@ export function victory() {
         saveGame();
     }
 
+    bus.emit('combat:ended', { result: 'victory', monster: m });
     gameState.combat = null;
     updateHUD();
 }
@@ -166,6 +168,7 @@ export function defeat() {
         }
     }
 
+    bus.emit('combat:ended', { result: 'defeat' });
     gameState.combat = null;
 }
 
@@ -209,6 +212,7 @@ export function fleeCombat() {
 
     document.getElementById('combat-screen').classList.add('hidden');
 
+    bus.emit('combat:ended', { result: 'flee' });
     gameState.combat = null;
     setSelectedAttackZone(null);
     setSelectedDefenseZone(null);
@@ -276,6 +280,7 @@ export function pvpDraw() {
     addEventLog(`🤝 PvP Draw! Both fighters fell simultaneously.`, 'warning');
     saveGame();
 
+    bus.emit('combat:ended', { result: 'draw' });
     gameState.combat = null;
     updateHUD();
 }

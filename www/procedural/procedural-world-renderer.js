@@ -7,8 +7,6 @@
 //   - Viewport deduplication: cache key avoids redundant regeneration
 
 import {
-  generateCitadelsForCity,
-
   generateObjectsForCell,
   getObjectsForViewport,
   calculateCityObjectCount,
@@ -17,6 +15,7 @@ import {
   combineSeed,
   getWorldSeed,
 } from "./procedural-engine-v2.js";
+import { generateCitadelsForCity } from "./procedural-v2-citadels.js";
 import { generateCitadelsInBoundary } from "./zone-engine.js";
 import { getViewportCells, H3_RES_CITADEL } from "./h3-spatial.js";
 

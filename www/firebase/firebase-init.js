@@ -111,7 +111,7 @@ export async function initFirebase() {
         console.warn(
           `⚠️ Auth check timed out after ${duration}s. Resolution: Force Login UI.`,
         );
-        window.location.href = "../auth-ui/login.html";
+        window.location.href = "../auth/login.html";
         resolve(false);
       }, 15000); // Increased to 15s for slow first-launch networks
 
@@ -218,7 +218,7 @@ export async function initFirebase() {
           console.log(
             `ℹ️ Firebase: No user detected in ${duration}s. Redirecting...`,
           );
-          window.location.href = "../auth-ui/login.html";
+          window.location.href = "../auth/login.html";
           resolve(false);
         }
       });

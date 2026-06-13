@@ -11,13 +11,13 @@
 //   5. Return zone objects with id, name, citadel, cells[]
 
 import {
-  generateCitadelsForCity,
   calculateCityObjectCount,
   mulberry32,
   getWorldSeed,
   combineSeed,
   pickWeightedTemplate,
 } from "./procedural-engine-v2.js";
+import { generateCitadelsForCity } from "./procedural-v2-citadels.js";
 
 // ── Constants ────────────────────────────────────────────────────
 const ZONE_H3_RESOLUTION = 7; // ~5 km² per cell, neighborhood-level

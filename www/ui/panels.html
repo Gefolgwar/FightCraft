@@ -1,0 +1,273 @@
+<!-- Quests Panel -->
+<div id="quests-panel" class="fixed inset-0 z-[2000] hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div
+        class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
+        <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
+            <h2 class="text-xl font-bold rpg-font text-purple-300">Quests <span id="header-info-quests"
+                    class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
+            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-3" id="quests-list">
+            <div class="bg-gray-800/50 rounded-lg p-3 border-l-4 border-yellow-500">
+                <h4 class="font-bold">🗡️ First Steps</h4>
+                <p class="text-sm text-gray-400 mt-1">Defeat 5 monsters</p>
+                <div class="flex items-center gap-2 mt-2">
+                    <div class="flex-1 h-2 bg-gray-700 rounded overflow-hidden">
+                        <div class="bg-yellow-500 h-full" id="quest-progress-1" style="width: 0%"></div>
+                    </div>
+                    <span class="text-xs" id="quest-count-1">0/5</span>
+                </div>
+                <p class="text-xs text-yellow-400 mt-2">🎁 Reward: 500 XP, 100 gold</p>
+            </div>
+            <div class="bg-gray-800/50 rounded-lg p-3 border-l-4 border-blue-500">
+                <h4 class="font-bold">📦 Collector</h4>
+                <p class="text-sm text-gray-400 mt-1">Collect 10 items</p>
+                <div class="flex items-center gap-2 mt-2">
+                    <div class="flex-1 h-2 bg-gray-700 rounded overflow-hidden">
+                        <div class="bg-blue-500 h-full" id="quest-progress-2" style="width: 0%"></div>
+                    </div>
+                    <span class="text-xs" id="quest-count-2">0/10</span>
+                </div>
+                <p class="text-xs text-blue-400 mt-2">🎁 Reward: Iron Sword</p>
+            </div>
+            <div class="bg-gray-800/50 rounded-lg p-3 border-l-4 border-purple-500">
+                <h4 class="font-bold">👑 Boss Slayer</h4>
+                <p class="text-sm text-gray-400 mt-1">Defeat 3 Unique monsters</p>
+                <div class="flex items-center gap-2 mt-2">
+                    <div class="flex-1 h-2 bg-gray-700 rounded overflow-hidden">
+                        <div class="bg-purple-500 h-full" id="quest-progress-3" style="width: 0%"></div>
+                    </div>
+                    <span class="text-xs" id="quest-count-3">0/3</span>
+                </div>
+                <p class="text-xs text-purple-400 mt-2">🎁 Reward: 2000 XP, Epic Potion</p>
+            </div>
+            <div class="bg-gray-800/50 rounded-lg p-3 border-l-4 border-green-500">
+                <h4 class="font-bold">🌍 Traveler</h4>
+                <p class="text-sm text-gray-400 mt-1">Walk 1000 meters</p>
+                <div class="flex items-center gap-2 mt-2">
+                    <div class="flex-1 h-2 bg-gray-700 rounded overflow-hidden">
+                        <div class="bg-green-500 h-full" id="quest-progress-4" style="width: 0%"></div>
+                    </div>
+                    <span class="text-xs" id="quest-count-4">0/1000m</span>
+                </div>
+                <p class="text-xs text-green-400 mt-2">🎁 Reward: Leather Boots</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Panel -->
+<div id="settings-panel" class="fixed inset-0 z-[2000] hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div
+        class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
+        <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
+            <h2 class="text-xl font-bold rpg-font text-purple-300">Settings <span id="header-info-settings"
+                    class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
+            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Sound -->
+            <div class="flex justify-between items-center">
+                <span>🔊 Sound</span>
+                <div onclick="toggleSetting('sound')" id="sound-toggle" class="toggle-btn on">
+                    <div class="knob"></div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="flex justify-between items-center">
+                <span>🔔 Notifications</span>
+                <div onclick="toggleSetting('notifications')" id="notifications-toggle" class="toggle-btn on">
+                    <div class="knob"></div>
+                </div>
+            </div>
+
+            <!-- Fog of War -->
+            <div class="flex justify-between items-center">
+                <span>🌫️ Fog of War</span>
+                <div onclick="toggleSetting('fog')" id="fog-toggle" class="toggle-btn on">
+                    <div class="knob"></div>
+                </div>
+            </div>
+
+            <!-- Vibration -->
+            <div class="flex justify-between items-center">
+                <span>📳 Vibration</span>
+                <div onclick="toggleSetting('vibration')" id="vibration-toggle" class="toggle-btn on">
+                    <div class="knob"></div>
+                </div>
+            </div>
+
+
+            <hr class="border-gray-700">
+
+            <!-- Admin Only Settings -->
+            <div id="admin-only-settings" class="hidden">
+                <!-- Debug Mode -->
+                <div class="flex justify-between items-center">
+                    <span>🔧 Debug Mode</span>
+                    <div onclick="toggleDebugMode()" id="debug-toggle" class="toggle-btn off">
+                        <div class="knob"></div>
+                    </div>
+                </div>
+
+                <div id="debug-options"
+                    class="hidden space-y-3 p-3 bg-gray-800/50 rounded-lg border border-red-900/50 mt-2">
+                    <p class="text-xs text-yellow-400">⚠️ Admin Tools</p>
+                    <button onclick="spawnTestMonsters()"
+                        class="w-full py-2 bg-green-700 hover:bg-green-600 rounded-lg text-sm">🧪 Regen
+                        Monsters</button>
+                    <button onclick="healPlayer()"
+                        class="w-full py-2 bg-red-700 hover:bg-red-600 rounded-lg text-sm">❤️ Full Heal</button>
+                    <button onclick="giveTestItems()"
+                        class="w-full py-2 bg-purple-700 hover:bg-purple-600 rounded-lg text-sm">🎁 Test
+                        Items</button>
+                    <button onclick="addTestXP()"
+                        class="w-full py-2 bg-yellow-700 hover:bg-yellow-600 rounded-lg text-sm">⭐ +1000 XP</button>
+                    <button onclick="addTestGold()"
+                        class="w-full py-2 bg-yellow-600 hover:bg-yellow-500 rounded-lg text-sm">💰 +500
+                        Gold</button>
+
+                    <div id="debug-advanced-admin"
+                        class="mt-4 pt-4 border-t border-gray-700 grid grid-cols-1 gap-2">
+                        <button onclick="window.open('../admin/gameplay_leveling.html', '_blank')"
+                            class="w-full py-2 bg-indigo-700 hover:bg-indigo-600 rounded-lg text-sm flex items-center justify-center gap-2">
+                            <i class="fas fa-chart-line"></i> Leveling Table
+                        </button>
+
+                        <h4 class="text-[10px] uppercase text-gray-500 font-bold">World Generation</h4>
+                        <button onclick="window.open('../admin/gameplay_monsters.html', '_blank')"
+                            class="w-full py-2 bg-purple-900/50 hover:bg-purple-900 border border-purple-700 rounded-lg text-sm text-purple-300 font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-skull"></i> Monsters Admin
+                        </button>
+                        <button onclick="window.open('../admin/gameplay_shops.html', '_blank')"
+                            class="w-full py-2 bg-blue-900/50 hover:bg-blue-900 border border-blue-700 rounded-lg text-sm text-blue-300 font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-store"></i> Shops Admin
+                        </button>
+                        <button onclick="window.open('../admin/gameplay_castle.html', '_blank')"
+                            class="w-full py-2 bg-yellow-900/50 hover:bg-yellow-900 border border-yellow-700 rounded-lg text-sm text-yellow-300 font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-chess-rook"></i> Castles Admin
+                        </button>
+
+                        <h4 class="text-[10px] uppercase text-gray-500 font-bold mt-2">Legacy Tools</h4>
+                        <button onclick="window.open('../admin/admin.html', '_blank')"
+                            class="w-full py-2 bg-gradient-to-r from-purple-900 to-indigo-900 hover:from-purple-800 hover:to-indigo-800 border border-purple-500 rounded-lg text-sm text-white font-bold shadow-lg">
+                            🛡️ Admin Dashboard
+                        </button>
+                        <button onclick="window.open('../admin/backup.html', '_blank')"
+                            class="w-full py-2 bg-slate-700 hover:bg-slate-600 border border-slate-500 rounded-lg text-sm text-slate-200 font-bold">
+                            💾 DB Backup (Page)
+                        </button>
+                        <button onclick="window.open('../admin/db-usage.html', '_blank')"
+                            class="w-full py-2 bg-blue-700/50 hover:bg-blue-600 border border-blue-500 rounded-lg text-sm text-blue-200 font-bold">
+                            📈 DB Usage
+                        </button>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <hr class="border-gray-700 my-4">
+
+            <button onclick="window.logout()"
+                class="w-full py-2 bg-gray-700 hover:bg-gray-600 rounded-lg mb-2 text-white font-bold border border-gray-600">
+                🚪 Logout
+            </button>
+
+            <button onclick="resetGame()" class="w-full py-2 bg-red-700 hover:bg-red-600 rounded-lg">
+                🔄 Reset progress
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Panel -->
+<div id="statistics-panel" class="fixed inset-0 z-[2000] hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div
+        class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
+        <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
+            <h2 class="text-xl font-bold rpg-font text-purple-300">Statistics <span id="header-info-statistics"
+                    class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
+            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex border-b border-purple-900/50 bg-black/20">
+            <button onclick="window.switchStatsTab('me')" id="tab-stats-me"
+                class="flex-1 py-3 text-sm font-bold text-center border-b-2 border-purple-500 text-white bg-white/5">
+                My Stats
+            </button>
+            <button onclick="window.switchStatsTab('leaderboard')" id="tab-stats-leaderboard"
+                class="flex-1 py-3 text-sm font-bold text-center border-b-2 border-transparent text-gray-400 hover:text-white">
+                Leaderboard
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="flex-1 overflow-y-auto p-4 bg-gray-900/50">
+
+            <!-- My Stats Tab -->
+            <div id="stats-content-me" class="space-y-4">
+                <div class="bg-gray-800/50 rounded-lg p-4 border border-gray-700">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-400">Battles Won</span>
+                        <span class="text-green-400 font-bold" id="stats-wins">0</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-400">Battles Lost</span>
+                        <span class="text-red-400 font-bold" id="stats-losses">0</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-400">Draws</span>
+                        <span class="text-yellow-500 font-bold" id="stats-draws">0</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400">Win Rate</span>
+                        <span class="text-yellow-400 font-bold" id="stats-winrate">0%</span>
+                    </div>
+                    <hr class="border-gray-700 my-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400">Total Distance</span>
+                        <span class="text-blue-400 font-bold" id="stats-distance">0 m</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Tab -->
+            <div id="stats-content-leaderboard" class="hidden space-y-3">
+                <!-- Filters -->
+                <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                    <button onclick="window.loadLeaderboard('street')" id="lb-btn-street"
+                        class="px-3 py-1 bg-purple-700 rounded text-xs whitespace-nowrap lb-filter border border-purple-500">Street</button>
+                    <button onclick="window.loadLeaderboard('couch')" id="lb-btn-couch"
+                        class="px-3 py-1 bg-gray-700 rounded text-xs whitespace-nowrap lb-filter border border-gray-600">Couch</button>
+                    <button onclick="window.loadLeaderboard('2vs2')" id="lb-btn-2vs2"
+                        class="px-3 py-1 bg-gray-700 rounded text-xs whitespace-nowrap lb-filter border border-gray-600">2vs2</button>
+                    <button onclick="window.loadLeaderboard('3vs3')" id="lb-btn-3vs3"
+                        class="px-3 py-1 bg-gray-700 rounded text-xs whitespace-nowrap lb-filter border border-gray-600">3vs3</button>
+                    <button onclick="window.loadLeaderboard('ffa')" id="lb-btn-ffa"
+                        class="px-3 py-1 bg-gray-700 rounded text-xs whitespace-nowrap lb-filter border border-gray-600">FFA</button>
+                </div>
+
+                <!-- Header -->
+                <div class="flex text-xs text-gray-500 px-2 mb-1">
+                    <div class="w-8 text-center">#</div>
+                    <div class="flex-1">Player</div>
+                    <div class="w-12 text-center">Wins</div>
+                    <div class="w-12 text-center">Lvl</div>
+                </div>
+
+                <!-- List -->
+                <div id="leaderboard-list" class="space-y-2">
+                    <!-- Items injected here -->
+                    <div class="text-center text-gray-400 text-sm mt-4">Select a category...</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

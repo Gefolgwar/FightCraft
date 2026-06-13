@@ -1,6 +1,7 @@
 import { gameState } from './game-state.js';
 import { saveCharacter } from '../firebase/firebase-service.js';
 import { loadPlayerFromCloud } from '../firebase/firebase-service.js';
+import { bus } from '../core/event-bus.js';
 
 let saveTimeout = null;
 
@@ -42,15 +43,14 @@ export async function saveGame() {
         gameState.isTestPlayer === true ||
         gameState.player?.isTestPlayer === true;
 
-    if (isTestMode) {
-        const testCharId =
-            (window._controllingPlayer && window._controllingPlayer.id) ||
-            (gameState.id && gameState.id !== window._currentCharacterId
-                ? gameState.id
-                : null);
+    const targetCharId = isTestMode
+        ? ((window._controllingPlayer && window._controllingPlayer.id) ||
+           (gameState.id && gameState.id !== window._currentCharacterId ? gameState.id : null))
+        : window._currentCharacterId;
 
-        if (window._currentUserId && testCharId) {
-            saveCharacter(window._currentUserId, testCharId, data);
+    if (isTestMode) {
+        if (window._currentUserId && targetCharId) {
+            saveCharacter(window._currentUserId, targetCharId, data);
         }
     } else {
         localStorage.setItem("fightcraft_v3", JSON.stringify(data));
@@ -58,7 +58,14 @@ export async function saveGame() {
             saveCharacter(window._currentUserId, window._currentCharacterId, data);
         }
     }
+
+    bus.emit('player:save-requested', {
+        userId: window._currentUserId,
+        characterId: targetCharId,
+        data: data
+    });
 }
+
 
 export async function loadGame() {
     const cloudData = await loadPlayerFromCloud();

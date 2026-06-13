@@ -6,7 +6,7 @@ import {
   addEventLog,
   updateHUD,
 } from "../auth-ui/ui-controller.js";
-import { getDistance } from "./map.js";
+import { getDistance } from "./map-init.js";
 import { claimCastle } from "../firebase/firebase-service.js";
 import { getCitadels, setCitadels } from "./territory-service.js";
 

@@ -2,7 +2,7 @@
 import { gameState, recalculateStats, saveGame } from '../player/index.js';
 import { ITEMS_DB } from '../world/index.js';
 import { showNotification, addEventLog, updateHUD } from '../auth-ui/ui-controller.js';
-import { renderStaticMonsters } from '../map/map.js';
+import { renderStaticMonsters } from '../map/index.js';
 import {
     startCombat, startGroupCombat, distributeDamage,
     getSelectedAttackZone, setSelectedAttackZone,

@@ -18,7 +18,7 @@ import {
   getOwner,
   estimateTerritoryBoundary,
   moveAlongBearing,
-} from '../core/territory-math.js';
+} from './territory-math.js';
 
 /** Default number of monsters generated per citadel zone. */
 export const MONSTERS_PER_ZONE = 250;

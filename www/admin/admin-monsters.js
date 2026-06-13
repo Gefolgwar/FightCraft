@@ -452,7 +452,7 @@ window.onSnapshotSelected = async () => {
         );
         try {
           const { generateWorldFromSeed } =
-            await import("../map/procedural-map-ui.js");
+            await import("./procedural-map-ui.js");
           if (typeof generateWorldFromSeed === "function") {
             objects = await generateWorldFromSeed(snapshot.seed);
             logConsole(`🌱 Generated ${objects.length} objects from seed.`);

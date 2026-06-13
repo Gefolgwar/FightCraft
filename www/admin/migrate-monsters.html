@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -29,14 +29,14 @@
         </button>
 
         <div class="mt-6 text-sm text-gray-400">
-            <p>After migration completes, check the <a href="../gameplay/gameplay_monsters.html"
+            <p>After migration completes, check the <a href="./gameplay_monsters.html"
                     class="text-blue-400 underline">Monsters Admin Panel</a></p>
         </div>
     </div>
 
     <script type="module">
-        import { MONSTER_LIBRARY } from './js/gameplay/data.js';
-        import { initFirebase, saveTemplate } from './js/firebase/firebase-service.js';
+        import { MONSTER_LIBRARY } from '../gameplay/data.js';
+        import { initFirebase, saveTemplate } from '../firebase/firebase-service.js';
 
         window.startMigration = async function () {
             const btn = document.getElementById('migrate-btn');

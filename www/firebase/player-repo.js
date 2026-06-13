@@ -6,6 +6,8 @@ import { gameState, recalculateStats } from '../core/gameState.js';
 import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
 import { isAdmin } from './auth-service.js';
 import { trackUsage, getUsageStatsFC } from './rtdb-service.js';
+import { bus } from '../core/event-bus.js';
+
 
 // Dirty Tracking Cache
 let lastSavedHash = null;
@@ -554,3 +556,12 @@ export async function cleanupDatabase() {
     showNotification("Cleanup failed", "error");
   }
 }
+
+// Subscribe to save requests (Event Bus)
+bus.on('player:save-requested', ({ userId, characterId, data }) => {
+  if (userId && characterId && data) {
+    // Note: dirty tracking inside saveCharacter will prevent duplicate writes if called in dual-mode
+    saveCharacter(userId, characterId, data);
+  }
+});
+

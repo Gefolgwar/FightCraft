@@ -15,6 +15,13 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 
 // ─── Mock h3-spatial.js ────────────────────────────────────────
+vi.mock("@www/procedural/h3-spatial.js", () => ({
+  H3_RES_CITADEL: 4,
+  H3_RES_ENTITY: 8,
+  h3ToLatLng: vi.fn((h3Index) => ({ lat: 52.5, lng: 13.4 })),
+  getViewportCells: vi.fn(() => ["cell1", "cell2"]),
+  getCellsInRadius: vi.fn(() => ["cell1", "cell2", "cell3"]),
+}));
 vi.mock("@www/core/h3-spatial.js", () => ({
   H3_RES_CITADEL: 4,
   H3_RES_ENTITY: 8,
@@ -23,11 +30,8 @@ vi.mock("@www/core/h3-spatial.js", () => ({
   getCellsInRadius: vi.fn(() => ["cell1", "cell2", "cell3"]),
 }));
 
-// ─── Mock procedural-engine-v2.js ──────────────────────────────
-vi.mock("@www/core/procedural-engine-v2.js", () => ({
-  generateCitadelsForCity: vi.fn((city) => [
-    { id: `citadel_${city.id}_0`, type: "citadel", cityId: city.id },
-  ]),
+// ─── Mock procedural-engine-v2.js & procedural-v2-citadels.js ──
+vi.mock("@www/procedural/procedural-engine-v2.js", () => ({
   generateObjectsForCell: vi.fn(() => []),
   getObjectsForViewport: vi.fn((cells, recipe, ctx, defeated, types) =>
     cells.map((c, i) => ({ id: `obj_${c}_${i}`, type: types[0] || "monster" })),
@@ -37,6 +41,27 @@ vi.mock("@www/core/procedural-engine-v2.js", () => ({
   clearCellCityCache: vi.fn(),
   combineSeed: vi.fn((a, b) => a + b),
   getWorldSeed: vi.fn((s) => 42),
+}));
+
+vi.mock("@www/procedural/procedural-v2-citadels.js", () => ({
+  generateCitadelsForCity: vi.fn((city) => [
+    { id: `citadel_${city.id}_0`, type: "citadel", cityId: city.id, h3Index: `cell_${city.id}` },
+  ]),
+}));
+
+vi.mock("@www/core/procedural-engine-v2.js", () => ({
+  generateObjectsForCell: vi.fn(() => []),
+  getObjectsForViewport: vi.fn((cells, recipe, ctx, defeated, types) =>
+    cells.map((c, i) => ({ id: `obj_${c}_${i}`, type: types[0] || "monster" })),
+  ),
+  calculateCityObjectCount: vi.fn(() => 100),
+  findCityForCell: vi.fn((cell, cities) => cities[0] || null),
+  clearCellCityCache: vi.fn(),
+  combineSeed: vi.fn((a, b) => a + b),
+  getWorldSeed: vi.fn((s) => 42),
+  generateCitadelsForCity: vi.fn((city) => [
+    { id: `citadel_${city.id}_0`, type: "citadel", cityId: city.id, h3Index: `cell_${city.id}` },
+  ]),
 }));
 
 // ─── Module Imports (after mocks) ──────────────────────────────
@@ -53,10 +78,13 @@ import {
 } from "@www/core/procedural-world-renderer.js";
 
 import {
-  generateCitadelsForCity,
   findCityForCell,
   getObjectsForViewport,
-} from "@www/core/procedural-engine-v2.js";
+} from "@www/procedural/procedural-engine-v2.js";
+
+import {
+  generateCitadelsForCity,
+} from "@www/procedural/procedural-v2-citadels.js";
 
 // ─── Test Fixtures ─────────────────────────────────────────────
 

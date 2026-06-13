@@ -1,0 +1,249 @@
+<!-- Encounter Dialog (Player vs Player) -->
+<div id="encounter-dialog" class="fixed inset-0 z-[4000] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80"></div>
+    <div class="menu-panel rounded-2xl p-6 w-full max-w-sm relative text-center">
+        <div class="text-5xl mb-4">⚔️</div>
+        <h2 class="text-xl font-bold mb-2">Encounter!</h2>
+        <p class="text-gray-400 mb-4" id="encounter-text">You encountered another player</p>
+        <div class="flex gap-3">
+            <button onclick="startEncounterFight()"
+                class="flex-1 py-3 bg-red-600 hover:bg-red-500 rounded-lg font-bold">
+                ⚔️ Fight
+            </button>
+            <button onclick="closeEncounter()"
+                class="flex-1 py-3 bg-gray-600 hover:bg-gray-500 rounded-lg font-bold">
+                🏃 Retreat
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Combat Screen -->
+<div id="combat-screen" class="fixed inset-0 z-[4000] hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-900 via-purple-950 to-gray-900"></div>
+    <div class="relative h-full flex flex-col p-2 max-w-lg mx-auto overflow-hidden">
+
+        <!-- Group Allies Section -->
+        <div id="combat-allies" class="flex flex-wrap gap-2 mb-2"></div>
+
+        <!-- Fighters Section (Player VS Enemy) -->
+        <div class="flex items-stretch gap-2 mb-2">
+            <!-- Player Card -->
+            <div class="flex-1 menu-panel rounded-lg p-2">
+                <div class="text-center mb-1">
+                    <span class="text-xs text-purple-400">Lv.<span id="combat-player-level">1</span></span>
+                    <h4 class="text-sm font-bold text-purple-300" id="combat-player-name">Wanderer</h4>
+                </div>
+                <!-- Player Equipment & Avatar - Same layout as inventory -->
+                <div class="flex gap-1 justify-center mb-1">
+                    <!-- Left equipment: sword, armor, belt, boots -->
+                    <div class="flex flex-col gap-1">
+                        <div class="combat-equip-slot" id="combat-player-sword">⚔️</div>
+                        <div class="combat-equip-slot" id="combat-player-armor">🦺</div>
+                        <div class="combat-equip-slot" id="combat-player-belt">🥋</div>
+                        <div class="combat-equip-slot" id="combat-player-boots">👢</div>
+                    </div>
+                    <!-- Center: helmet + avatar -->
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="combat-equip-slot" id="combat-player-helmet">🪖</div>
+                        <div id="combat-player-avatar"
+                            class="w-16 h-20 bg-gradient-to-br from-purple-800 to-indigo-900 rounded-lg flex items-center justify-center text-4xl border-2 border-purple-500">
+                            🧙</div>
+                    </div>
+                    <!-- Right equipment: shield, gloves -->
+                    <div class="flex flex-col gap-1">
+                        <div class="combat-equip-slot" id="combat-player-shield">🛡️</div>
+                        <div class="combat-equip-slot" id="combat-player-gloves">🧤</div>
+                    </div>
+                </div>
+                <!-- Player HP Bar -->
+                <div class="mb-1">
+                    <div class="h-3 bg-gray-800 rounded overflow-hidden">
+                        <div class="hp-bar stat-bar" id="combat-player-hp" style="width: 100%"></div>
+                    </div>
+                    <div class="text-xs text-center" id="combat-player-hp-text">100/100</div>
+                </div>
+                <!-- Player Stats with names -->
+                <div class="text-xs space-y-0.5">
+                    <div class="flex justify-between"><span class="text-gray-400">⚔️ Damage:</span><span
+                            id="combat-player-dmg" class="text-orange-400">5</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">🛡️ Defense:</span><span
+                            id="combat-player-def" class="text-blue-400">0</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">🎯 Hit:</span><span
+                            id="combat-player-hit" class="text-green-400">75%</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">💫 Crit:</span><span
+                            id="combat-player-crit" class="text-yellow-400">10%</span></div>
+                </div>
+            </div>
+
+            <!-- VS Badge -->
+            <div class="flex items-center justify-center">
+                <div
+                    class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center font-bold text-base shadow-lg shadow-red-600/50 animate-pulse">
+                    VS
+                </div>
+            </div>
+
+            <!-- Enemy Card -->
+            <div class="flex-1 menu-panel rounded-lg p-2">
+                <div class="text-center mb-1">
+                    <span class="text-xs px-1 rounded" id="combat-enemy-class">Normal</span>
+                    <span class="text-xs text-gray-400 ml-1">Lv.<span id="combat-enemy-level">1</span></span>
+                    <h4 class="text-sm font-bold text-red-300" id="combat-enemy-name">Enemy</h4>
+                </div>
+                <!-- Enemy Equipment & Avatar -->
+                <div class="flex gap-1 justify-center mb-1">
+                    <!-- Left equipment -->
+                    <div class="flex flex-col gap-1">
+                        <div class="combat-equip-slot" id="combat-enemy-sword">⚔️</div>
+                        <div class="combat-equip-slot" id="combat-enemy-armor">🦺</div>
+                        <div class="combat-equip-slot" id="combat-enemy-belt">🥋</div>
+                        <div class="combat-equip-slot" id="combat-enemy-boots">👢</div>
+                    </div>
+                    <!-- Center: helmet + avatar -->
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="combat-equip-slot" id="combat-enemy-helmet">🪖</div>
+                        <div class="w-16 h-20 bg-gradient-to-br from-red-900 to-orange-900 rounded-lg flex items-center justify-center text-4xl enemy-sprite border-2 border-red-500"
+                            id="combat-enemy-icon">👹</div>
+                    </div>
+                    <!-- Right equipment -->
+                    <div class="flex flex-col gap-1">
+                        <div class="combat-equip-slot" id="combat-enemy-shield">🛡️</div>
+                        <div class="combat-equip-slot" id="combat-enemy-gloves">🧤</div>
+                    </div>
+                </div>
+                <!-- Enemy Affixes -->
+                <div id="combat-enemy-affixes" class="flex flex-wrap justify-center gap-1 mb-1 min-h-[16px]"></div>
+                <!-- Enemy HP Bar -->
+                <div class="mb-1">
+                    <div class="h-3 bg-gray-800 rounded overflow-hidden">
+                        <div class="hp-bar stat-bar" id="enemy-hp-bar" style="width: 100%"></div>
+                    </div>
+                    <div class="text-xs text-center" id="enemy-hp-text">100/100</div>
+                </div>
+                <!-- Enemy Stats with names -->
+                <div class="text-xs space-y-0.5">
+                    <div class="flex justify-between"><span class="text-gray-400">⚔️ Damage:</span><span
+                            id="combat-enemy-dmg" class="text-orange-400">5</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">🛡️ Defense:</span><span
+                            id="combat-enemy-def" class="text-blue-400">0</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">❤️ Health:</span><span
+                            id="combat-enemy-hp-stat" class="text-red-400">100</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">⚡ Type:</span><span
+                            id="combat-enemy-type-icon" class="text-purple-400">🐺</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Combat Log -->
+        <div class="h-24 menu-panel rounded-lg p-2 mb-2 overflow-y-auto text-xs" id="combat-log">
+            <p class="text-yellow-400">⚔️ Combat started!</p>
+        </div>
+
+        <!-- Attack & Defense Selection -->
+        <div class="flex gap-2 mb-2">
+            <!-- Attack Column -->
+            <div class="flex-1 menu-panel rounded-lg p-2">
+                <p class="text-xs text-red-400 font-bold mb-2 text-center">⚔️ ATTACK</p>
+                <div class="flex flex-col gap-1">
+                    <button onclick="selectAttackZone('head')" class="combat-zone enemy-zone text-xs py-2"
+                        data-zone="head">
+                        🎯 Head
+                    </button>
+                    <button onclick="selectAttackZone('body')" class="combat-zone enemy-zone text-xs py-2"
+                        data-zone="body">
+                        🎯 Body
+                    </button>
+                    <button onclick="selectAttackZone('body')" class="combat-zone enemy-zone text-xs py-2"
+                        data-zone="belt">
+                        🎯 Belt
+                    </button>
+                    <button onclick="selectAttackZone('legs')" class="combat-zone enemy-zone text-xs py-2"
+                        data-zone="legs">
+                        🎯 Legs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Defense Column -->
+            <div class="flex-1 menu-panel rounded-lg p-2">
+                <p class="text-xs text-green-400 font-bold mb-2 text-center">🛡️ DEFENSE</p>
+                <div class="flex flex-col gap-1">
+                    <button onclick="selectDefense('head-body')" class="defense-btn combat-zone text-xs py-2"
+                        data-defense="head-body">
+                        Head + Body
+                    </button>
+                    <button onclick="selectDefense('body-belt')" class="defense-btn combat-zone text-xs py-2"
+                        data-defense="body-belt">
+                        Body + Belt
+                    </button>
+                    <button onclick="selectDefense('belt-legs')" class="defense-btn combat-zone text-xs py-2"
+                        data-defense="belt-legs">
+                        Belt + Legs
+                    </button>
+                    <button onclick="selectDefense('head-legs')" class="defense-btn combat-zone text-xs py-2"
+                        data-defense="head-legs">
+                        Head + Legs
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-2">
+            <button onclick="executeAttack()" id="attack-btn"
+                class="flex-1 py-3 bg-red-700 hover:bg-red-600 rounded-lg font-bold disabled:opacity-50 transition-all"
+                disabled>
+                ⚔️ ATTACK
+            </button>
+            <button onclick="fleeCombat()"
+                class="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-bold transition-all">
+                🏃 Flee
+            </button>
+        </div>
+
+        <!-- Turn Status Indicator -->
+        <div id="combat-status" class="text-center mt-2 text-sm font-bold min-h-[20px] text-yellow-400"></div>
+    </div>
+</div>
+
+<!-- Victory Screen -->
+<div id="victory-screen" class="fixed inset-0 z-[5000] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80"></div>
+    <div class="menu-panel rounded-2xl p-6 w-full max-w-sm relative text-center">
+        <div class="text-6xl mb-4">🏆</div>
+        <h2 class="text-2xl font-bold rpg-font text-yellow-400 mb-4">VICTORY!</h2>
+        <div class="space-y-2 text-left mb-4">
+            <p class="text-green-400">+<span id="reward-xp">0</span> XP</p>
+            <p class="text-yellow-400">+<span id="reward-gold">0</span> gold</p>
+            <div id="reward-items" class="space-y-1"></div>
+        </div>
+        <div id="level-up-notice" class="hidden bg-yellow-600/30 rounded-lg p-3 mb-4 border border-yellow-500">
+            <p class="text-yellow-300 font-bold">🎉 LEVEL UP!</p>
+        </div>
+        <button onclick="closeVictory()" class="w-full py-3 btn-action rounded-lg font-bold">Continue</button>
+    </div>
+</div>
+
+<!-- Draw Screen (PvP) -->
+<div id="draw-screen" class="fixed inset-0 z-[5000] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80"></div>
+    <div class="menu-panel rounded-2xl p-6 w-full max-w-sm relative text-center">
+        <div class="text-6xl mb-4">🤝</div>
+        <h2 class="text-2xl font-bold rpg-font text-yellow-400 mb-4">DRAW!</h2>
+        <p class="text-gray-400 mb-4">Both fighters fell at the same time!</p>
+        <p class="text-sm text-gray-500 mb-4">HP restored to 30%</p>
+        <button onclick="closeDraw()" class="w-full py-3 btn-action rounded-lg font-bold">Continue</button>
+    </div>
+</div>
+
+<!-- Defeat Screen -->
+<div id="defeat-screen" class="fixed inset-0 z-[5000] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80"></div>
+    <div class="menu-panel rounded-2xl p-6 w-full max-w-sm relative text-center">
+        <div class="text-6xl mb-4">💀</div>
+        <h2 class="text-2xl font-bold rpg-font text-red-400 mb-4">DEFEAT</h2>
+        <p class="text-gray-400 mb-4">You were defeated.</p>
+        <button onclick="closeDefeat()" class="w-full py-3 btn-action rounded-lg font-bold">Revive</button>
+    </div>
+</div>

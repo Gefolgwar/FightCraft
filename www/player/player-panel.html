@@ -1,0 +1,244 @@
+<!-- Character Panel -->
+<div id="character-panel" class="fixed inset-0 z-[2000] hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div
+        class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
+        <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
+            <h2 class="text-xl font-bold rpg-font text-purple-300">Character <span id="header-info-character"
+                    class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
+            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center text-3xl border-2 border-purple-400">
+                    <span id="char-avatar-icon">🧙</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold" id="char-name-display">Wanderer</h3>
+                    <p class="text-purple-400">Level <span id="char-level">1</span></p>
+                    <p class="text-xs text-gray-400">XP: <span id="char-xp">0</span> / <span
+                            id="char-xp-next">500</span></p>
+                </div>
+            </div>
+
+            <div class="bg-gray-800/50 rounded-lg p-3">
+                <h4 class="text-sm text-gray-400 mb-2">Base Stats <span id="points-hint"
+                        class="text-yellow-400 hidden">(+<span id="points-inline">0</span> points)</span></h4>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <div class="flex justify-between items-center">
+                        <span>💪 Strength:</span>
+                        <div class="flex items-center gap-1">
+                            <span id="stat-str" class="text-orange-400">5</span>
+                            <button onclick="allocateStat('strength')"
+                                class="stat-plus-btn hidden w-5 h-5 bg-orange-600 hover:bg-orange-500 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>🏃 Agility:</span>
+                        <div class="flex items-center gap-1">
+                            <span id="stat-agi" class="text-green-400">5</span>
+                            <button onclick="allocateStat('agility')"
+                                class="stat-plus-btn hidden w-5 h-5 bg-green-600 hover:bg-green-500 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>👁️ Intuition:</span>
+                        <div class="flex items-center gap-1">
+                            <span id="stat-int" class="text-yellow-400">5</span>
+                            <button onclick="allocateStat('intuition')"
+                                class="stat-plus-btn hidden w-5 h-5 bg-yellow-600 hover:bg-yellow-500 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>❤️ Vitality:</span>
+                        <div class="flex items-center gap-1">
+                            <span id="stat-vit" class="text-red-400">5</span>
+                            <button onclick="allocateStat('vitality')"
+                                class="stat-plus-btn hidden w-5 h-5 bg-red-600 hover:bg-red-500 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>🧠 Intellect:</span>
+                        <div class="flex items-center gap-1">
+                            <span id="stat-intl" class="text-blue-400">5</span>
+                            <button onclick="allocateStat('intellect')"
+                                class="stat-plus-btn hidden w-5 h-5 bg-blue-600 hover:bg-blue-500 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>📖 Wisdom:</span>
+                        <div class="flex items-center gap-1">
+                            <span id="stat-wis" class="text-purple-400">5</span>
+                            <button onclick="allocateStat('wisdom')"
+                                class="stat-plus-btn hidden w-5 h-5 bg-purple-600 hover:bg-purple-500 rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800/50 rounded-lg p-3">
+                <h4 class="text-sm text-gray-400 mb-2">Derived Stats</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <div class="flex justify-between"><span>❤️ Health:</span><span id="stat-hp"
+                            class="text-red-400">100</span></div>
+                    <div class="flex justify-between"><span>⚔️ Damage:</span><span id="stat-dmg"
+                            class="text-orange-400">5</span></div>
+                    <div class="flex justify-between"><span>🛡️ Defense:</span><span id="stat-def"
+                            class="text-blue-400">0</span></div>
+                    <div class="flex justify-between"><span>🎯 Hit Chance:</span><span id="stat-hit"
+                            class="text-green-400">75%</span></div>
+                    <div class="flex justify-between"><span>💫 Crit:</span><span id="stat-crit"
+                            class="text-yellow-400">10%</span></div>
+                    <div class="flex justify-between"><span>💚 Regen:</span><span id="stat-regen"
+                            class="text-green-400">0</span></div>
+                    <div class="flex justify-between"><span>🏃 Dodge:</span><span id="stat-dodge"
+                            class="text-green-400">0%</span></div>
+                    <div class="flex justify-between"><span>👁️ Radius:</span><span id="stat-range"
+                            class="text-purple-400">25m</span></div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Inventory Panel (Combined with Equipment) -->
+<div id="inventory-panel" class="fixed inset-0 z-[2000] hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div
+        class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
+        <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
+            <h2 class="text-xl font-bold rpg-font text-purple-300">Equipment <span id="header-info-inventory"
+                    class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
+            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+        </div>
+
+        <!-- Equipment Section with Character -->
+        <div class="p-4 border-b border-purple-900/50 bg-gradient-to-b from-gray-800/50 to-gray-900/50">
+            <div class="flex justify-center gap-3">
+                <!-- Left Equipment Column -->
+                <div class="flex flex-col gap-2">
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="sword"
+                        onclick="handleEquipSlot('sword')">
+                        <span id="equip-sword-icon" class="text-xl">⚔️</span>
+                    </div>
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="belt"
+                        onclick="handleEquipSlot('belt')">
+                        <span id="equip-belt-icon" class="text-xl">🥋</span>
+                    </div>
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="armor"
+                        onclick="handleEquipSlot('armor')">
+                        <span id="equip-armor-icon" class="text-xl">🦺</span>
+                    </div>
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="gloves"
+                        onclick="handleEquipSlot('gloves')">
+                        <span id="equip-gloves-icon" class="text-xl">🧤</span>
+                    </div>
+                </div>
+
+                <!-- Character Image -->
+                <div class="flex flex-col gap-2">
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="helmet"
+                        onclick="handleEquipSlot('helmet')">
+                        <span id="equip-helmet-icon" class="text-xl">🪖</span>
+                    </div>
+                    <div
+                        class="w-24 h-32 bg-gradient-to-br from-purple-900 to-indigo-900 rounded-lg border-2 border-purple-500 flex items-center justify-center">
+                        <span id="inv-avatar-icon" class="text-5xl">🧙</span>
+                    </div>
+                </div>
+
+                <!-- Right Equipment Column -->
+                <div class="flex flex-col gap-2">
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="shield"
+                        onclick="handleEquipSlot('shield')">
+                        <span id="equip-shield-icon" class="text-xl">🛡️</span>
+                    </div>
+                    <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="boots"
+                        onclick="handleEquipSlot('boots')">
+                        <span id="equip-boots-icon" class="text-xl">👢</span>
+                    </div>
+                </div>
+
+                <!-- Derived Stats Column -->
+                <div class="flex flex-col gap-1 text-xs ml-2">
+                    <div class="text-gray-400 font-bold mb-1">Stats:</div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">❤️ Health:</span>
+                        <span id="stats-hp" class="text-red-400 font-bold">100</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">⚔️ Damage:</span>
+                        <span id="stats-dmg" class="text-orange-400 font-bold">5</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">🛡️ Defense:</span>
+                        <span id="stats-def" class="text-blue-400 font-bold">0</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">🎯 Hit:</span>
+                        <span id="stats-hit" class="text-green-400 font-bold">75%</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">💫 Crit:</span>
+                        <span id="stats-crit" class="text-yellow-400 font-bold">10%</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">💚 Regen:</span>
+                        <span id="stats-regen" class="text-green-400 font-bold">0</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">👁️ Vision:</span>
+                        <span id="stats-vision" class="text-purple-400 font-bold">25m</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300">🏃 Dodge:</span>
+                        <span id="stats-dodge" class="text-green-400 font-bold">0%</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Filters -->
+        <div class="flex gap-2 p-2 border-b border-purple-900/50 overflow-x-auto">
+            <button onclick="filterInventory('all')" class="px-3 py-1 bg-purple-700 rounded text-sm inv-filter"
+                data-filter="all">All</button>
+            <button onclick="filterInventory('weapon')" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter"
+                data-filter="weapon">Weapons</button>
+            <button onclick="filterInventory('armor')" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter"
+                data-filter="armor">Armor</button>
+            <button onclick="filterInventory('consumable')" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter"
+                data-filter="consumable">Resources</button>
+        </div>
+
+        <!-- Inventory Grid -->
+        <div class="flex-1 overflow-y-auto p-3">
+            <div class="grid grid-cols-6 gap-2" id="inventory-grid"></div>
+        </div>
+
+        <!-- Gold -->
+        <div class="p-3 border-t border-purple-900/50 text-sm text-gray-400">
+            💰 Gold: <span id="gold-amount" class="text-yellow-400 font-bold">0</span>
+        </div>
+    </div>
+</div>
+
+<!-- Item Modal -->
+<div id="item-modal" class="fixed inset-0 z-[3000] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80" onclick="closeItemModal()"></div>
+    <div class="menu-panel rounded-2xl p-4 w-full max-w-sm relative">
+        <div class="text-center">
+            <div class="text-5xl mb-2" id="modal-item-icon">⚔️</div>
+            <h3 class="text-lg font-bold" id="modal-item-name">Item</h3>
+            <p class="text-sm" id="modal-item-rarity">Common</p>
+        </div>
+        <div class="mt-3 text-sm space-y-1" id="modal-item-stats"></div>
+        <div class="mt-2 text-sm" id="modal-item-requirements"></div>
+        <p class="mt-3 text-sm text-gray-400 italic" id="modal-item-desc"></p>
+        <div class="mt-4 flex gap-2" id="modal-actions"></div>
+    </div>
+</div>

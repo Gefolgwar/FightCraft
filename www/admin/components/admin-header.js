@@ -4,14 +4,18 @@ class AdminHeader extends HTMLElement {
     connectedCallback() {
         const currentPage = this.getAttribute('current-page') || 'map';
         
+        const isMapPage = window.location.pathname.includes('/map/') || window.location.pathname.endsWith('templates_map.html');
+        const prefix = isMapPage ? '../admin/' : './';
+        const mapUrl = isMapPage ? './templates_map.html' : '../map/templates_map.html';
+
         const pages = [
-            { id: 'map', url: '../map/templates_map.html', icon: 'fa-map-marked-alt', label: 'Map', color: 'blue' },
-            { id: 'monsters', url: '../gameplay/gameplay_monsters.html', icon: 'fa-skull', label: 'Monsters', color: 'purple' },
-            { id: 'shops', url: '../gameplay/gameplay_shops.html', icon: 'fa-store', label: 'Shops', color: 'blue' },
-            { id: 'vaults', url: '../gameplay/gameplay_vaults.html', icon: 'fa-box', label: 'Vaults', color: 'emerald' },
-            { id: 'castles', url: '../gameplay/gameplay_castle.html', icon: 'fa-chess-rook', label: 'Castles', color: 'indigo' },
-            { id: 'citadels', url: '../gameplay/gameplay_citadels.html', icon: 'fa-mountain-city', label: 'Citadels', color: 'orange' },
-            { id: 'leveling', url: '../gameplay/gameplay_leveling.html', icon: 'fa-chart-line', label: 'Leveling', color: 'gray' },
+            { id: 'map', url: mapUrl, icon: 'fa-map-marked-alt', label: 'Map', color: 'blue' },
+            { id: 'monsters', url: prefix + 'gameplay_monsters.html', icon: 'fa-skull', label: 'Monsters', color: 'purple' },
+            { id: 'shops', url: prefix + 'gameplay_shops.html', icon: 'fa-store', label: 'Shops', color: 'blue' },
+            { id: 'vaults', url: prefix + 'gameplay_vaults.html', icon: 'fa-box', label: 'Vaults', color: 'emerald' },
+            { id: 'castles', url: prefix + 'gameplay_castle.html', icon: 'fa-chess-rook', label: 'Castles', color: 'indigo' },
+            { id: 'citadels', url: prefix + 'gameplay_citadels.html', icon: 'fa-mountain-city', label: 'Citadels', color: 'orange' },
+            { id: 'leveling', url: prefix + 'gameplay_leveling.html', icon: 'fa-chart-line', label: 'Leveling', color: 'gray' },
         ];
 
         const titleMap = {

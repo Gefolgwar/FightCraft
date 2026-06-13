@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { validateCitadelCollisions } from "../../../www/maintenance/admin-validators.js";
+import { validateCitadelCollisions } from "../../../www/admin/admin-validators.js";
 
 describe("validateCitadelCollisions", () => {
   // A mock H3 provider that simply concatenates lat/lng to simulate grid bucketing

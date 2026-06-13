@@ -1,11 +1,12 @@
 // Monster generation system
 import { MONSTER_LIBRARY, CITY_ANCHORS } from "./data.js";
-import { getDistance } from "../map/map.js";
+import { getDistance } from "../map/index.js";
 import {
   setStaticMonsters,
   getStaticMonsters,
   STATIC_MONSTER_KEY,
 } from "../core/gameState.js";
+import { bus } from "../core/event-bus.js";
 
 // Procedural engine integration (H3-based deterministic monsters)
 // These will be available after H3 is loaded
@@ -289,6 +290,7 @@ export function loadStaticMonsters() {
         }
 
         setStaticMonsters(filteredMonsters);
+        bus.emit('world:monsters-loaded', { monsters: filteredMonsters });
         console.log(`✅ Loaded ${monsters.length} monsters from cache`);
         return filteredMonsters;
       }
