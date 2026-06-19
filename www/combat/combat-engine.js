@@ -1,13 +1,15 @@
 // Combat Engine -- core combat lifecycle
 import { gameState } from '../player/index.js';
-import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
+import { showNotification, addEventLog } from '../ui/index.js';
 import { updateCombatPlayerEquipment, updateCombatUI } from './combat-ui.js';
 import { closeVictory, victory, defeat } from './combat-resolution.js';
 import { bus } from '../core/event-bus.js';
+import { session } from '../core/session.js';
 
 
 // ==================== COMBAT STATE ====================
 let selectedAttackZone = null;
+let _resolvingRound = null;
 let selectedDefenseZone = null;
 let selectedTargetId = null; // New for multi-target combat
 
@@ -52,7 +54,7 @@ export function startCombat(monster, isStatic = false) {
 
     // Populate allies from group if nearby
     if (gameState.currentGroup && gameState.currentGroup.members) {
-        const myCharId = window._currentCharacterId;
+        const myCharId = session.currentCharacterId;
         Object.entries(gameState.currentGroup.members).forEach(([charId, member]) => {
             if (charId !== myCharId) {
                 gameState.combat.allies.push({
@@ -74,7 +76,7 @@ export function startCombat(monster, isStatic = false) {
     gameState.combat.arena = { id: arenaId, center: arenaCenter, radius: arenaRadius };
 
     // Створити арену в RTDB (видима всім)
-    const participants = [window._currentCharacterId];
+    const participants = [session.currentCharacterId];
     if (hasAllies) {
         gameState.combat.allies.forEach(a => participants.push(a.id));
     }
@@ -86,18 +88,18 @@ export function startCombat(monster, isStatic = false) {
     }
 
     // Імпортуємо createArenaRTDB якщо воно не імпортовано глобально
-    import('../firebase/firebase-service.js').then(({ createArenaRTDB, updatePlayerStatus }) => {
+    import('../firebase/index.js').then(({ createArenaRTDB, updatePlayerStatus }) => {
         if (createArenaRTDB) createArenaRTDB(arenaId, arenaCenter, arenaRadius, participants, combatMonster.isPlayer ? 'pvp' : 'pve');
 
         // Оновити статус гравця
-        const charId = window._currentCharacterId;
+        const charId = session.currentCharacterId;
         if (charId && updatePlayerStatus) {
             updatePlayerStatus(charId, 'in_combat', { combatId: arenaId });
         }
     });
 
     // Рендер арени на локальній мапі
-    import('../map/map.js').then(m => m.renderArena(arenaId, arenaCenter, arenaRadius));
+    import('../map/index.js').then(m => m.renderArena(arenaId, arenaCenter, arenaRadius));
 
     selectedAttackZone = null;
     selectedDefenseZone = null;
@@ -134,7 +136,7 @@ export async function startGroupCombat(monster, isStatic = false) {
         return;
     }
 
-    const { checkGroupProximity } = await import('../gameplay/groups.js');
+    const { checkGroupProximity } = await import('./index.js');
     const result = checkGroupProximity(monster.lat, monster.lng);
 
     if (!result.canAttack) {
@@ -144,7 +146,7 @@ export async function startGroupCombat(monster, isStatic = false) {
     }
 
     // Формуємо дані для Уніфікованого Бою (Фаза 1)
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     const groupId = gameState.currentGroup.id;
     const combatId = 'combat_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
 
@@ -175,7 +177,7 @@ export async function startGroupCombat(monster, isStatic = false) {
         }
     };
 
-    const { createUnifiedCombatRTDB, setGroupActiveCombatRTDB, createArenaRTDB } = await import('../firebase/firebase-service.js');
+    const { createUnifiedCombatRTDB, setGroupActiveCombatRTDB, createArenaRTDB } = await import('../firebase/index.js');
 
     // Create arena
     const arenaId = 'arena_' + Date.now();
@@ -235,7 +237,7 @@ export async function joinUnifiedCombat(combatId) {
     if (encounterDialog) encounterDialog.classList.add('hidden');
 
     // Підписуємося на оновлення бою
-    const { subscribeToUnifiedCombat, updatePlayerStatus } = await import('../firebase/firebase-service.js');
+    const { subscribeToUnifiedCombat, updatePlayerStatus } = await import('../firebase/index.js');
 
     if (_unifiedCombatUnsub) _unifiedCombatUnsub();
 
@@ -246,7 +248,7 @@ export async function joinUnifiedCombat(combatId) {
             return;
         }
 
-        const myCharId = window._currentCharacterId;
+        const myCharId = session.currentCharacterId;
 
         // Мапінг даних RTDB на існуючий формат gameState.combat для відображення в UI
         const isPvE = data.type === 'pve';
@@ -290,7 +292,7 @@ export async function joinUnifiedCombat(combatId) {
         };
 
         if (gameState.combat.arena) {
-            import('../map/map.js').then(({ renderArena }) => {
+            import('../map/index.js').then(({ renderArena }) => {
                 if (renderArena) renderArena(gameState.combat.arena.id, gameState.combat.arena.center, gameState.combat.arena.radius);
             });
         }
@@ -353,8 +355,8 @@ export async function joinUnifiedCombat(combatId) {
 
             if (Object.keys(currentMoves).length === alivePlayersCount && alivePlayersCount > 0) {
                 // ПРЕДОТВРАЩЕНИЕ ДАБЛ-ВЫЗОВА (Дебаунс)
-                if (window._resolvingRound === round) return;
-                window._resolvingRound = round;
+                if (_resolvingRound === round) return;
+                _resolvingRound = round;
                 resolveUnifiedRound(combatId, data);
             }
         }
@@ -418,7 +420,7 @@ async function resolveUnifiedRound(combatId, data) {
         log.push(isMonsterDead ? '✨ Victory!' : '💀 Defeat!');
     }
 
-    const { updateUnifiedCombatRTDB } = await import('../firebase/firebase-service.js');
+    const { updateUnifiedCombatRTDB } = await import('../firebase/index.js');
     await updateUnifiedCombatRTDB(combatId, {
         'teams/teamA/participants': teamA,
         'teams/teamB/participants': teamB,

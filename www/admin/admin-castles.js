@@ -11,7 +11,7 @@ import {
   isAdmin,
   getCurrentUser,
   initFirebase,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
 import { EntityConfigManager } from "./admin-entity-config.js";
 
 let templates = [];

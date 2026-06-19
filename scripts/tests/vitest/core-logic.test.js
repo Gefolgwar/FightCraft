@@ -22,7 +22,7 @@ import {
   updateEquipment,
   addToInventory,
   removeFromInventory,
-} from '@www/core/gameState.js';
+} from '@www/player/index.js';
 
 import {
   ITEMS_DB,
@@ -30,7 +30,9 @@ import {
   AFFIXES,
   CITY_ANCHORS,
   GRID_SETTINGS,
-} from '@www/gameplay/data.js';
+} from '@www/world/index.js';
+
+import { bus } from '@www/core/event-bus.js';
 
 // ═══════════════════════════════════════════════════════════════
 //  1. recalculateStats()
@@ -54,6 +56,7 @@ describe('recalculateStats()', () => {
 
     // Reset triggerSave mock
     window.triggerSave = vi.fn();
+    bus.once('player:trigger-save', () => window.triggerSave());
   });
 
   describe('base attributes (no equipment)', () => {
@@ -606,12 +609,16 @@ describe('Static Data Integrity (data.js)', () => {
 //  5. Debounced Save Logic
 // ═══════════════════════════════════════════════════════════════
 describe('Debounced Save (window.triggerSave)', () => {
+  let unsubscribeTriggerSave;
+
   beforeEach(() => {
     vi.useFakeTimers();
     window.triggerSave = vi.fn();
+    unsubscribeTriggerSave = bus.on('player:trigger-save', () => window.triggerSave());
   });
 
   afterEach(() => {
+    unsubscribeTriggerSave?.();
     vi.useRealTimers();
   });
 

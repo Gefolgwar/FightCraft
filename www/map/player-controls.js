@@ -1,11 +1,12 @@
 // player-controls.js — Joystick, movement, character switching, arenas
 import {
   gameState,
-} from "../core/gameState.js";
-import { showNotification, addEventLog } from "../auth-ui/ui-controller.js";
+} from "../player/index.js";
+import { showNotification, addEventLog, updateDistrictHUD } from "../ui/index.js";
 import { checkAndFetchPOIs } from "./poi-render.js";
 import { checkDiscovery } from "../core/discovery-service.js";
 import { updateFog } from "./fog.js";
+import { toggleDistrictVisibility } from "./districts.js";
 import {
   map, playerMarker, playerRangeCircle, otherPlayerMarkers,
   getDistance, getPlayerCity, updateDebugCoords, _syncPositionToRTDB,
@@ -161,11 +162,11 @@ export function updatePlayerPosition(lat, lng) {
       console.log(`📍 Entered District: ${district.name}`);
       gameState.currentDistrict = district;
       showNotification(`📍 Entering ${district.name}`, "info");
-      if (window.updateDistrictHUD) window.updateDistrictHUD();
+      updateDistrictHUD();
     } else if (!district && oldDistrict) {
       console.log(`📍 Left District: ${oldDistrict.name}`);
       gameState.currentDistrict = null;
-      if (window.updateDistrictHUD) window.updateDistrictHUD();
+      updateDistrictHUD();
     }
   });
 
@@ -187,7 +188,7 @@ export function updatePlayerPosition(lat, lng) {
 
   // Arena boundary check during combat
   if (gameState.combat && gameState.combat.arena) {
-    import("../gameplay/combat.js").then(({ checkArenaBoundary }) => {
+    import("../combat/index.js").then(({ checkArenaBoundary }) => {
       checkArenaBoundary(lat, lng);
     });
   }
@@ -197,9 +198,6 @@ export function updatePlayerPosition(lat, lng) {
   bus.emit('map:position-updated', { lat, lng });
 }
 
-window.updatePlayerPosition = updatePlayerPosition;
-window.getDistance = getDistance;
-
 export function centerOnPlayer() {
   if (map && gameState.player.position) {
     map.setView(
@@ -208,8 +206,6 @@ export function centerOnPlayer() {
     );
   }
 }
-
-window.centerOnPlayer = centerOnPlayer;
 
 // ==================== CHARACTER SWITCHING ====================
 
@@ -333,13 +329,9 @@ export function restorePlayerMarker(
   );
 }
 
-window.convertPlayerToOtherMarker = convertPlayerToOtherMarker;
-window.createPlayerMarkerAt = createPlayerMarkerAt;
-window.restorePlayerMarker = restorePlayerMarker;
-
 // ==================== PLAYER INTERACTION ====================
 
-window._onPlayerAction = async function (action, targetId, charOrUserId, name) {
+export async function onPlayerAction(action, targetId, charOrUserId, name) {
   if (action === "challenge") {
     const marker = otherPlayerMarkers[charOrUserId];
     const targetGroupId = marker?.options?.playerData?.groupId;
@@ -348,7 +340,7 @@ window._onPlayerAction = async function (action, targetId, charOrUserId, name) {
       return;
     }
     const { createBattleRequest } =
-      await import("../firebase/firebase-service.js");
+      await import("../firebase/index.js");
     showNotification(`⚔️ Sending challenge to ${name}...`, "info");
     await createBattleRequest(targetId, charOrUserId);
   } else if (action === "group") {
@@ -358,12 +350,26 @@ window._onPlayerAction = async function (action, targetId, charOrUserId, name) {
       showNotification("❌ Player is already in your group!", "error");
       return;
     }
-    if (window.invitePlayerToGroup) {
-      window.invitePlayerToGroup(charOrUserId);
+    const { invitePlayerToGroup } = await import("../combat/index.js");
+    if (invitePlayerToGroup) {
+      invitePlayerToGroup(charOrUserId);
       showNotification(`👥 Inviting ${name} to group...`, "info");
     }
   }
-};
+}
+
+// Delegated click handler for map/navigation actions
+document.addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (!actionEl) return;
+
+  const action = actionEl.dataset.action;
+  if (action === 'center-player') {
+    centerOnPlayer();
+  } else if (action === 'toggle-district-visibility') {
+    toggleDistrictVisibility();
+  }
+});
 
 // ==================== ARENA RENDERING ====================
 
@@ -435,7 +441,7 @@ export function updateArenas(arenasData) {
 
     if (shouldCleanUp) {
       console.log(`🧹 Garbage collecting stale arena: ${id}`);
-      import("../firebase/firebase-service.js").then(({ removeArenaRTDB }) => {
+      import("../firebase/index.js").then(({ removeArenaRTDB }) => {
         removeArenaRTDB(id);
       });
       return;

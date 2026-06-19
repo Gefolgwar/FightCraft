@@ -11,9 +11,9 @@ import {
   isAdmin,
   getCurrentUser,
   initFirebase,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
 import { EntityConfigManager } from "./admin-entity-config.js";
-import { latLngToH3, ensureH3Loaded } from "../core/h3-spatial.js";
+import { latLngToH3, ensureH3Loaded } from "../procedural/index.js";
 import { validateCitadelCollisions } from "./admin-validators.js";
 
 let templates = [];

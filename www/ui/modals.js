@@ -1,10 +1,11 @@
-import { gameState, recalculateStats } from '../core/gameState.js';
-import { ITEMS_DB } from '../gameplay/data.js';
+import { gameState, recalculateStats, triggerSave } from '../player/index.js';
+import { ITEMS_DB } from '../world/index.js';
 import { showNotification, addEventLog } from './notifications.js';
 import { updateHUD } from './hud.js';
+import { bus } from '../core/event-bus.js';
 
 function saveGame() {
-    if (window.triggerSave) window.triggerSave();
+    triggerSave();
 }
 
 // ==================== EQUIPMENT ====================
@@ -67,7 +68,7 @@ export function renderInventory(filter = 'all') {
     grid.innerHTML = items.map(inv => {
         const item = ITEMS_DB[inv.id];
         if (!item) return '';
-        return `<div class="item-slot rarity-${item.rarity}" onclick="showItemDetails('${inv.id}', '${item.type}')">
+        return `<div class="item-slot rarity-${item.rarity}" data-action="show-item-details" data-item-id="${inv.id}" data-item-type="${item.type}">
             <span>${item.icon}</span>
         </div>`;
     }).join('');
@@ -112,10 +113,9 @@ export function handleEquipSlot(slot) {
     }
 }
 
-// Forward declaration — updateCharacterPanel is in panels.js, but we need it here
-// We use a lazy reference via window to avoid circular imports
+// Forward declaration — panels.js listens for this event and refreshes the character panel.
 function updateCharacterPanel() {
-    if (window.updateCharacterPanel) window.updateCharacterPanel();
+    bus.emit('ui:character-panel-refresh');
 }
 
 export function showItemDetails(itemId, forSlot = null) {
@@ -165,14 +165,14 @@ export function showItemDetails(itemId, forSlot = null) {
 
     if (item.type !== 'consumable') {
         if (canEquip) {
-            actionsHtml += `<button onclick="equipItem('${itemId}', '${slot}')" class="flex-1 py-2 bg-green-600 hover:bg-green-500 rounded-lg">Equip</button>`;
+            actionsHtml += `<button data-action="equip-item" data-item-id="${itemId}" data-slot="${slot}" class="flex-1 py-2 bg-green-600 hover:bg-green-500 rounded-lg">Equip</button>`;
         } else {
             actionsHtml += `<button disabled class="flex-1 py-2 bg-gray-600 rounded-lg opacity-50 cursor-not-allowed">Low Stats</button>`;
         }
     } else {
-        actionsHtml += `<button onclick="useItem('${itemId}')" class="flex-1 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg">Use</button>`;
+        actionsHtml += `<button data-action="use-item" data-item-id="${itemId}" class="flex-1 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg">Use</button>`;
     }
-    actionsHtml += `<button onclick="closeItemModal()" class="flex-1 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg">Close</button>`;
+    actionsHtml += `<button data-action="close-item-modal" class="flex-1 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg">Close</button>`;
 
     document.getElementById('modal-actions').innerHTML = actionsHtml;
     document.getElementById('item-modal').classList.remove('hidden');
@@ -250,7 +250,7 @@ function createStorageDialog() {
         <div class="relative bg-gray-900 border-2 border-green-700 rounded-2xl w-full max-w-lg h-[80vh] flex flex-col shadow-[0_0_50px_rgba(21,128,61,0.3)]">
             <div class="p-4 border-b border-green-800 flex justify-between items-center bg-gray-800/50 rounded-t-2xl">
                  <h2 class="text-xl font-bold text-green-400" id="storage-title">📦 Safe Storage</h2>
-                 <button onclick="window.closeStorage()" class="text-2xl text-gray-400 hover:text-white">✕</button>
+                 <button data-action="close-storage" class="text-2xl text-gray-400 hover:text-white">✕</button>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 space-y-6">
@@ -268,8 +268,8 @@ function createStorageDialog() {
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <button onclick="window.depositGold()" class="flex-1 py-2 bg-yellow-700 hover:bg-yellow-600 rounded text-xs font-bold">Deposit All</button>
-                        <button onclick="window.withdrawGold()" class="flex-1 py-2 bg-green-800 hover:bg-green-700 rounded text-xs font-bold">Withdraw All</button>
+                        <button data-action="deposit-gold" class="flex-1 py-2 bg-yellow-700 hover:bg-yellow-600 rounded text-xs font-bold">Deposit All</button>
+                        <button data-action="withdraw-gold" class="flex-1 py-2 bg-green-800 hover:bg-green-700 rounded text-xs font-bold">Withdraw All</button>
                     </div>
                 </div>
 
@@ -301,7 +301,7 @@ function renderStorage() {
     const invGrid = document.getElementById('storage-inv-grid');
     invGrid.innerHTML = gameState.inventory.map((item, idx) => {
         const data = ITEMS_DB[item.id];
-        return `<div onclick="window.moveItemToStorage(${idx})" class="w-10 h-10 bg-gray-700 rounded border border-gray-600 flex items-center justify-center cursor-pointer hover:bg-gray-600 text-lg" title="${data.name}">
+        return `<div data-action="move-item-to-storage" data-index="${idx}" class="w-10 h-10 bg-gray-700 rounded border border-gray-600 flex items-center justify-center cursor-pointer hover:bg-gray-600 text-lg" title="${data.name}">
             ${data.icon}
         </div>`;
     }).join('');
@@ -310,7 +310,7 @@ function renderStorage() {
     const storage = gameState.storage || [];
     safeGrid.innerHTML = storage.map((item, idx) => {
         const data = ITEMS_DB[item.id];
-        return `<div onclick="window.retrieveItemFromStorage(${idx})" class="w-10 h-10 bg-green-900/40 rounded border border-green-700 flex items-center justify-center cursor-pointer hover:bg-green-800 text-lg" title="${data.name}">
+        return `<div data-action="retrieve-item-from-storage" data-index="${idx}" class="w-10 h-10 bg-green-900/40 rounded border border-green-700 flex items-center justify-center cursor-pointer hover:bg-green-800 text-lg" title="${data.name}">
             ${data.icon}
         </div>`;
     }).join('');
@@ -362,7 +362,7 @@ export function withdrawGold() {
 
 // ==================== LEVELING TABLE ====================
 
-window.showLevelingTable = function () {
+export function showLevelingTable() {
     let modal = document.getElementById('leveling-table-modal');
     if (!modal) {
         modal = document.createElement('div');
@@ -382,7 +382,7 @@ window.showLevelingTable = function () {
         `;
     }
 
-    import('../core/gameState.js').then(({ getStaticMonsters }) => {
+    import('../player/index.js').then(({ getStaticMonsters }) => {
         const monsters = getStaticMonsters();
 
         const groups = {};
@@ -427,7 +427,7 @@ window.showLevelingTable = function () {
                     <h2 class="text-xl font-bold rpg-font text-indigo-300 flex items-center gap-2">
                         <span>📊</span> Leveling & XP Table
                     </h2>
-                    <button onclick="document.getElementById('leveling-table-modal').classList.add('hidden')" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                    <button data-action="close-leveling-table" class="text-gray-400 hover:text-white text-2xl">&times;</button>
                 </div>
 
                 <!-- Content -->
@@ -480,10 +480,7 @@ window.showLevelingTable = function () {
     });
 };
 
-// Window exports
-window.openStorage = openStorage;
-window.closeStorage = closeStorage;
-window.showVaultDialog = function (poi) {
+export function showVaultDialog(poi) {
     const dialog = document.getElementById('storage-dialog');
     if (!dialog) {
         createStorageDialog();
@@ -496,14 +493,38 @@ window.showVaultDialog = function (poi) {
 
     document.getElementById('storage-dialog').classList.remove('hidden');
     renderStorage();
-};
-window.moveItemToStorage = moveItemToStorage;
-window.retrieveItemFromStorage = retrieveItemFromStorage;
-window.depositGold = depositGold;
-window.withdrawGold = withdrawGold;
-window.handleEquipSlot = handleEquipSlot;
-window.showItemDetails = showItemDetails;
-window.equipItem = equipItem;
-window.useItem = useItem;
-window.closeItemModal = closeItemModal;
-window.filterInventory = filterInventory;
+}
+
+// Click delegated handler for modal actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.dataset.action;
+    if (action === 'show-item-details') {
+        showItemDetails(actionEl.dataset.itemId, actionEl.dataset.itemType);
+    } else if (action === 'equip-item') {
+        equipItem(actionEl.dataset.itemId, actionEl.dataset.slot);
+    } else if (action === 'use-item') {
+        useItem(actionEl.dataset.itemId);
+    } else if (action === 'close-item-modal') {
+        closeItemModal();
+    } else if (action === 'close-storage') {
+        closeStorage();
+    } else if (action === 'deposit-gold') {
+        depositGold();
+    } else if (action === 'withdraw-gold') {
+        withdrawGold();
+    } else if (action === 'move-item-to-storage') {
+        moveItemToStorage(parseInt(actionEl.dataset.index));
+    } else if (action === 'retrieve-item-from-storage') {
+        retrieveItemFromStorage(parseInt(actionEl.dataset.index));
+    } else if (action === 'handle-equip-slot') {
+        handleEquipSlot(actionEl.dataset.slotType);
+    } else if (action === 'filter-inventory') {
+        filterInventory(actionEl.dataset.filter);
+    } else if (action === 'close-leveling-table') {
+        const modal = document.getElementById('leveling-table-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+});

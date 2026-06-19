@@ -52,7 +52,7 @@ export {
 } from './zone-generator.js';
 
 // --- Sync engine (IndexedDB caching for Firestore) ---
-export { SyncEngine } from './sync-engine.js';
+export { SyncEngine, clientGeneratedZones } from './sync-engine.js';
 
 // --- Snapshot service (chunked architecture v3) ---
 export {

@@ -3,12 +3,12 @@ import {
   getTemplates,
   saveCityZones,
   saveWorldSnapshot,
-} from "../firebase/firebase-service.js";
-import { CITY_ANCHORS } from "../gameplay/data.js";
-import { WORLD_CITIES } from "../gameplay/world_cities.js";
+} from "../firebase/index.js";
+import { CITY_ANCHORS } from "../world/index.js";
+import { WORLD_CITIES } from "../world/index.js";
 import { generateCityTerritory } from "../map/territory-service.js";
 import { OverpassService } from "../map/overpass-service.js";
-import { SeededRandom } from "../core/random.js";
+import { SeededRandom } from "../shared/index.js";
 import {
   collection,
   writeBatch,

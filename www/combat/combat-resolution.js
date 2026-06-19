@@ -1,11 +1,12 @@
 // Combat Resolution -- victory, defeat, flee, cleanup, arena boundary
-import { gameState, recalculateStats, updateSpawnedObject, getPlayerStats, setSelectedAttackZone, setSelectedDefenseZone } from '../core/gameState.js';
-import { renderStaticMonsters, updateHUD, addEventLog, showNotification, claimCastle, saveGame } from '../auth-ui/ui-controller.js';
+import { gameState, recalculateStats, saveGame } from '../player/index.js';
+import { updateHUD, addEventLog, showNotification } from '../ui/index.js';
 import { bus } from '../core/event-bus.js';
 import { ITEMS_DB, GRID_SETTINGS } from '../world/index.js';
 import { renderStaticMonsters, isInsideArena } from '../map/index.js';
-import { claimCastle, getCurrentUser, removeArenaRTDB, updatePlayerStatus, updateSpawnedObject } from '../firebase/firebase-service.js';
+import { claimCastle, getCurrentUser, removeArenaRTDB, updatePlayerStatus, updateSpawnedObject } from '../firebase/index.js';
 import { setSelectedAttackZone, setSelectedDefenseZone } from './combat-engine.js';
+import { session } from '../core/session.js';
 
 // ==================== VICTORY & DEFEAT ====================
 // ==================== VICTORY & DEFEAT ====================
@@ -202,7 +203,7 @@ export function fleeCombat() {
     if (gameState.combat.monster?.isPlayer) {
         const battleId = gameState.combat.logic?.battleId;
         if (battleId) {
-             import('../firebase/firebase-service.js').then(s => {
+             import('../firebase/index.js').then(s => {
                  if (s.updateBattleRequestStatus) {
                      s.updateBattleRequestStatus(battleId, { status: 'fled' });
                  }
@@ -340,10 +341,10 @@ export function _cleanupCombatState() {
     const arena = gameState.combat?.arena;
     if (arena) {
         removeArenaRTDB(arena.id);
-        import('../map/map.js').then(m => m.removeArenaFromMap(arena.id));
+        import('../map/index.js').then(m => m.removeArenaFromMap(arena.id));
     }
 
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     if (charId) {
         const newStatus = gameState.currentGroup ? 'idle' : 'idle';
         updatePlayerStatus(charId, newStatus, {
@@ -365,7 +366,7 @@ export function arenaDefeat() {
     if (gameState.combat.monster?.isPlayer) {
         const battleId = gameState.combat.logic?.battleId;
         if (battleId) {
-             import('../firebase/firebase-service.js').then(s => {
+             import('../firebase/index.js').then(s => {
                  if (s.updateBattleRequestStatus) {
                      s.updateBattleRequestStatus(battleId, { status: 'fled' });
                  }

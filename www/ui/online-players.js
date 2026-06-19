@@ -1,11 +1,12 @@
 // Online Players - multiplayer UI, admin debug panel, player switching
-import { gameState, recalculateStats } from '../core/gameState.js';
+import { gameState, recalculateStats, triggerSave } from '../player/index.js';
 import { showNotification, addEventLog } from './notifications.js';
 import { updateHUD } from './hud.js';
 import { renderInventory } from './modals.js';
+import { session } from '../core/session.js';
 
 function saveGame() {
-    if (window.triggerSave) window.triggerSave();
+    triggerSave();
 }
 
 // ==================== ONLINE PLAYERS LIST ====================
@@ -17,7 +18,6 @@ export function toggleOnlinePlayersList() {
     const panel = document.getElementById('online-players-panel');
     if (panel) panel.classList.toggle('hidden');
 }
-window.toggleOnlinePlayersList = toggleOnlinePlayersList;
 
 /**
  * Рендер списку онлайн гравців у панель
@@ -31,7 +31,7 @@ export function renderOnlinePlayersList(players) {
 
     if (!content) return;
 
-    const currentCharId = window._currentCharacterId || window._currentlyPlayingCharacterId;
+    const currentCharId = session.currentCharacterId || session.currentlyPlayingCharacterId;
 
     // Фільтруємо себе зі списку
     const otherPlayers = players.filter(p => p.id !== currentCharId);
@@ -84,17 +84,17 @@ export function renderOnlinePlayersList(players) {
                 </div>
                 <!-- Кнопки дій -->
                 <div class="flex gap-1 opacity-70 group-hover:opacity-100 transition-opacity shrink-0">
-                    <button onclick="window.focusOnPlayer('${player.id}', ${player.lat || 0}, ${player.lng || 0})"
+                    <button data-action="focus-on-player" data-player-id="${player.id}" data-lat="${player.lat || 0}" data-lng="${player.lng || 0}"
                         class="w-7 h-7 rounded bg-blue-600/30 hover:bg-blue-500/50 flex items-center justify-center text-xs border border-blue-500/30 transition-colors"
                         title="Focus on map">
                         🔍
                     </button>
-                    <button onclick="window.invitePlayerToGroup('${player.id}')"
+                    <button data-action="invite-player-to-group" data-player-id="${player.id}"
                         class="w-7 h-7 rounded bg-cyan-600/30 hover:bg-cyan-500/50 flex items-center justify-center text-xs border border-cyan-500/30 transition-colors"
                         title="Invite to group">
                         👥
                     </button>
-                    <button onclick="window.challengePlayer('${player.id}', '${name}')"
+                    <button data-action="challenge-player" data-player-id="${player.id}" data-player-name="${name}"
                         class="w-7 h-7 rounded bg-red-600/30 hover:bg-red-500/50 flex items-center justify-center text-xs border border-red-500/30 transition-colors"
                         title="Challenge to PvP">
                         ⚔️
@@ -104,35 +104,36 @@ export function renderOnlinePlayersList(players) {
         </div>`;
     }).join('');
 }
-window.renderOnlinePlayersList = renderOnlinePlayersList;
 
 /**
  * Фокус карти на обраного гравця
  */
-window.focusOnPlayer = function(playerId, lat, lng) {
+export function focusOnPlayer(playerId, lat, lng) {
     if (!lat || !lng) {
         showNotification('Player position unknown', 'warning');
         return;
     }
     // Імпортуємо map функцію щоб перемістити камеру
-    import('../map/map.js').then(({ map }) => {
+    import('../map/index.js').then(({ map }) => {
         if (map) {
             map.setView([lat, lng], 18, { animate: true });
             showNotification(`🔍 Focused on player`, 'info');
         }
     });
-};
+}
 
 /**
  * Виклик на PvP (stub — делегуємо в pvp.js)
  */
-window.challengePlayer = function(playerId, playerName) {
-    if (window.initiatePvPChallenge) {
-        window.initiatePvPChallenge(playerId, playerName);
-    } else {
-        showNotification(`⚔️ PvP challenge sent to ${playerName}!`, 'warning');
-    }
-};
+export function challengePlayer(playerId, playerName) {
+    import('../combat/index.js').then(({ showPlayerInteractionMenu }) => {
+        if (showPlayerInteractionMenu) {
+            showPlayerInteractionMenu(null, playerId, playerName, null, null, false);
+        } else {
+            showNotification(`⚔️ PvP challenge sent to ${playerName}!`, 'warning');
+        }
+    });
+}
 
 // ==================== GROUP INVITE DIALOG ====================
 
@@ -157,11 +158,11 @@ export function showGroupInviteDialog(groupId, inviterName, groupColor, inviterC
             </p>
             <div class="w-full h-1 rounded mb-4" style="background: #22c55e"></div>
             <div class="flex gap-3">
-                <button onclick="window.acceptGroupInvite('${groupId}'); document.getElementById('group-invite-dialog').classList.add('hidden')"
+                <button data-action="accept-group-invite" data-group-id="${groupId}"
                     class="flex-1 py-3 bg-cyan-600 hover:bg-cyan-500 rounded-lg font-bold transition-all">
                     ✅ Join
                 </button>
-                <button onclick="window.declineGroupInvite('${groupId}', '${inviterCharId}'); document.getElementById('group-invite-dialog').classList.add('hidden')"
+                <button data-action="decline-group-invite" data-group-id="${groupId}" data-inviter-char-id="${inviterCharId}"
                     class="flex-1 py-3 bg-gray-600 hover:bg-gray-500 rounded-lg font-bold transition-all">
                     ❌ Decline
                 </button>
@@ -171,7 +172,6 @@ export function showGroupInviteDialog(groupId, inviterName, groupColor, inviterC
 
     dialog.classList.remove('hidden');
 }
-window.showGroupInviteDialog = showGroupInviteDialog;
 
 // ==================== MULTIPLAYER DEBUG UI ====================
 
@@ -179,7 +179,7 @@ window.showGroupInviteDialog = showGroupInviteDialog;
  * Update Multiplayer Debug Panel with current info
  */
 export async function updateMultiplayerDebugUI() {
-    const { getCurrentUser, getAllPlayersForDebug } = await import('../firebase/firebase-service.js');
+    const { getCurrentUser, getAllPlayersForDebug } = await import('../firebase/index.js');
 
     const currentUser = getCurrentUser();
     if (!currentUser) {
@@ -202,8 +202,8 @@ export async function updateMultiplayerDebugUI() {
     // Controlled Level (use optimistic value if available in cached list)
     if (levelEl) {
         let displayLevel = gameState.player.level;
-        if (window._cachedPlayersList) {
-            const selfInCache = window._cachedPlayersList.find(p => p.isSelf);
+        if (session.cachedPlayersList) {
+            const selfInCache = session.cachedPlayersList.find(p => p.isSelf);
             if (selfInCache) displayLevel = selfInCache.level;
         }
         levelEl.textContent = displayLevel;
@@ -221,7 +221,7 @@ export async function updateMultiplayerDebugUI() {
  * Refresh players list dropdown
  */
 export async function refreshPlayersList() {
-    const { getAllPlayersForDebug, isAdmin } = await import('../firebase/firebase-service.js');
+    const { getAllPlayersForDebug, isAdmin } = await import('../firebase/index.js');
     if (!isAdmin()) return;
     try {
         const players = await getAllPlayersForDebug();
@@ -245,16 +245,16 @@ export function updateAdminPlayersList(players) {
 
     if (!listEl) {
         // Retry once after a delay if UI isn't loaded yet (from ui-loader.js)
-        if (!window._adminUiRetry) {
-            window._adminUiRetry = true;
+        if (!session.adminUiRetry) {
+            session.adminUiRetry = true;
             setTimeout(() => updateAdminPlayersList(players), 1000);
         }
         return;
     }
-    window._adminUiRetry = false; // Reset on success
+    session.adminUiRetry = false; // Reset on success
 
     // Store in window for optimistic updates in updateHUD
-    window._cachedPlayersList = players;
+    session.cachedPlayersList = players;
 
     // Update timestamp
     const lastUpdateEl = document.getElementById('mp-last-update');
@@ -311,7 +311,7 @@ export function updateAdminPlayersList(players) {
         if (countEl) {
             const onlineCount = testPlayers.length;
             countEl.textContent = onlineCount.toString();
-            window._cachedOnlinePlayersCount = onlineCount;
+            session.cachedOnlinePlayersCount = onlineCount;
         }
 
         if (panelCount) {
@@ -329,14 +329,11 @@ export function updateAdminPlayersList(players) {
     }
 }
 
-// Export to window for access from app.js
-window.updateAdminPlayersList = updateAdminPlayersList;
-
 /**
  * Create a new test player
  */
-window.createTestPlayer = async function () {
-    const { createTestPlayer } = await import('../firebase/firebase-service.js');
+export async function createTestPlayer() {
+    const { createTestPlayer } = await import('../firebase/index.js');
 
     const newPlayer = await createTestPlayer();
     if (newPlayer) {
@@ -344,19 +341,15 @@ window.createTestPlayer = async function () {
             if (typeof refreshPlayersList === 'function') refreshPlayersList();
         }, 500);
     }
-};
+}
 
 /**
  * Refresh players list (global handler)
  */
-window.refreshPlayersList = async function () {
-    await refreshPlayersList();
-};
-
 /**
  * Delete selected test player
  */
-window.deleteSelectedPlayer = async function () {
+export async function deleteSelectedPlayer() {
     const listEl = document.getElementById('mp-players-list');
     if (!listEl || !listEl.value) {
         showNotification('Select a player to delete', 'warning');
@@ -364,7 +357,7 @@ window.deleteSelectedPlayer = async function () {
     }
 
     const playerId = listEl.value;
-    const { deleteTestPlayer, getAllPlayersForDebug, getCurrentUser } = await import('../firebase/firebase-service.js');
+    const { deleteTestPlayer, getAllPlayersForDebug, getCurrentUser } = await import('../firebase/index.js');
 
     const players = await getAllPlayersForDebug();
     const player = players.find(p => p.id === playerId);
@@ -395,7 +388,7 @@ window.deleteSelectedPlayer = async function () {
 
     const success = await deleteTestPlayer(playerId, ownerUID);
     if (success) {
-        const { otherPlayerMarkers } = await import('../map/map.js');
+        const { otherPlayerMarkers } = await import('../map/index.js');
         if (otherPlayerMarkers[playerId]) {
             otherPlayerMarkers[playerId].remove();
             delete otherPlayerMarkers[playerId];
@@ -410,7 +403,7 @@ window.deleteSelectedPlayer = async function () {
 /**
  * Switch to selected player - FULL CHARACTER CONTROL
  */
-window.switchToPlayer = async function () {
+export async function switchToPlayer() {
     const listEl = document.getElementById('mp-players-list');
     if (!listEl || !listEl.value) {
         showNotification('Select a player to switch to', 'warning');
@@ -418,8 +411,8 @@ window.switchToPlayer = async function () {
     }
 
     const playerId = listEl.value;
-    const { getAllPlayersForDebug, getCurrentUser, loadPlayerDataById } = await import('../firebase/firebase-service.js');
-    const { gameState } = await import('../core/gameState.js');
+    const { getAllPlayersForDebug, getCurrentUser, loadPlayerDataById } = await import('../firebase/index.js');
+    const { gameState } = await import('../player/index.js');
 
     const currentUser = getCurrentUser();
     if (currentUser && playerId === currentUser.uid) {
@@ -441,23 +434,23 @@ window.switchToPlayer = async function () {
     }
 
     // BLOCK SAVING (Critical Fix)
-    window._isSwitching = true;
+    session.isSwitching = true;
     console.log('🔒 Saving blocked (Switching Character)');
 
     showNotification(`Loading ${targetPlayer.name}...`, 'info');
 
     // STEP 1: Save current character if first time switching
-    if (!window._originalPlayer) {
+    if (!session.originalPlayer) {
         try {
-            window._originalPlayer = {
+            session.originalPlayer = {
                 uid: currentUser?.uid,
-                characterId: window._currentCharacterId,
+                characterId: session.currentCharacterId,
                 data: structuredClone(gameState)
             };
         } catch (e) {
-            window._originalPlayer = {
+            session.originalPlayer = {
                 uid: currentUser?.uid,
-                characterId: window._currentCharacterId,
+                characterId: session.currentCharacterId,
                 data: {
                     player: { ...gameState.player, position: { ...gameState.player.position } },
                     position: { ...gameState.player.position },
@@ -469,13 +462,13 @@ window.switchToPlayer = async function () {
                 }
             };
         }
-        console.log('✅ Saved original player:', window._originalPlayer.characterId?.substring(0, 12));
+        console.log('✅ Saved original player:', session.originalPlayer.characterId?.substring(0, 12));
     }
 
     // STEP 2: SAVE current character to Firebase before switching
-    const { saveCharacter } = await import('../firebase/firebase-service.js');
+    const { saveCharacter } = await import('../firebase/index.js');
 
-    const currentCharId = window._currentlyPlayingCharacterId || window._currentCharacterId;
+    const currentCharId = session.currentlyPlayingCharacterId || session.currentCharacterId;
     const currentPosition = gameState.player.position ? { ...gameState.player.position } : null;
     const currentName = gameState.player.name;
 
@@ -491,7 +484,7 @@ window.switchToPlayer = async function () {
     }
 
     // STEP 3: Add current character to "other players" list (make them visible on map)
-    const { otherPlayerMarkers, createPlayerMarker, updatePlayerPosition, updatePlayerMarkerIcon } = await import('../map/map.js');
+    const { otherPlayerMarkers, createPlayerMarker, updatePlayerPosition, updatePlayerMarkerIcon } = await import('../map/index.js');
 
     const currentAvatar = gameState.player.avatar || '🧙';
     const currentLevel = gameState.player.level || 1;
@@ -557,8 +550,8 @@ window.switchToPlayer = async function () {
     }
 
     // STEP 5: Update global playing character ID and controlling flag
-    window._currentlyPlayingCharacterId = playerId;
-    window._controllingPlayer = {
+    session.currentlyPlayingCharacterId = playerId;
+    session.controllingPlayer = {
         id: playerId,
         name: targetPlayer.name,
         isTestPlayer: true
@@ -575,9 +568,7 @@ window.switchToPlayer = async function () {
 
     // STEP 7: Update UI
     updateHUD();
-    if (window.renderInventory) {
-        renderInventory();
-    }
+    renderInventory();
 
     // Update avatars in UI
     ['hud-avatar-icon', 'char-avatar-icon', 'inv-avatar-icon'].forEach(id => {
@@ -617,33 +608,33 @@ window.switchToPlayer = async function () {
     });
 
     // UNBLOCK SAVING
-    window._isSwitching = false;
+    session.isSwitching = false;
     console.log('🔓 Saving unblocked');
-};
+}
 
 /**
  * Return to original player
  */
-window.returnToSelf = async function () {
-    if (!window._originalPlayer) {
+export async function returnToSelf() {
+    if (!session.originalPlayer) {
         showNotification('Already controlling yourself', 'info');
         return;
     }
 
     showNotification('Returning to your character...', 'info');
 
-    const { gameState } = await import('../core/gameState.js');
-    const { otherPlayerMarkers, createPlayerMarker, updatePlayerPosition, updatePlayerMarkerIcon } = await import('../map/map.js');
+    const { gameState } = await import('../player/index.js');
+    const { otherPlayerMarkers, createPlayerMarker, updatePlayerPosition, updatePlayerMarkerIcon } = await import('../map/index.js');
 
     // STEP 1: SAVE current character (test player) to Firebase
-    const currentCharId = window._currentlyPlayingCharacterId;
+    const currentCharId = session.currentlyPlayingCharacterId;
     const currentPosition = gameState.player.position;
     const currentName = gameState.player.name;
     const currentAvatar = gameState.player.avatar || '🤖';
     const currentLevel = gameState.player.level || 1;
 
-    if (currentCharId && currentCharId !== window._currentCharacterId) {
-        const { saveCharacter, getCurrentUser } = await import('../firebase/firebase-service.js');
+    if (currentCharId && currentCharId !== session.currentCharacterId) {
+        const { saveCharacter, getCurrentUser } = await import('../firebase/index.js');
         const currentUser = getCurrentUser();
 
         if (currentUser) {
@@ -676,8 +667,8 @@ window.returnToSelf = async function () {
     }
 
     // STEP 2: Restore original player data to gameState
-    Object.assign(gameState, window._originalPlayer.data);
-    gameState.id = window._originalPlayer.characterId || window._currentCharacterId;
+    Object.assign(gameState, session.originalPlayer.data);
+    gameState.id = session.originalPlayer.characterId || session.currentCharacterId;
 
     if (gameState.player.position) {
         gameState.position = { ...gameState.player.position };
@@ -686,11 +677,11 @@ window.returnToSelf = async function () {
     gameState.isTestPlayer = false;
 
     // STEP 3: Restore original character ID and clear controlling flag
-    window._currentlyPlayingCharacterId = window._originalPlayer.characterId || window._currentCharacterId;
-    delete window._controllingPlayer;
+    session.currentlyPlayingCharacterId = session.originalPlayer.characterId || session.currentCharacterId;
+    session.controllingPlayer = null;
 
     // STEP 4: Remove original character from "other players" (they're now "you" again)
-    const originalCharId = window._originalPlayer.characterId || window._currentCharacterId;
+    const originalCharId = session.originalPlayer.characterId || session.currentCharacterId;
     if (otherPlayerMarkers[originalCharId]) {
         otherPlayerMarkers[originalCharId].remove();
         delete otherPlayerMarkers[originalCharId];
@@ -699,13 +690,11 @@ window.returnToSelf = async function () {
 
     // STEP 5: Clear saved state
     const originalName = gameState.player.name;
-    delete window._originalPlayer;
+    session.originalPlayer = null;
 
     // STEP 6: Update UI
     updateHUD();
-    if (window.renderInventory) {
-        renderInventory();
-    }
+    renderInventory();
 
     ['hud-avatar-icon', 'char-avatar-icon', 'inv-avatar-icon'].forEach(id => {
         const el = document.getElementById(id);
@@ -736,15 +725,15 @@ window.returnToSelf = async function () {
     showNotification(`✅ Back to ${originalName}!`, 'success');
 
     console.log('✅ Returned to original character');
-};
+}
 
 
 /**
  * Show all players on map - center map on all player markers
  */
-window.showAllPlayersOnMap = async function () {
-    const { getAllPlayersForDebug } = await import('../firebase/firebase-service.js');
-    const { map } = await import('../map/map.js');
+export async function showAllPlayersOnMap() {
+    const { getAllPlayersForDebug } = await import('../firebase/index.js');
+    const { map } = await import('../map/index.js');
 
     try {
         const players = await getAllPlayersForDebug();
@@ -785,14 +774,14 @@ window.showAllPlayersOnMap = async function () {
         console.error('Error showing all players:', error);
         showNotification('Failed to center map', 'error');
     }
-};
+}
 
 // ==================== MULTIPLAYER PANEL (ON MAP) ====================
 
 /**
  * Toggle multiplayer panel visibility
  */
-window.toggleMultiplayerPanel = function () {
+export function toggleMultiplayerPanel() {
     const content = document.getElementById('mp-panel-content');
     const toggle = document.getElementById('mp-panel-toggle');
 
@@ -805,56 +794,56 @@ window.toggleMultiplayerPanel = function () {
         content.classList.add('hidden');
         toggle.textContent = '▶';
     }
-};
+}
 
 /**
  * View selected player from panel
  */
-window.mpPanelViewPlayer = function () {
+export function mpPanelViewPlayer() {
     const select = document.getElementById('mp-panel-players');
     if (select && select.value) {
         const mainSelect = document.getElementById('mp-players-list');
         if (mainSelect) {
             mainSelect.value = select.value;
         }
-        window.switchToPlayer();
+        switchToPlayer();
     }
-};
+}
 
 /**
  * Delete selected player from panel
  */
-window.mpPanelDeletePlayer = function () {
+export function mpPanelDeletePlayer() {
     const select = document.getElementById('mp-panel-players');
     if (select && select.value) {
         const mainSelect = document.getElementById('mp-players-list');
         if (mainSelect) {
             mainSelect.value = select.value;
         }
-        window.deleteSelectedPlayer();
+        deleteSelectedPlayer();
     }
-};
+}
 
 /**
  * Show all players on map from panel
  */
-window.mpPanelShowAll = function () {
-    window.showAllPlayersOnMap();
-};
+export function mpPanelShowAll() {
+    showAllPlayersOnMap();
+}
 
 /**
  * Create test player from panel
  */
-window.mpPanelCreate = function () {
+export function mpPanelCreate() {
     showNotification("Feature Removed: Test Players", 'warning');
-};
+}
 
 // Download Backup Handler
-window.downloadBackup = async function () {
+export async function downloadBackup() {
     if (!confirm('Download full database backup (JSON)?')) return;
     try {
         const { getDocs, collection, collectionGroup, query } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
-        const { getDb } = await import('../firebase/firebase-service.js');
+        const { getDb } = await import('../firebase/index.js');
         const db = getDb();
 
         const users = [];
@@ -877,6 +866,31 @@ window.downloadBackup = async function () {
         console.error(e);
         alert('Backup failed: ' + e.message);
     }
-};
+}
+
+document.addEventListener('click', async (event) => {
+    const actionEl = event.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.dataset.action;
+    if (action === 'toggle-online-players-list') {
+        toggleOnlinePlayersList();
+    } else if (action === 'focus-on-player') {
+        focusOnPlayer(actionEl.dataset.playerId, Number(actionEl.dataset.lat), Number(actionEl.dataset.lng));
+    } else if (action === 'invite-player-to-group') {
+        const { invitePlayerToGroup } = await import('../combat/index.js');
+        invitePlayerToGroup(actionEl.dataset.playerId);
+    } else if (action === 'challenge-player') {
+        challengePlayer(actionEl.dataset.playerId, actionEl.dataset.playerName);
+    } else if (action === 'accept-group-invite') {
+        const { acceptGroupInvite } = await import('../combat/index.js');
+        await acceptGroupInvite(actionEl.dataset.groupId);
+        document.getElementById('group-invite-dialog')?.classList.add('hidden');
+    } else if (action === 'decline-group-invite') {
+        const { declineGroupInvite } = await import('../combat/index.js');
+        await declineGroupInvite(actionEl.dataset.groupId, actionEl.dataset.inviterCharId);
+        document.getElementById('group-invite-dialog')?.classList.add('hidden');
+    }
+});
 
 console.log('✅ Online Players module loaded');

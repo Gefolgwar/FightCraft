@@ -123,17 +123,30 @@ export function initLogger() {
   console.log("🚀 Mobile Logger Initialized");
 }
 
-window.toggleDebugConsole = function () {
+export function toggleDebugConsole() {
   const panel = document.getElementById("debug-console-panel");
   if (panel) {
     panel.classList.toggle("hidden");
   }
-};
+}
 
-window.clearDebugConsole = function () {
+export function clearDebugConsole() {
   const content = document.getElementById("debug-console-content");
   if (content) {
     content.innerHTML =
       '<div class="text-gray-500 italic">-- Console cleared --</div>';
   }
-};
+}
+
+// Delegated click handler for debug console actions
+document.addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (!actionEl) return;
+
+  const action = actionEl.dataset.action;
+  if (action === 'toggle-debug-console') {
+    toggleDebugConsole();
+  } else if (action === 'clear-debug-console') {
+    clearDebugConsole();
+  }
+});

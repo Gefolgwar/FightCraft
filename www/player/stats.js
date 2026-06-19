@@ -1,6 +1,9 @@
-import { ITEMS_DB } from '../gameplay/data.js';
+import { ITEMS_DB } from '../world/index.js';
 import { gameState } from './game-state.js';
 import { bus } from '../core/event-bus.js';
+import { session } from '../core/session.js';
+import { showNotification, addEventLog } from '../ui/notifications.js';
+import { updatePlayerInteractionRadius } from '../map/index.js';
 
 export function recalculateStats() {
     const p = gameState.player;
@@ -50,12 +53,10 @@ export function recalculateStats() {
     p.effective = effective;
 
     if (oldRadius !== p.interactionRadius) {
-        if (window.updatePlayerInteractionRadius) {
-            window.updatePlayerInteractionRadius(p.interactionRadius);
-        }
+        updatePlayerInteractionRadius(p.interactionRadius);
     }
 
-    if (window.triggerSave) window.triggerSave();
+    bus.emit('player:trigger-save');
     bus.emit('player:stats-changed', p);
     return p;
 }
@@ -70,9 +71,9 @@ export function addXP(amount, source = "Debug") {
     levelsGained++;
   }
 
-  if (window.updateHUD) window.updateHUD();
+  bus.emit('player:stats-changed', gameState.player);
   if (source === "Debug") {
-    if (window.addEventLog) window.addEventLog(`🧪 Gained ${amount} XP (Debug)`, "success");
+    addEventLog(`🧪 Gained ${amount} XP (Debug)`, "success");
   }
   return levelsGained > 0;
 }
@@ -93,21 +94,16 @@ export function levelUp() {
   gameState.player.hp = stats.maxHp;
   gameState.player.maxHp = stats.maxHp;
 
-  if (window.showNotification) {
-    window.showNotification(
-      `⭐ LEVEL UP! You are now level ${gameState.player.level}!`,
-      "success",
-    );
-  }
-  if (window.addEventLog) {
-    window.addEventLog(`⭐ Level Up! Reached level ${gameState.player.level}`, "level");
-  }
-  if (window.updateHUD) window.updateHUD();
+  showNotification(
+    `⭐ LEVEL UP! You are now level ${gameState.player.level}!`,
+    "success",
+  );
+  addEventLog(`⭐ Level Up! Reached level ${gameState.player.level}`, "level");
+  bus.emit('player:stats-changed', gameState.player);
 
-  if (window._cachedPlayersList && window.updateAdminPlayersList) {
-    const currentCharId =
-      window._currentCharacterId || window._currentlyPlayingCharacterId;
-    const selfInCache = window._cachedPlayersList.find(
+  if (session.cachedPlayersList) {
+    const currentCharId = session.currentCharacterId || session.currentlyPlayingCharacterId;
+    const selfInCache = session.cachedPlayersList.find(
       (p) => p.id === currentCharId || p.isSelf,
     );
     if (selfInCache) {
@@ -115,11 +111,10 @@ export function levelUp() {
         `[INSTANT] ⚡ Multi-Admin updated: Lv.${selfInCache.level} -> Lv.${gameState.player.level}`,
       );
       selfInCache.level = gameState.player.level;
-      window.updateAdminPlayersList(window._cachedPlayersList);
     }
   }
 
-  if (window.saveGame) window.saveGame();
+  bus.emit('player:trigger-save', { immediate: true });
 }
 
 

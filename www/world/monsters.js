@@ -2,10 +2,11 @@
 import { MONSTER_LIBRARY, CITY_ANCHORS } from "./data.js";
 import { getDistance } from "../map/index.js";
 import {
+  gameState,
   setStaticMonsters,
   getStaticMonsters,
   STATIC_MONSTER_KEY,
-} from "../core/gameState.js";
+} from "../player/index.js";
 import { bus } from "../core/event-bus.js";
 
 // Procedural engine integration (H3-based deterministic monsters)
@@ -270,12 +271,12 @@ export function loadStaticMonsters() {
         return [];
       } else {
         const isAdmin =
-          window.gameState &&
-          window.gameState.player &&
-          window.gameState.player.role === "admin";
+          gameState &&
+          gameState.player &&
+          gameState.player.role === "admin";
         const playerPos =
-          window.gameState && window.gameState.player
-            ? window.gameState.player.position
+          gameState && gameState.player
+            ? gameState.player.position
             : null;
         let filteredMonsters = monsters;
         if (!isAdmin && playerPos && window.turf) {
@@ -308,7 +309,7 @@ export function loadStaticMonsters() {
  */
 export async function initProceduralEngine() {
   try {
-    const engine = await import("../core/procedural-engine.js");
+    const engine = await import("../procedural/index.js");
     _generateMonstersForCell = engine.generateMonstersForCell;
     _getMonstersForViewport = engine.getMonstersForViewport;
     _getMonsterById = engine.getMonsterById;

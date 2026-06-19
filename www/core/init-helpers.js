@@ -1,6 +1,6 @@
 // Init helpers — shared logic extracted from app.js to eliminate duplication
 // between init() and startGameWithCharacter()
-import { gameState, recalculateStats } from "./gameState.js";
+import { gameState, recalculateStats } from "../player/index.js";
 import {
   getCurrentUser,
   isAdmin,
@@ -12,14 +12,14 @@ import {
   fetchSpawnedObjectsOnce,
   getTemplates,
   saveDiscoveredCastle,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
 import {
   updateHUD,
   addEventLog,
   updateEventLogDisplay,
   updateAdminPlayersList,
   renderOnlinePlayersList,
-} from "../auth-ui/ui-controller.js";
+} from "../ui/index.js";
 import {
   initMap,
   updateOtherPlayers,
@@ -27,14 +27,17 @@ import {
   updateVisibility,
   initH3Territory,
 } from "../map/index.js";
-import { mergeProceduralAndManual } from "../gameplay/world-merge.js";
-import { initPvP } from "../gameplay/pvp.js";
+import { mergeProceduralAndManual } from "../world/index.js";
+import { initPvP } from "../combat/index.js";
 import { initKingdom } from "../map/kingdom.js";
 import { getCitadels } from "../map/territory-service.js";
 import { initDiscoveryService } from "./discovery-service.js";
 import { startGameLoops } from "./game-loops.js";
 import { initSaveSystem } from "../player/save-load.js";
 import { initializeDebugMode } from "./debug.js";
+import { session } from "./session.js";
+
+let _combatReconnectionChecked = false;
 
 /**
  * Restore BigInt values and ensure base stats exist on gameState.player.
@@ -77,7 +80,7 @@ export async function loadAndRenderWorld() {
     (o) => o.type === "shop" || o.type === "castle" || o.type === "vault",
   );
 
-  const { setStaticMonsters } = await import("./gameState.js");
+  const { setStaticMonsters } = await import("../player/index.js");
   setStaticMonsters(freshMonsters);
   renderStaticMonsters(true);
 
@@ -95,7 +98,7 @@ export async function loadAndRenderWorld() {
  */
 export async function initSubscriptionsAndSubsystems() {
   subscribeToPlayersRTDB((players) => {
-    const currentCharId = window._currentCharacterId || window._currentlyPlayingCharacterId;
+    const currentCharId = session.currentCharacterId || session.currentlyPlayingCharacterId;
     updateOtherPlayers(players);
     renderOnlinePlayersList(players);
 
@@ -111,18 +114,18 @@ export async function initSubscriptionsAndSubsystems() {
       }
 
       // Combat reconnection — runs once per session
-      if (!window._combatReconnectionChecked) {
-        window._combatReconnectionChecked = true;
+      if (!_combatReconnectionChecked) {
+        _combatReconnectionChecked = true;
         if (selfData.status === "in_combat" && !gameState.combat) {
           console.log("🔄 Reconnecting to active combat:", selfData.combatId);
           const combatId = selfData.combatId || "";
           if (combatId.startsWith("combat_")) {
-            import("../gameplay/combat.js").then((c) => c.joinUnifiedCombat(combatId));
+            import("../combat/index.js").then((c) => c.joinUnifiedCombat(combatId));
           } else if (combatId.startsWith("arena_-")) {
             const battleId = combatId.replace("arena_", "");
-            import("../gameplay/combat.js").then((c) => c.startPvPCombat(battleId));
+            import("../combat/index.js").then((c) => c.startPvPCombat(battleId));
           } else {
-            import("../gameplay/combat.js").then((c) => {
+            import("../combat/index.js").then((c) => {
               if (c._cleanupCombatState) c._cleanupCombatState();
             });
           }
@@ -148,10 +151,10 @@ export async function initSubscriptionsAndSubsystems() {
 
   initH3Territory().catch((e) => console.warn("⚠️ H3 territory init:", e.message));
 
-  const { initGroups } = await import("../gameplay/groups.js");
+  const { initGroups } = await import("../combat/index.js");
   initGroups();
 
-  const { subscribeToArenas } = await import("../firebase/firebase-service.js");
+  const { subscribeToArenas } = await import("../firebase/index.js");
   subscribeToArenas((arenasData) => {
     import("../map/index.js").then(({ updateArenas }) => updateArenas(arenasData));
   });

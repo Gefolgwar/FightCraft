@@ -85,7 +85,7 @@
         </div>
 
         <!-- Login Form -->
-        <form id="login-form" class="glass rounded-2xl p-8" onsubmit="event.preventDefault(); handleLogin();">
+        <form id="login-form" class="glass rounded-2xl p-8">
             <h2 class="text-xl font-bold text-white mb-6 text-center">Welcome Back</h2>
 
             <div class="space-y-4">
@@ -109,7 +109,7 @@
                 </button>
 
                 <div class="text-center">
-                    <button type="button" onclick="showForgotPassword()" class="text-sm text-purple-400 hover:text-purple-300">
+                    <button type="button" data-action="show-forgot-password" class="text-sm text-purple-400 hover:text-purple-300">
                         Forgot password?
                     </button>
                 </div>
@@ -117,14 +117,14 @@
                 <hr class="border-gray-700 my-4">
 
                 <p class="text-center text-gray-400 text-sm">Don't have an account?</p>
-                <button type="button" onclick="showRegisterForm()" class="w-full py-3 rounded-lg font-bold text-white btn-secondary">
+                <button type="button" data-action="show-register-form" class="w-full py-3 rounded-lg font-bold text-white btn-secondary">
                     📝 Create Account
                 </button>
             </div>
         </form>
 
         <!-- Register Form -->
-        <form id="register-form" class="glass rounded-2xl p-8 hidden" onsubmit="event.preventDefault(); handleRegister();">
+        <form id="register-form" class="glass rounded-2xl p-8 hidden">
             <h2 class="text-xl font-bold text-white mb-6 text-center">Create Account</h2>
 
             <div class="space-y-4">
@@ -161,14 +161,14 @@
 
                 <hr class="border-gray-700 my-4">
 
-                <button type="button" onclick="showLoginForm()" class="w-full py-3 rounded-lg font-bold text-white btn-secondary">
+                <button type="button" data-action="show-login-form" class="w-full py-3 rounded-lg font-bold text-white btn-secondary">
                     ← Back to Login
                 </button>
             </div>
         </form>
 
         <!-- Forgot Password Form -->
-        <form id="forgot-form" class="glass rounded-2xl p-8 hidden" onsubmit="event.preventDefault(); handleForgotPassword();">
+        <form id="forgot-form" class="glass rounded-2xl p-8 hidden">
             <h2 class="text-xl font-bold text-white mb-6 text-center">Reset Password</h2>
 
             <div class="space-y-4">
@@ -191,7 +191,7 @@
 
                 <hr class="border-gray-700 my-4">
 
-                <button type="button" onclick="showLoginForm()" class="w-full py-3 rounded-lg font-bold text-white btn-secondary">
+                <button type="button" data-action="show-login-form" class="w-full py-3 rounded-lg font-bold text-white btn-secondary">
                     ← Back to Login
                 </button>
             </div>
@@ -250,23 +250,23 @@
         });
 
         // Form switching
-        window.showLoginForm = function () {
+        function showLoginForm() {
             document.getElementById('login-form').classList.remove('hidden');
             document.getElementById('register-form').classList.add('hidden');
             document.getElementById('forgot-form').classList.add('hidden');
-        };
+        }
 
-        window.showRegisterForm = function () {
+        function showRegisterForm() {
             document.getElementById('login-form').classList.add('hidden');
             document.getElementById('register-form').classList.remove('hidden');
             document.getElementById('forgot-form').classList.add('hidden');
-        };
+        }
 
-        window.showForgotPassword = function () {
+        function showForgotPassword() {
             document.getElementById('login-form').classList.add('hidden');
             document.getElementById('register-form').classList.add('hidden');
             document.getElementById('forgot-form').classList.remove('hidden');
-        };
+        }
 
         // Timer variable
         let loadingInterval;
@@ -315,7 +315,7 @@
         }
 
         // Login handler
-        window.handleLogin = async function () {
+        async function handleLogin() {
             hideError('login');
 
             const email = document.getElementById('login-email').value.trim();
@@ -374,10 +374,10 @@
 
                 showError('login', message);
             }
-        };
+        }
 
         // Register handler
-        window.handleRegister = async function () {
+        async function handleRegister() {
             hideError('register');
 
             const name = document.getElementById('register-name').value.trim();
@@ -441,10 +441,10 @@
 
                 showError('register', message);
             }
-        };
+        }
 
         // Forgot password handler
-        window.handleForgotPassword = async function () {
+        async function handleForgotPassword() {
             const email = document.getElementById('forgot-email').value.trim();
             const messageEl = document.getElementById('forgot-message');
 
@@ -475,7 +475,35 @@
                     : 'Failed to send reset link';
                 messageEl.classList.remove('hidden');
             }
-        };
+        }
+
+        // Form submit handlers
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleLogin();
+        });
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleRegister();
+        });
+        document.getElementById('forgot-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleForgotPassword();
+        });
+
+        // Switch forms delegated click handler
+        document.addEventListener('click', (e) => {
+            const actionEl = e.target.closest('[data-action]');
+            if (!actionEl) return;
+            const action = actionEl.dataset.action;
+            if (action === 'show-forgot-password') {
+                showForgotPassword();
+            } else if (action === 'show-register-form') {
+                showRegisterForm();
+            } else if (action === 'show-login-form') {
+                showLoginForm();
+            }
+        });
 
         // Enter key handlers
         document.getElementById('login-password').addEventListener('keypress', (e) => {

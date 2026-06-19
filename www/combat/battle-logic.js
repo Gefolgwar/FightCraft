@@ -40,7 +40,7 @@ export class BattleLogic {
         const path = `battles/${this.battleId}/rounds/${this.currentRound}/${this.role}_choice`;
 
         // 2. Perform Network Update
-        const { updateRTDB } = await import('../firebase/firebase-service.js');
+        const { updateRTDB } = await import('../firebase/index.js');
         const success = await updateRTDB(path, choice);
 
         if (!success) {
@@ -118,7 +118,7 @@ export class BattleLogic {
         // P1 has own stats in 'recalculateStats()'.
 
         try {
-            const { gameState, recalculateStats } = await import('../core/gameState.js');
+            const { gameState, recalculateStats } = await import('../player/index.js');
 
             // Host is ALWAYS Player 1
             const p1Stats = recalculateStats();
@@ -161,7 +161,7 @@ export class BattleLogic {
             };
 
             const path = `battles/${this.battleId}/rounds/${this.currentRound}/result`;
-            const { updateRTDB } = await import('../firebase/firebase-service.js');
+            const { updateRTDB } = await import('../firebase/index.js');
             await updateRTDB(path, result);
         } catch (e) {
             console.error("❌ PvP Resolve Error:", e);

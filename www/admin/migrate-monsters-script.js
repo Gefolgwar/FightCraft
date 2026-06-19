@@ -1,8 +1,8 @@
 // One-time Migration Script: Monster Templates to Firestore
 // Run this in browser console on the game page while logged in as admin
 
-import { MONSTER_LIBRARY } from '../gameplay/data.js';
-import { saveTemplate } from '../firebase/firebase-service.js';
+import { MONSTER_LIBRARY } from '../world/index.js';
+import { saveTemplate } from '../firebase/index.js';
 
 async function migrateMonsterTemplates() {
     console.log('🚀 Starting Monster Templates Migration...');

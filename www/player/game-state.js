@@ -1,3 +1,5 @@
+import { bus } from '../core/event-bus.js';
+
 export let gameState = {
     player: {
         level: 1,
@@ -39,8 +41,8 @@ export function updatePlayer(updates) {
     gameState.player = { ...gameState.player, ...updates };
 
     const isOnlyPosition = Object.keys(updates).length === 1 && updates.position;
-    if (window.triggerSave && !isOnlyPosition) {
-        window.triggerSave();
+    if (!isOnlyPosition) {
+        bus.emit('player:trigger-save');
     }
 }
 

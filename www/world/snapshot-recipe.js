@@ -9,7 +9,7 @@
  * Constraint: only ONE recipe can be "active" at any time.
  */
 
-import { getDB, trackUsage } from "../firebase/firebase-service.js";
+import { getDB, trackUsage } from "../firebase/index.js";
 
 // ─── Schema Defaults ────────────────────────────────────────────────
 

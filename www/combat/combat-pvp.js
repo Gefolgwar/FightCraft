@@ -1,6 +1,6 @@
 // Combat PvP -- PvP combat execution and round handling
 import { gameState } from '../player/index.js';
-import { showNotification } from '../auth-ui/ui-controller.js';
+import { showNotification } from '../ui/index.js';
 import { startCombat, setSelectedAttackZone, setSelectedDefenseZone } from './combat-engine.js';
 import { victory, defeat, pvpDraw } from './combat-resolution.js';
 
@@ -10,7 +10,7 @@ export async function startPvPCombat(battleId) {
     console.log("⚔️ Starting PvP Combat for Battle:", battleId);
 
     // 1. Fetch Battle Data
-    const { getBattleRequest, getCharacter, getCurrentUser } = await import('../firebase/firebase-service.js');
+    const { getBattleRequest, getCharacter, getCurrentUser } = await import('../firebase/index.js');
     const battleData = await getBattleRequest(battleId);
     if (!battleData) {
         showNotification("❌ Battle data not found!", "error");
@@ -28,7 +28,7 @@ export async function startPvPCombat(battleId) {
 
     // 3. Fetch Opponent Data
     // TRY RTDB FIRST (Public & Fast)
-    const { getLivePlayer } = await import('../firebase/firebase-service.js');
+    const { getLivePlayer } = await import('../firebase/index.js');
     let opponent = await getLivePlayer(opponentCharId);
 
     if (!opponent) {
@@ -84,7 +84,7 @@ export async function startPvPCombat(battleId) {
 
     // 6. Initialize Battle Logic
     const { BattleLogic } = await import('./battle-logic.js?v=2');
-    const { subscribeToPath } = await import('../firebase/firebase-service.js');
+    const { subscribeToPath } = await import('../firebase/index.js');
 
     // Determine Role
     const role = isAttacker ? 'player1' : 'player2';
@@ -194,7 +194,7 @@ export async function startPvPCombat(battleId) {
                     showNotification('🏆 Opponent forfeited! Victory!', 'success');
 
                     // Встановити статус батлу як "fled"
-                    import('../firebase/firebase-service.js').then(s => {
+                    import('../firebase/index.js').then(s => {
                         if (s.updateBattleRequestStatus) {
                             s.updateBattleRequestStatus(battleId, { status: 'fled' });
                         }

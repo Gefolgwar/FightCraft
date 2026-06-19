@@ -1,4 +1,4 @@
-import { initFirebase, isAdmin, getCurrentUser } from '../firebase/firebase-service.js';
+import { initFirebase, isAdmin, getCurrentUser } from '../firebase/index.js';
 
 /**
  * Ensures the user has admin access before initializing the page.

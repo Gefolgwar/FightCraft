@@ -3,8 +3,8 @@
  * This module checks if the game initialized correctly and helps identify 
  * why some elements might be missing or slow.
  */
-import { gameState } from './gameState.js';
-import { isAdmin, getCurrentUser } from '../firebase/firebase-service.js';
+import { gameState } from '../player/index.js';
+import { isAdmin, getCurrentUser } from '../firebase/index.js';
 
 export function runStartupDiagnostics() {
     console.log('🧪 Running Startup Diagnostics...');
@@ -39,6 +39,3 @@ export function runStartupDiagnostics() {
 
     return results;
 }
-
-// Expose to window for manual checks
-window.runDiagnostics = runStartupDiagnostics;

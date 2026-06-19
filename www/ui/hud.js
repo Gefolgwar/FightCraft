@@ -1,5 +1,6 @@
-import { gameState, recalculateStats } from '../core/gameState.js';
+import { gameState, recalculateStats } from '../player/index.js';
 import { bus } from '../core/event-bus.js';
+import { session } from '../core/session.js';
 
 
 export function formatBigInt(value) {
@@ -37,13 +38,15 @@ export function updateHUD() {
     setText('points-inline', p.statPoints);
     setText('stat-points', p.statPoints);
 
-    if (window.updatePlayerMarkerIcon) {
-        window.updatePlayerMarkerIcon(p.avatar || '🧙', p.level || 1, p.name || 'YOU');
-    }
+    bus.emit('map:player-marker-icon-update', {
+        avatar: p.avatar || '🧙',
+        level: p.level || 1,
+        name: p.name || 'YOU',
+    });
 
-    if (window._cachedPlayersList) {
-        const currentCharId = window._currentCharacterId || window._currentlyPlayingCharacterId;
-        const selfInCache = window._cachedPlayersList.find(player => player.id === currentCharId || player.isSelf);
+    if (session.cachedPlayersList) {
+        const currentCharId = session.currentCharacterId || session.currentlyPlayingCharacterId;
+        const selfInCache = session.cachedPlayersList.find(player => player.id === currentCharId || player.isSelf);
         if (selfInCache && Number(selfInCache.level) !== Number(p.level)) {
             console.log(`[OPTIMISTIC] ⭐ Updating Admin UI level locally: ${selfInCache.level} -> ${p.level}`);
             selfInCache.level = p.level;
@@ -78,8 +81,6 @@ export function updateDistrictHUD() {
         hud.classList.add('hidden');
     }
 }
-
-window.updateDistrictHUD = updateDistrictHUD;
 
 // Event Bus Subscriptions
 bus.on('player:stats-changed', () => {

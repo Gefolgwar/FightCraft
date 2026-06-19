@@ -4,7 +4,7 @@
 // When a player enters an H3 Res 6 cell for the first time,
 // query Overpass for historic landmarks and create castle documents.
 
-import { latLngToH3, h3ToLatLng, h3ToBoundary, ensureH3Loaded } from './h3-spatial.js';
+import { latLngToH3, h3ToLatLng, h3ToBoundary, ensureH3Loaded } from '../procedural/index.js';
 import { OverpassService } from '../map/overpass-service.js';
 
 // ── Constants ───────────────────────────────────────────────────

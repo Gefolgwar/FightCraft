@@ -1,0 +1,2052 @@
+{
+  "capacitor.config.json": {
+    "mtime": 1769191578.0,
+    "ast_hash": "2c29d14c5091a3ebab0a71a12f9e292b",
+    "semantic_hash": "2c29d14c5091a3ebab0a71a12f9e292b"
+  },
+  "firebase.json": {
+    "mtime": 1776590646.6143584,
+    "ast_hash": "622bed54190f43d4b3ceb957fa9568a1",
+    "semantic_hash": "622bed54190f43d4b3ceb957fa9568a1"
+  },
+  "jsconfig.json": {
+    "mtime": 1777215698.3496997,
+    "ast_hash": "b6ed0ff61c39db3f39252f259f38b20e",
+    "semantic_hash": "b6ed0ff61c39db3f39252f259f38b20e"
+  },
+  "package.json": {
+    "mtime": 1781342417.2553625,
+    "ast_hash": "85f46a0e9e3d7d5da698a7f86362a705",
+    "semantic_hash": "85f46a0e9e3d7d5da698a7f86362a705"
+  },
+  "skills-lock.json": {
+    "mtime": 1778278031.6825435,
+    "ast_hash": "afe02e9394936c862b0cac5345f38869",
+    "semantic_hash": "afe02e9394936c862b0cac5345f38869"
+  },
+  "temp_script.js": {
+    "mtime": 1778266924.886324,
+    "ast_hash": "a0abe6ba60b35142c2df55554400e86f",
+    "semantic_hash": "a0abe6ba60b35142c2df55554400e86f"
+  },
+  "test-page.js": {
+    "mtime": 1778266897.706779,
+    "ast_hash": "be7f72912245c222be4c089c04debf6d",
+    "semantic_hash": "be7f72912245c222be4c089c04debf6d"
+  },
+  ".ai_shared/execution/audit-template-dataflow.ps1": {
+    "mtime": 1777828938.2363412,
+    "ast_hash": "6ca378dd30fefa6175dfa64d80c23fe0",
+    "semantic_hash": "6ca378dd30fefa6175dfa64d80c23fe0"
+  },
+  ".ai_shared/execution/audit-toggle-rerender.ps1": {
+    "mtime": 1777828947.9707513,
+    "ast_hash": "e5a3b0261c61cded6cc18a6b97d700ed",
+    "semantic_hash": "e5a3b0261c61cded6cc18a6b97d700ed"
+  },
+  ".ai_shared/execution/find-dupes.ps1": {
+    "mtime": 1776960661.6012108,
+    "ast_hash": "84989b87b377ab985656d7af8e372b3b",
+    "semantic_hash": "84989b87b377ab985656d7af8e372b3b"
+  },
+  ".ai_shared/execution/validate-template-sync.ps1": {
+    "mtime": 1777828982.8464582,
+    "ast_hash": "60ee17e35c5333d1780fbfa0cc2ce247",
+    "semantic_hash": "60ee17e35c5333d1780fbfa0cc2ce247"
+  },
+  ".analysis/buttons.json": {
+    "mtime": 1777819932.5195704,
+    "ast_hash": "4e239e66d50406de2379eeeb7d2cbfca",
+    "semantic_hash": "4e239e66d50406de2379eeeb7d2cbfca"
+  },
+  ".analysis/console-log.json": {
+    "mtime": 1777819949.1301131,
+    "ast_hash": "d751713988987e9331980363e24189ce",
+    "semantic_hash": "d751713988987e9331980363e24189ce"
+  },
+  ".analysis/inputs.json": {
+    "mtime": 1777819932.5250914,
+    "ast_hash": "7f40f324f2e9c3cd7698fc2ed93fc58b",
+    "semantic_hash": "7f40f324f2e9c3cd7698fc2ed93fc58b"
+  },
+  ".analysis/links.json": {
+    "mtime": 1777819932.5041022,
+    "ast_hash": "d751713988987e9331980363e24189ce",
+    "semantic_hash": "d751713988987e9331980363e24189ce"
+  },
+  ".analysis/meta.json": {
+    "mtime": 1777819932.5562348,
+    "ast_hash": "6d28fec9b4514f9b8a0a5fdc1db45e6e",
+    "semantic_hash": "6d28fec9b4514f9b8a0a5fdc1db45e6e"
+  },
+  ".analysis/network.json": {
+    "mtime": 1777819949.1331525,
+    "ast_hash": "d751713988987e9331980363e24189ce",
+    "semantic_hash": "d751713988987e9331980363e24189ce"
+  },
+  ".analysis/resources.json": {
+    "mtime": 1777819932.529568,
+    "ast_hash": "63520d26c3834d222b5142684ba85428",
+    "semantic_hash": "63520d26c3834d222b5142684ba85428"
+  },
+  ".analysis/z-layers.json": {
+    "mtime": 1777819932.5429885,
+    "ast_hash": "4b03ccfebf442e828af4f0eb8be25a31",
+    "semantic_hash": "4b03ccfebf442e828af4f0eb8be25a31"
+  },
+  ".gemini/settings.json": {
+    "mtime": 1777828649.605896,
+    "ast_hash": "7410a71cf3809f6636de98675cf1a152",
+    "semantic_hash": "7410a71cf3809f6636de98675cf1a152"
+  },
+  "android/build.gradle": {
+    "mtime": 1775407859.8830843,
+    "ast_hash": "b0144187c6f272c0a04342f1d6735cba",
+    "semantic_hash": "b0144187c6f272c0a04342f1d6735cba"
+  },
+  "android/capacitor.settings.gradle": {
+    "mtime": 1775414145.4215307,
+    "ast_hash": "eada587f4a488e9702c21ab180b89403",
+    "semantic_hash": "eada587f4a488e9702c21ab180b89403"
+  },
+  "android/gradlew": {
+    "mtime": 1723050380.0,
+    "ast_hash": "67314203057d87c0de17d1c7c44a9628",
+    "semantic_hash": "67314203057d87c0de17d1c7c44a9628"
+  },
+  "android/settings.gradle": {
+    "mtime": 1775414123.9763227,
+    "ast_hash": "d9d535027e811ca9263e62eeda950f78",
+    "semantic_hash": "d9d535027e811ca9263e62eeda950f78"
+  },
+  "android/variables.gradle": {
+    "mtime": 1775407857.865702,
+    "ast_hash": "745f8c2a07ace32db0d8c99a4ce19e15",
+    "semantic_hash": "745f8c2a07ace32db0d8c99a4ce19e15"
+  },
+  "android/app/build.gradle": {
+    "mtime": 1769537930.6825588,
+    "ast_hash": "5a06efa0366875128dbffe5e816adf9e",
+    "semantic_hash": "5a06efa0366875128dbffe5e816adf9e"
+  },
+  "android/app/capacitor.build.gradle": {
+    "mtime": 1775414145.4255626,
+    "ast_hash": "15c05e6a1525228845e2738350c5ebc6",
+    "semantic_hash": "15c05e6a1525228845e2738350c5ebc6"
+  },
+  "android/app/google-services.json": {
+    "mtime": 1769537836.0292046,
+    "ast_hash": "f0f392acb5e128745921735cddc0d233",
+    "semantic_hash": "f0f392acb5e128745921735cddc0d233"
+  },
+  "android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java": {
+    "mtime": 1723050380.0,
+    "ast_hash": "fbaf7cc870c663eb52dcf218531c439d",
+    "semantic_hash": "fbaf7cc870c663eb52dcf218531c439d"
+  },
+  "android/app/src/main/assets/capacitor.config.json": {
+    "mtime": 1775414145.096199,
+    "ast_hash": "a9ba0de274814f9d40a563308614af51",
+    "semantic_hash": "a9ba0de274814f9d40a563308614af51"
+  },
+  "android/app/src/main/assets/capacitor.plugins.json": {
+    "mtime": 1775414145.2586071,
+    "ast_hash": "307eda2e6d3d09ebf1939b2202eef786",
+    "semantic_hash": "307eda2e6d3d09ebf1939b2202eef786"
+  },
+  "android/app/src/main/assets/public/backup-firestore.js": {
+    "mtime": 1769597861.0716844,
+    "ast_hash": "9729ac142a7d0e9bb1f7ccd2ca494d65",
+    "semantic_hash": "9729ac142a7d0e9bb1f7ccd2ca494d65"
+  },
+  "android/app/src/main/assets/public/capacitor.js": {
+    "mtime": 1769542026.9484344,
+    "ast_hash": "4265d8002d209241ba628e9b7b6ff054",
+    "semantic_hash": "4265d8002d209241ba628e9b7b6ff054"
+  },
+  "android/app/src/main/assets/public/cleanup-duplicates.js": {
+    "mtime": 1769686705.174654,
+    "ast_hash": "d7958125270a7f6c164199dce69abc9c",
+    "semantic_hash": "d7958125270a7f6c164199dce69abc9c"
+  },
+  "android/app/src/main/assets/public/cleanup-testplayer103.js": {
+    "mtime": 1769677196.4247456,
+    "ast_hash": "6a212271cc24233530f3970d9a76e16e",
+    "semantic_hash": "6a212271cc24233530f3970d9a76e16e"
+  },
+  "android/app/src/main/assets/public/cordova.js": {
+    "mtime": 1775414145.3709974,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "android/app/src/main/assets/public/cordova_plugins.js": {
+    "mtime": 1775414145.3715034,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "android/app/src/main/assets/public/deep-nuke.js": {
+    "mtime": 1769681239.209092,
+    "ast_hash": "5752fa6c63fdb8a624a54e3f9c5bac7a",
+    "semantic_hash": "5752fa6c63fdb8a624a54e3f9c5bac7a"
+  },
+  "android/app/src/main/assets/public/diagnose-multiplayer.js": {
+    "mtime": 1769556692.9079492,
+    "ast_hash": "445e7c1a4fea76365303d34eadc8acf8",
+    "semantic_hash": "445e7c1a4fea76365303d34eadc8acf8"
+  },
+  "android/app/src/main/assets/public/emergency-cleanup.js": {
+    "mtime": 1769677392.4553995,
+    "ast_hash": "f6e46439eb4a85bf975b2a7f522ad42e",
+    "semantic_hash": "f6e46439eb4a85bf975b2a7f522ad42e"
+  },
+  "android/app/src/main/assets/public/global-cleanup.js": {
+    "mtime": 1769680691.1924417,
+    "ast_hash": "16cf296d7d0ac9f82904856e882ac604",
+    "semantic_hash": "16cf296d7d0ac9f82904856e882ac604"
+  },
+  "android/app/src/main/assets/public/manifest.json": {
+    "mtime": 1769968769.5010765,
+    "ast_hash": "1d21aa27da233a9b981ec1389dfaba13",
+    "semantic_hash": "1d21aa27da233a9b981ec1389dfaba13"
+  },
+  "android/app/src/main/assets/public/nuke-all-others.js": {
+    "mtime": 1769681641.5536346,
+    "ast_hash": "47f42d8ecf28be7cd388667ece1e3028",
+    "semantic_hash": "47f42d8ecf28be7cd388667ece1e3028"
+  },
+  "android/app/src/main/assets/public/restore-firestore.js": {
+    "mtime": 1769597882.4824064,
+    "ast_hash": "de40bb2d3295342f42883d136ba38195",
+    "semantic_hash": "de40bb2d3295342f42883d136ba38195"
+  },
+  "android/app/src/main/assets/public/test-character-selection.js": {
+    "mtime": 1769599746.807342,
+    "ast_hash": "cb859c67ae73541e05f5cbf3a880dd52",
+    "semantic_hash": "cb859c67ae73541e05f5cbf3a880dd52"
+  },
+  "android/app/src/main/assets/public/js/admin-bundler.js": {
+    "mtime": 1770200632.3354619,
+    "ast_hash": "4a156d7eebdf9e6fd7b2403e2b9f1d86",
+    "semantic_hash": "4a156d7eebdf9e6fd7b2403e2b9f1d86"
+  },
+  "android/app/src/main/assets/public/js/admin-castles.js": {
+    "mtime": 1770200632.9895208,
+    "ast_hash": "1fdc206e599bde6c772e8bb5a7d11cd0",
+    "semantic_hash": "1fdc206e599bde6c772e8bb5a7d11cd0"
+  },
+  "android/app/src/main/assets/public/js/admin-citadels.js": {
+    "mtime": 1770200632.825568,
+    "ast_hash": "8ef921102bcf66c165393b70f6b5e310",
+    "semantic_hash": "8ef921102bcf66c165393b70f6b5e310"
+  },
+  "android/app/src/main/assets/public/js/admin-leveling.js": {
+    "mtime": 1770200632.4197948,
+    "ast_hash": "b08df2e9c4eca754de32744413563bdc",
+    "semantic_hash": "b08df2e9c4eca754de32744413563bdc"
+  },
+  "android/app/src/main/assets/public/js/admin-monsters.js": {
+    "mtime": 1770200633.302569,
+    "ast_hash": "8466c7b64f8239659df8486899a358f1",
+    "semantic_hash": "8466c7b64f8239659df8486899a358f1"
+  },
+  "android/app/src/main/assets/public/js/admin-shops.js": {
+    "mtime": 1770200632.6849518,
+    "ast_hash": "6b9d2d1eefca34573f528790a2fc5d7a",
+    "semantic_hash": "6b9d2d1eefca34573f528790a2fc5d7a"
+  },
+  "android/app/src/main/assets/public/js/admin-vaults.js": {
+    "mtime": 1770200632.5193458,
+    "ast_hash": "a343d680a56e07808de8d5eaab80001a",
+    "semantic_hash": "a343d680a56e07808de8d5eaab80001a"
+  },
+  "android/app/src/main/assets/public/js/app.js": {
+    "mtime": 1775406060.4869225,
+    "ast_hash": "9b0cfa0c633d635a86beedf2d8edc755",
+    "semantic_hash": "9b0cfa0c633d635a86beedf2d8edc755"
+  },
+  "android/app/src/main/assets/public/js/battle-logic.js": {
+    "mtime": 1770199902.8349485,
+    "ast_hash": "55ba9843da5a6fd61042bdd9cb9a43be",
+    "semantic_hash": "55ba9843da5a6fd61042bdd9cb9a43be"
+  },
+  "android/app/src/main/assets/public/js/bridge.js": {
+    "mtime": 1770199902.8374531,
+    "ast_hash": "36c83abef2e7ac2f596759b646618da0",
+    "semantic_hash": "36c83abef2e7ac2f596759b646618da0"
+  },
+  "android/app/src/main/assets/public/js/character-selection.js": {
+    "mtime": 1770243805.5511491,
+    "ast_hash": "cf6564d84283e1ec071de5ad15fa4e99",
+    "semantic_hash": "cf6564d84283e1ec071de5ad15fa4e99"
+  },
+  "android/app/src/main/assets/public/js/combat.js": {
+    "mtime": 1775405322.80777,
+    "ast_hash": "5f9de406ba2cb45f62d30353a56494f9",
+    "semantic_hash": "5f9de406ba2cb45f62d30353a56494f9"
+  },
+  "android/app/src/main/assets/public/js/data.js": {
+    "mtime": 1770199902.8670676,
+    "ast_hash": "d51669416be77cae43aea0ec94ea7125",
+    "semantic_hash": "d51669416be77cae43aea0ec94ea7125"
+  },
+  "android/app/src/main/assets/public/js/db-usage.js": {
+    "mtime": 1770243810.1058316,
+    "ast_hash": "fc2228694e15fa38a8c67a24bc609737",
+    "semantic_hash": "fc2228694e15fa38a8c67a24bc609737"
+  },
+  "android/app/src/main/assets/public/js/diagnostics.js": {
+    "mtime": 1770200632.23851,
+    "ast_hash": "0ab190958476a052eb794565ebc5a5c5",
+    "semantic_hash": "0ab190958476a052eb794565ebc5a5c5"
+  },
+  "android/app/src/main/assets/public/js/districts.js": {
+    "mtime": 1770199902.888237,
+    "ast_hash": "33a1867e5e196b951a77e404cb408079",
+    "semantic_hash": "33a1867e5e196b951a77e404cb408079"
+  },
+  "android/app/src/main/assets/public/js/emergency-monitor.js": {
+    "mtime": 1770199902.891775,
+    "ast_hash": "7192311f99edf401529677f9e45da783",
+    "semantic_hash": "7192311f99edf401529677f9e45da783"
+  },
+  "android/app/src/main/assets/public/js/firebase-monitor.js": {
+    "mtime": 1770199902.8945165,
+    "ast_hash": "59de23374383b244b7786de70c549a78",
+    "semantic_hash": "59de23374383b244b7786de70c549a78"
+  },
+  "android/app/src/main/assets/public/js/firebase-service.js": {
+    "mtime": 1775406042.9858062,
+    "ast_hash": "3b48db014607a72e0877a9ed9ee1b9cb",
+    "semantic_hash": "3b48db014607a72e0877a9ed9ee1b9cb"
+  },
+  "android/app/src/main/assets/public/js/gameState.js": {
+    "mtime": 1770199902.9873216,
+    "ast_hash": "a16b2ccb351c6d9172134e9f3bc5c0c1",
+    "semantic_hash": "a16b2ccb351c6d9172134e9f3bc5c0c1"
+  },
+  "android/app/src/main/assets/public/js/generation-service.js": {
+    "mtime": 1770199902.9920273,
+    "ast_hash": "a8f2c9b88ab2693c94747ed3ca196226",
+    "semantic_hash": "a8f2c9b88ab2693c94747ed3ca196226"
+  },
+  "android/app/src/main/assets/public/js/geometry-utils.js": {
+    "mtime": 1770199902.9956324,
+    "ast_hash": "061ebd6f13f0da39905edd6a51cacead",
+    "semantic_hash": "061ebd6f13f0da39905edd6a51cacead"
+  },
+  "android/app/src/main/assets/public/js/groups.js": {
+    "mtime": 1770199903.0289438,
+    "ast_hash": "ece046c0484c76f2af93e5298ea9faa0",
+    "semantic_hash": "ece046c0484c76f2af93e5298ea9faa0"
+  },
+  "android/app/src/main/assets/public/js/kingdom.js": {
+    "mtime": 1770200631.0253897,
+    "ast_hash": "7ab0a57e22af290b544e9f3007e7d222",
+    "semantic_hash": "7ab0a57e22af290b544e9f3007e7d222"
+  },
+  "android/app/src/main/assets/public/js/logger.js": {
+    "mtime": 1770199903.0364943,
+    "ast_hash": "4444857a39e666943776f0c0bc5d830d",
+    "semantic_hash": "4444857a39e666943776f0c0bc5d830d"
+  },
+  "android/app/src/main/assets/public/js/map.js": {
+    "mtime": 1775405982.7155685,
+    "ast_hash": "a6d7beaf2c8f5672f52a92238d1368ab",
+    "semantic_hash": "a6d7beaf2c8f5672f52a92238d1368ab"
+  },
+  "android/app/src/main/assets/public/js/migrate-monsters.js": {
+    "mtime": 1770200631.988772,
+    "ast_hash": "dd17fc80710d908f7f650d8b6541802b",
+    "semantic_hash": "dd17fc80710d908f7f650d8b6541802b"
+  },
+  "android/app/src/main/assets/public/js/monsters.js": {
+    "mtime": 1770200631.1284025,
+    "ast_hash": "866870938c5d80aa7b14a265bae60045",
+    "semantic_hash": "866870938c5d80aa7b14a265bae60045"
+  },
+  "android/app/src/main/assets/public/js/overpass-service.js": {
+    "mtime": 1770199903.1092625,
+    "ast_hash": "337e4185e11446950424d1bd2477f6eb",
+    "semantic_hash": "337e4185e11446950424d1bd2477f6eb"
+  },
+  "android/app/src/main/assets/public/js/poi.js": {
+    "mtime": 1770200633.7194383,
+    "ast_hash": "5411d3c679e85890a07429cfe60b0512",
+    "semantic_hash": "5411d3c679e85890a07429cfe60b0512"
+  },
+  "android/app/src/main/assets/public/js/pvp.js": {
+    "mtime": 1775405374.1632814,
+    "ast_hash": "c96f8ad0ae3ee5f2b91a666111aac94a",
+    "semantic_hash": "c96f8ad0ae3ee5f2b91a666111aac94a"
+  },
+  "android/app/src/main/assets/public/js/repair_firebase.js": {
+    "mtime": 1770199903.1513813,
+    "ast_hash": "7f1df9221e1da2397e95b263ae9df78c",
+    "semantic_hash": "7f1df9221e1da2397e95b263ae9df78c"
+  },
+  "android/app/src/main/assets/public/js/restore-char.js": {
+    "mtime": 1770199903.1539106,
+    "ast_hash": "272a8208cc077c1ebbd1c4a3e6fbb835",
+    "semantic_hash": "272a8208cc077c1ebbd1c4a3e6fbb835"
+  },
+  "android/app/src/main/assets/public/js/sync-engine.js": {
+    "mtime": 1770201271.118838,
+    "ast_hash": "3321a1d324fd646678301abfcdce1e74",
+    "semantic_hash": "3321a1d324fd646678301abfcdce1e74"
+  },
+  "android/app/src/main/assets/public/js/territory-service.js": {
+    "mtime": 1770200633.3969953,
+    "ast_hash": "570a0203759be04685621afba50eff26",
+    "semantic_hash": "570a0203759be04685621afba50eff26"
+  },
+  "android/app/src/main/assets/public/js/ui-controller.js": {
+    "mtime": 1775403255.593119,
+    "ast_hash": "228e1404cca9347c97feb275861aec94",
+    "semantic_hash": "228e1404cca9347c97feb275861aec94"
+  },
+  "android/app/src/main/assets/public/js/ui-loader.js": {
+    "mtime": 1770199903.3244991,
+    "ast_hash": "111e8eb3d70701c88a012938aa05247a",
+    "semantic_hash": "111e8eb3d70701c88a012938aa05247a"
+  },
+  "android/app/src/main/assets/public/js/ui.js": {
+    "mtime": 1770240193.213938,
+    "ast_hash": "6acad1931753c40e8eb90dc0c0d8febe",
+    "semantic_hash": "6acad1931753c40e8eb90dc0c0d8febe"
+  },
+  "android/app/src/main/assets/public/js/__test-globals.js": {
+    "mtime": 1770199903.3280554,
+    "ast_hash": "d0629b5a74e857b995f06dfad7f126dc",
+    "semantic_hash": "d0629b5a74e857b995f06dfad7f126dc"
+  },
+  "android/app/src/main/java/com/fightcraft/game/MainActivity.java": {
+    "mtime": 1769110079.8596797,
+    "ast_hash": "2a2ea41db970e509891fa8fff61de91e",
+    "semantic_hash": "2a2ea41db970e509891fa8fff61de91e"
+  },
+  "android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
+    "mtime": 1723050380.0,
+    "ast_hash": "e91b4501c14da821682fa5c26a16d616",
+    "semantic_hash": "e91b4501c14da821682fa5c26a16d616"
+  },
+  "android/capacitor-cordova-android-plugins/build.gradle": {
+    "mtime": 1775414145.4270804,
+    "ast_hash": "5a522043da5fc6333024de5e59682b6f",
+    "semantic_hash": "5a522043da5fc6333024de5e59682b6f"
+  },
+  "android/capacitor-cordova-android-plugins/cordova.variables.gradle": {
+    "mtime": 1775414145.4270804,
+    "ast_hash": "299becb7733b8720b74d289e3cb837f1",
+    "semantic_hash": "299becb7733b8720b74d289e3cb837f1"
+  },
+  "docs/reports/perf-metrics.json": {
+    "mtime": 1778972376.7259574,
+    "ast_hash": "8ff3bfab40c62735215dbd662e173028",
+    "semantic_hash": "8ff3bfab40c62735215dbd662e173028"
+  },
+  "firebase/cors.json": {
+    "mtime": 1776945719.2499998,
+    "ast_hash": "e9b0e2a8788a012fc5166baf53e1370b",
+    "semantic_hash": "e9b0e2a8788a012fc5166baf53e1370b"
+  },
+  "firebase/database.rules.json": {
+    "mtime": 1776975738.0785344,
+    "ast_hash": "cae1efb70fbda80d55cfd4815ebec255",
+    "semantic_hash": "cae1efb70fbda80d55cfd4815ebec255"
+  },
+  "scripts/diagnostics/analyze-page.mjs": {
+    "mtime": 1777819916.569106,
+    "ast_hash": "f18b2ea6e87b27bfbf4dc081ca0b4ad5",
+    "semantic_hash": "f18b2ea6e87b27bfbf4dc081ca0b4ad5"
+  },
+  "scripts/diagnostics/diagnose.mjs": {
+    "mtime": 1777822694.0081534,
+    "ast_hash": "42f890048acdcb4397331b331de17a75",
+    "semantic_hash": "42f890048acdcb4397331b331de17a75"
+  },
+  "scripts/diagnostics/play.mjs": {
+    "mtime": 1777828100.2776887,
+    "ast_hash": "e8363e65beddfa6d5ef135180c97cade",
+    "semantic_hash": "e8363e65beddfa6d5ef135180c97cade"
+  },
+  "scripts/generators/fetch-city-boundaries.js": {
+    "mtime": 1778972377.7579994,
+    "ast_hash": "4477ba29a4fe4a6997c03cfdb4b6dc3c",
+    "semantic_hash": "4477ba29a4fe4a6997c03cfdb4b6dc3c"
+  },
+  "scripts/generators/fetch-city-pois.js": {
+    "mtime": 1778972377.761506,
+    "ast_hash": "fd00f2e5fcd78dcd2b1d525d3c233492",
+    "semantic_hash": "fd00f2e5fcd78dcd2b1d525d3c233492"
+  },
+  "scripts/generators/generate-cities.js": {
+    "mtime": 1777703598.0458398,
+    "ast_hash": "1c1dd0d06eaf2e3b187cac79ce9b3736",
+    "semantic_hash": "1c1dd0d06eaf2e3b187cac79ce9b3736"
+  },
+  "scripts/generators/repair_firebase.js": {
+    "mtime": 1770199903.1513813,
+    "ast_hash": "7f1df9221e1da2397e95b263ae9df78c",
+    "semantic_hash": "7f1df9221e1da2397e95b263ae9df78c"
+  },
+  "scripts/patches/delete-with-zones.js": {
+    "mtime": 1778275601.4773433,
+    "ast_hash": "f0d24aa8b2b1eab43dc71e381d3d5e4c",
+    "semantic_hash": "f0d24aa8b2b1eab43dc71e381d3d5e4c"
+  },
+  "scripts/patches/fix_admin_world.js": {
+    "mtime": 1778187941.274973,
+    "ast_hash": "07e765cc11ac13b10e1d65804948426a",
+    "semantic_hash": "07e765cc11ac13b10e1d65804948426a"
+  },
+  "scripts/patches/fix_admin_world_2.js": {
+    "mtime": 1778187959.3814156,
+    "ast_hash": "2dcfb4497001a1c05c5361c632980e82",
+    "semantic_hash": "2dcfb4497001a1c05c5361c632980e82"
+  },
+  "scripts/patches/fix_admin_world_3.js": {
+    "mtime": 1778187992.7682319,
+    "ast_hash": "33f9e6a9d24797053df9476755ffa06f",
+    "semantic_hash": "33f9e6a9d24797053df9476755ffa06f"
+  },
+  "scripts/patches/fix_generate_global.js": {
+    "mtime": 1778264698.1387398,
+    "ast_hash": "1d6d5e6494acff59aa03535b801d010a",
+    "semantic_hash": "1d6d5e6494acff59aa03535b801d010a"
+  },
+  "scripts/patches/fix_templates_map.js": {
+    "mtime": 1778264706.7476573,
+    "ast_hash": "63d33e3182013c0c5c4d5abc6c873db8",
+    "semantic_hash": "63d33e3182013c0c5c4d5abc6c873db8"
+  },
+  "scripts/patches/patch-zones.js": {
+    "mtime": 1778972377.796221,
+    "ast_hash": "41a1d27ab510122af33daf2799baefc1",
+    "semantic_hash": "41a1d27ab510122af33daf2799baefc1"
+  },
+  "scripts/patches/patch.js": {
+    "mtime": 1778046223.5526736,
+    "ast_hash": "7b8d4e1319bdd8d792e35cb44628e213",
+    "semantic_hash": "7b8d4e1319bdd8d792e35cb44628e213"
+  },
+  "scripts/patches/patch_admin_world.js": {
+    "mtime": 1778187927.9600582,
+    "ast_hash": "05eb7b97209abf9454b91dfab5d3f79d",
+    "semantic_hash": "05eb7b97209abf9454b91dfab5d3f79d"
+  },
+  "scripts/patches/patch_alert.js": {
+    "mtime": 1778047008.4238176,
+    "ast_hash": "81f7c0f016c2c88d51eccf3e0eaefa1b",
+    "semantic_hash": "81f7c0f016c2c88d51eccf3e0eaefa1b"
+  },
+  "scripts/patches/patch_auth.js": {
+    "mtime": 1778046719.564713,
+    "ast_hash": "f485a2170c1ee90d04c0d323deb5ec1a",
+    "semantic_hash": "f485a2170c1ee90d04c0d323deb5ec1a"
+  },
+  "scripts/patches/patch_debug.js": {
+    "mtime": 1778046701.4011257,
+    "ast_hash": "d4e2d2b85185595c64c4075ea6ecc055",
+    "semantic_hash": "d4e2d2b85185595c64c4075ea6ecc055"
+  },
+  "scripts/patches/patch_error.js": {
+    "mtime": 1778046663.700266,
+    "ast_hash": "940b2337dfc82adf29f9aef6299124f2",
+    "semantic_hash": "940b2337dfc82adf29f9aef6299124f2"
+  },
+  "scripts/patches/patch_fb_error.js": {
+    "mtime": 1778046950.1900902,
+    "ast_hash": "be10cf802d42717c6066ba693fe53efb",
+    "semantic_hash": "be10cf802d42717c6066ba693fe53efb"
+  },
+  "scripts/patches/patch_firebase_apply.js": {
+    "mtime": 1778188576.3316932,
+    "ast_hash": "f2b20ec3e76529ace11106b788141df6",
+    "semantic_hash": "f2b20ec3e76529ace11106b788141df6"
+  },
+  "scripts/patches/patch_fix_save.js": {
+    "mtime": 1778047056.629643,
+    "ast_hash": "a7ce4467f9b68ec9bc9ed026a929a882",
+    "semantic_hash": "a7ce4467f9b68ec9bc9ed026a929a882"
+  },
+  "scripts/patches/patch_redirect.js": {
+    "mtime": 1778046806.7756681,
+    "ast_hash": "02a8137785752c46b7b5a2ebd043c40b",
+    "semantic_hash": "02a8137785752c46b7b5a2ebd043c40b"
+  },
+  "scripts/patches/patch_redirect_2.js": {
+    "mtime": 1778046870.239998,
+    "ast_hash": "6a9a4ef79c73fdc3641a38fb2266dbee",
+    "semantic_hash": "6a9a4ef79c73fdc3641a38fb2266dbee"
+  },
+  "scripts/patches/patch_refresh.js": {
+    "mtime": 1778046303.9448187,
+    "ast_hash": "3041ce9ad47aee7b82bbe6aefcbc56c9",
+    "semantic_hash": "3041ce9ad47aee7b82bbe6aefcbc56c9"
+  },
+  "scripts/patches/patch_sync_engine.js": {
+    "mtime": 1778188628.520026,
+    "ast_hash": "958daa04f56e7edc9a6712f29b379f03",
+    "semantic_hash": "958daa04f56e7edc9a6712f29b379f03"
+  },
+  "scripts/patches/patch_templates_map.js": {
+    "mtime": 1778187601.342876,
+    "ast_hash": "7bd1cec9662e3379da41a9477bc1aca0",
+    "semantic_hash": "7bd1cec9662e3379da41a9477bc1aca0"
+  },
+  "scripts/patches/patch_territory_service.js": {
+    "mtime": 1778188817.0981889,
+    "ast_hash": "9cf0d27b1f6dfb3e48e7dedaa3d92ad4",
+    "semantic_hash": "9cf0d27b1f6dfb3e48e7dedaa3d92ad4"
+  },
+  "scripts/tests/citadel-collision-test.js": {
+    "mtime": 1779040042.060844,
+    "ast_hash": "22252c59f5148f4a76ed731d4bdacc35",
+    "semantic_hash": "22252c59f5148f4a76ed731d4bdacc35"
+  },
+  "scripts/tests/headful-test.mjs": {
+    "mtime": 1778060246.7678006,
+    "ast_hash": "76d38625803cc8780f5ee2c64608ad19",
+    "semantic_hash": "76d38625803cc8780f5ee2c64608ad19"
+  },
+  "scripts/tests/monitor_performance.js": {
+    "mtime": 1778972377.797227,
+    "ast_hash": "f3f7a9060d52433f9e2fb6d34904c90c",
+    "semantic_hash": "f3f7a9060d52433f9e2fb6d34904c90c"
+  },
+  "scripts/tests/playwright_test.js": {
+    "mtime": 1778057499.0251553,
+    "ast_hash": "0f24606dc8f44c553251b4424fd9ce09",
+    "semantic_hash": "0f24606dc8f44c553251b4424fd9ce09"
+  },
+  "scripts/tests/run_playwright_test.mjs": {
+    "mtime": 1778057299.12226,
+    "ast_hash": "0fd745749618bd5162c5930ae501a2de",
+    "semantic_hash": "0fd745749618bd5162c5930ae501a2de"
+  },
+  "scripts/tests/syntax_check.js": {
+    "mtime": 1778046337.049264,
+    "ast_hash": "27b81c70721cc209a475b79a02335d44",
+    "semantic_hash": "27b81c70721cc209a475b79a02335d44"
+  },
+  "scripts/tests/test-template.js": {
+    "mtime": 1778054324.3076665,
+    "ast_hash": "e9d8cddc3f1fe1f99f1cf5e3a9c00552",
+    "semantic_hash": "e9d8cddc3f1fe1f99f1cf5e3a9c00552"
+  },
+  "scripts/tests/test-templates.mjs": {
+    "mtime": 1778052923.194393,
+    "ast_hash": "3df3f6cfa4a6c52dc4a1a060f9e3c142",
+    "semantic_hash": "3df3f6cfa4a6c52dc4a1a060f9e3c142"
+  },
+  "scripts/tests/test.js": {
+    "mtime": 1778052129.0,
+    "ast_hash": "b9fdedfbd26eab4147143d4418a75630",
+    "semantic_hash": "b9fdedfbd26eab4147143d4418a75630"
+  },
+  "scripts/tests/vitest/admin-entity-config.test.js": {
+    "mtime": 1781299693.6220162,
+    "ast_hash": "b030bec241084d3137306a3d6bcb1348",
+    "semantic_hash": "b030bec241084d3137306a3d6bcb1348"
+  },
+  "scripts/tests/vitest/admin-validators.test.js": {
+    "mtime": 1781299698.4224143,
+    "ast_hash": "93f7609a11c698e8741402bf2eb47d8b",
+    "semantic_hash": "93f7609a11c698e8741402bf2eb47d8b"
+  },
+  "scripts/tests/vitest/browser-mocks.js": {
+    "mtime": 1776682809.0445845,
+    "ast_hash": "e3290a97cb3e8cfd864f2e4363180c89",
+    "semantic_hash": "e3290a97cb3e8cfd864f2e4363180c89"
+  },
+  "scripts/tests/vitest/core-logic.test.js": {
+    "mtime": 1776663253.3469954,
+    "ast_hash": "dd142b9ba421b7dbbea9bfded3b839ba",
+    "semantic_hash": "dd142b9ba421b7dbbea9bfded3b839ba"
+  },
+  "scripts/tests/vitest/entity-config-generation.test.js": {
+    "mtime": 1778984587.6022081,
+    "ast_hash": "3c0c484477b1d6a990b05c2032975fa5",
+    "semantic_hash": "3c0c484477b1d6a990b05c2032975fa5"
+  },
+  "scripts/tests/vitest/integration.test.js": {
+    "mtime": 1776683905.4241252,
+    "ast_hash": "907cf941df62025661b01f5535399760",
+    "semantic_hash": "907cf941df62025661b01f5535399760"
+  },
+  "scripts/tests/vitest/mocks.js": {
+    "mtime": 1776663077.318436,
+    "ast_hash": "bc0af5125cf10fd53db6e756571fb26d",
+    "semantic_hash": "bc0af5125cf10fd53db6e756571fb26d"
+  },
+  "scripts/tests/vitest/procedural-engine-v2.test.js": {
+    "mtime": 1778972377.8487058,
+    "ast_hash": "4fe1de35836a7db77c1a85fb0f7dad62",
+    "semantic_hash": "4fe1de35836a7db77c1a85fb0f7dad62"
+  },
+  "scripts/tests/vitest/procedural-world-renderer.test.js": {
+    "mtime": 1781299559.083495,
+    "ast_hash": "2fe91be3bffd3e82cf4e862a1318405b",
+    "semantic_hash": "2fe91be3bffd3e82cf4e862a1318405b"
+  },
+  "scripts/tests/vitest/setup.js": {
+    "mtime": 1781299685.0992932,
+    "ast_hash": "e7fec69c43558a9ac9e233e83657166b",
+    "semantic_hash": "e7fec69c43558a9ac9e233e83657166b"
+  },
+  "scripts/tests/vitest/snapshot-recipe.test.js": {
+    "mtime": 1778972377.9104683,
+    "ast_hash": "177eaf8f1e05eb7976c862768e681872",
+    "semantic_hash": "177eaf8f1e05eb7976c862768e681872"
+  },
+  "scripts/tests/vitest/snapshot-stats.test.js": {
+    "mtime": 1778972377.9306424,
+    "ast_hash": "d60cd8af78bb5fc90241c023bf04829b",
+    "semantic_hash": "d60cd8af78bb5fc90241c023bf04829b"
+  },
+  "scripts/tests/vitest/vitest.config.js": {
+    "mtime": 1778146686.0685792,
+    "ast_hash": "062d1897951707f7a477c16c5ee0f469",
+    "semantic_hash": "062d1897951707f7a477c16c5ee0f469"
+  },
+  "scripts/tests/vitest/world-merge.test.js": {
+    "mtime": 1778972377.9306424,
+    "ast_hash": "29130d5fa464c38e5e8ddb653c99ccc0",
+    "semantic_hash": "29130d5fa464c38e5e8ddb653c99ccc0"
+  },
+  "www/manifest.json": {
+    "mtime": 1769968769.5010765,
+    "ast_hash": "1d21aa27da233a9b981ec1389dfaba13",
+    "semantic_hash": "1d21aa27da233a9b981ec1389dfaba13"
+  },
+  "www/assets/geo/desert-regions.json": {
+    "mtime": 1777714538.629595,
+    "ast_hash": "c8013cb7e5ace01c2055b779e4aaf49a",
+    "semantic_hash": "c8013cb7e5ace01c2055b779e4aaf49a"
+  },
+  "www/auth-ui/character-selection.js": {
+    "mtime": 1780638560.0355697,
+    "ast_hash": "389b97f7cfd3a9fb7148d6102ea9e52b",
+    "semantic_hash": "389b97f7cfd3a9fb7148d6102ea9e52b"
+  },
+  "www/auth-ui/ui-controller.js": {
+    "mtime": 1781287973.7455263,
+    "ast_hash": "14b712c3fa04a22dcbe1e76559734241",
+    "semantic_hash": "14b712c3fa04a22dcbe1e76559734241"
+  },
+  "www/auth-ui/ui-loader.js": {
+    "mtime": 1780638560.389094,
+    "ast_hash": "05a6639eba5b0046b37133e8dd15aa45",
+    "semantic_hash": "05a6639eba5b0046b37133e8dd15aa45"
+  },
+  "www/core/app.js": {
+    "mtime": 1781343087.1819391,
+    "ast_hash": "8ba4f06204bd46a5cfde7a408cb52a12",
+    "semantic_hash": "8ba4f06204bd46a5cfde7a408cb52a12"
+  },
+  "www/core/bridge.js": {
+    "mtime": 1780606851.737663,
+    "ast_hash": "4daaf505e5f4504f1ef3658140d7e51d",
+    "semantic_hash": "4daaf505e5f4504f1ef3658140d7e51d"
+  },
+  "www/core/capacitor.js": {
+    "mtime": 1769542026.9484344,
+    "ast_hash": "4265d8002d209241ba628e9b7b6ff054",
+    "semantic_hash": "4265d8002d209241ba628e9b7b6ff054"
+  },
+  "www/core/diagnostics.js": {
+    "mtime": 1776519999.5249252,
+    "ast_hash": "7dbdc63e384bc1472e37c11a18479733",
+    "semantic_hash": "7dbdc63e384bc1472e37c11a18479733"
+  },
+  "www/core/discovery-service.js": {
+    "mtime": 1777222070.808588,
+    "ast_hash": "90f01c77c028610d9531268dd3cc9523",
+    "semantic_hash": "90f01c77c028610d9531268dd3cc9523"
+  },
+  "www/core/event-bus.js": {
+    "mtime": 1779781144.6181204,
+    "ast_hash": "e2b5e6d36ffcc14d7d91f656ffd36ad8",
+    "semantic_hash": "e2b5e6d36ffcc14d7d91f656ffd36ad8"
+  },
+  "www/core/gameState.js": {
+    "mtime": 1780035785.5407536,
+    "ast_hash": "15f65e91c834da63bd258b071bc158a7",
+    "semantic_hash": "15f65e91c834da63bd258b071bc158a7"
+  },
+  "www/core/geometry-utils.js": {
+    "mtime": 1777206559.6234279,
+    "ast_hash": "2cb2a2bf257b33fbe006be07db5975bb",
+    "semantic_hash": "2cb2a2bf257b33fbe006be07db5975bb"
+  },
+  "www/core/h3-spatial.js": {
+    "mtime": 1780033142.1912766,
+    "ast_hash": "850eeae1745c4b66b6facb0d78e9b7d6",
+    "semantic_hash": "850eeae1745c4b66b6facb0d78e9b7d6"
+  },
+  "www/core/h3-territory.js": {
+    "mtime": 1780033143.852545,
+    "ast_hash": "3c3f335d3370dfc87f1263b23ae9e5b6",
+    "semantic_hash": "3c3f335d3370dfc87f1263b23ae9e5b6"
+  },
+  "www/core/logger.js": {
+    "mtime": 1777240856.2923224,
+    "ast_hash": "80da87d5ceb87799ca8eaa583352e963",
+    "semantic_hash": "80da87d5ceb87799ca8eaa583352e963"
+  },
+  "www/core/manifest.json": {
+    "mtime": 1769968769.5010765,
+    "ast_hash": "1d21aa27da233a9b981ec1389dfaba13",
+    "semantic_hash": "1d21aa27da233a9b981ec1389dfaba13"
+  },
+  "www/core/procedural-engine-v2.js": {
+    "mtime": 1780033150.1783385,
+    "ast_hash": "e6f5467b2e13be3bbcd163dd4749810e",
+    "semantic_hash": "e6f5467b2e13be3bbcd163dd4749810e"
+  },
+  "www/core/procedural-engine.js": {
+    "mtime": 1780033148.3120453,
+    "ast_hash": "981ad3304337150456b15af4539b8d4e",
+    "semantic_hash": "981ad3304337150456b15af4539b8d4e"
+  },
+  "www/core/procedural-world-renderer.js": {
+    "mtime": 1780033152.0162547,
+    "ast_hash": "e43e482680af5748db36c74e4b8c1458",
+    "semantic_hash": "e43e482680af5748db36c74e4b8c1458"
+  },
+  "www/core/random.js": {
+    "mtime": 1779781131.1185224,
+    "ast_hash": "84007fb9e76e7229bdf993c60bae5e80",
+    "semantic_hash": "84007fb9e76e7229bdf993c60bae5e80"
+  },
+  "www/core/territory-math.js": {
+    "mtime": 1780033145.7537887,
+    "ast_hash": "9c09a87676ea2cd0e21ea030f7e840a0",
+    "semantic_hash": "9c09a87676ea2cd0e21ea030f7e840a0"
+  },
+  "www/core/zone-engine.js": {
+    "mtime": 1780033154.2533674,
+    "ast_hash": "114e976b341d21989e4f967c5d117b09",
+    "semantic_hash": "114e976b341d21989e4f967c5d117b09"
+  },
+  "www/firebase/auth-service.js": {
+    "mtime": 1780638415.9320316,
+    "ast_hash": "f7572c6042f62918c364472d836a2bd2",
+    "semantic_hash": "f7572c6042f62918c364472d836a2bd2"
+  },
+  "www/firebase/combat-repo.js": {
+    "mtime": 1779783353.0959527,
+    "ast_hash": "93fec1f95094c62bd460a3127db96e2a",
+    "semantic_hash": "93fec1f95094c62bd460a3127db96e2a"
+  },
+  "www/firebase/db-usage.js": {
+    "mtime": 1781298484.584687,
+    "ast_hash": "714b8a7b8f0f35dbfba49c0fae93dd8a",
+    "semantic_hash": "714b8a7b8f0f35dbfba49c0fae93dd8a"
+  },
+  "www/firebase/emergency-monitor.js": {
+    "mtime": 1770199902.891775,
+    "ast_hash": "7192311f99edf401529677f9e45da783",
+    "semantic_hash": "7192311f99edf401529677f9e45da783"
+  },
+  "www/firebase/entity-config-generator.js": {
+    "mtime": 1778984658.8221247,
+    "ast_hash": "851a267afd122a685fb6ef89665a4343",
+    "semantic_hash": "851a267afd122a685fb6ef89665a4343"
+  },
+  "www/firebase/firebase-init.js": {
+    "mtime": 1780638420.8271997,
+    "ast_hash": "0e2cb04020037b63affd9dea76b7acc1",
+    "semantic_hash": "0e2cb04020037b63affd9dea76b7acc1"
+  },
+  "www/firebase/firebase-monitor.js": {
+    "mtime": 1770199902.8945165,
+    "ast_hash": "59de23374383b244b7786de70c549a78",
+    "semantic_hash": "59de23374383b244b7786de70c549a78"
+  },
+  "www/firebase/firebase-service.js": {
+    "mtime": 1779783833.1019795,
+    "ast_hash": "4e1f3de3085ed2501ec63ab4485049ac",
+    "semantic_hash": "4e1f3de3085ed2501ec63ab4485049ac"
+  },
+  "www/firebase/index.js": {
+    "mtime": 1779783384.4099948,
+    "ast_hash": "216aa3d151c8b097461497a265b592a9",
+    "semantic_hash": "216aa3d151c8b097461497a265b592a9"
+  },
+  "www/firebase/player-repo.js": {
+    "mtime": 1781333456.4856489,
+    "ast_hash": "08692af44624275073e8a271d7ae1c5f",
+    "semantic_hash": "08692af44624275073e8a271d7ae1c5f"
+  },
+  "www/firebase/rtdb-service.js": {
+    "mtime": 1779783291.1394804,
+    "ast_hash": "20e70f625dff9f985c84b450778a7c42",
+    "semantic_hash": "20e70f625dff9f985c84b450778a7c42"
+  },
+  "www/firebase/snapshot-service.js": {
+    "mtime": 1780042923.3489628,
+    "ast_hash": "da92f753e77a501fe91c1f8ea62e9cc2",
+    "semantic_hash": "da92f753e77a501fe91c1f8ea62e9cc2"
+  },
+  "www/firebase/world-repo.js": {
+    "mtime": 1779783353.3607352,
+    "ast_hash": "3c4d7dbf94bf05b24d11b38046f7ad8e",
+    "semantic_hash": "3c4d7dbf94bf05b24d11b38046f7ad8e"
+  },
+  "www/gameplay/battle-logic.js": {
+    "mtime": 1780598497.0121975,
+    "ast_hash": "370c96d74b30eb62ed1c4d2d6142d39c",
+    "semantic_hash": "370c96d74b30eb62ed1c4d2d6142d39c"
+  },
+  "www/gameplay/combat.js": {
+    "mtime": 1780599189.9205594,
+    "ast_hash": "2133c5e2f5ea92cfe1734bf7169818dd",
+    "semantic_hash": "2133c5e2f5ea92cfe1734bf7169818dd"
+  },
+  "www/gameplay/data.js": {
+    "mtime": 1780041692.7911847,
+    "ast_hash": "d2bf666c89f274b2c3dfa52ed26c6889",
+    "semantic_hash": "d2bf666c89f274b2c3dfa52ed26c6889"
+  },
+  "www/gameplay/groups.js": {
+    "mtime": 1780598498.445806,
+    "ast_hash": "71d1228da2240585e1b4e3d255918de6",
+    "semantic_hash": "71d1228da2240585e1b4e3d255918de6"
+  },
+  "www/gameplay/monsters.js": {
+    "mtime": 1780041693.7635581,
+    "ast_hash": "95e240a2405c04c116250aeacea7e683",
+    "semantic_hash": "95e240a2405c04c116250aeacea7e683"
+  },
+  "www/gameplay/pvp.js": {
+    "mtime": 1780598498.7772274,
+    "ast_hash": "446663613a4f29a9dfb295adfdbbb198",
+    "semantic_hash": "446663613a4f29a9dfb295adfdbbb198"
+  },
+  "www/gameplay/snapshot-recipe.js": {
+    "mtime": 1780042923.939032,
+    "ast_hash": "5f173cff3651ffb6315b3933bae00535",
+    "semantic_hash": "5f173cff3651ffb6315b3933bae00535"
+  },
+  "www/gameplay/snapshot-stats.js": {
+    "mtime": 1780042924.136592,
+    "ast_hash": "421e460515142b233cf577646b5cb0b6",
+    "semantic_hash": "421e460515142b233cf577646b5cb0b6"
+  },
+  "www/gameplay/sync-engine.js": {
+    "mtime": 1780042097.5987215,
+    "ast_hash": "23b385102376455929c3127e60fc4b9b",
+    "semantic_hash": "23b385102376455929c3127e60fc4b9b"
+  },
+  "www/gameplay/world-cities-loader.js": {
+    "mtime": 1780041695.6769392,
+    "ast_hash": "1d9864881bff6259a19c28f03e2e5322",
+    "semantic_hash": "1d9864881bff6259a19c28f03e2e5322"
+  },
+  "www/gameplay/world-merge.js": {
+    "mtime": 1780041694.735222,
+    "ast_hash": "a346fc37eb11b3075dc989231eb2079f",
+    "semantic_hash": "a346fc37eb11b3075dc989231eb2079f"
+  },
+  "www/gameplay/world_cities.js": {
+    "mtime": 1780041699.091086,
+    "ast_hash": "85d4ed9739eee28c2a83407895eaf566",
+    "semantic_hash": "85d4ed9739eee28c2a83407895eaf566"
+  },
+  "www/gameplay/zone-generator.js": {
+    "mtime": 1780041699.3886666,
+    "ast_hash": "6c95a17314c27b87a217ce0530e98dd7",
+    "semantic_hash": "6c95a17314c27b87a217ce0530e98dd7"
+  },
+  "www/map/canvas-renderer.js": {
+    "mtime": 1777238872.1825497,
+    "ast_hash": "cef9d2b4a9e22f03f5a9f4fb120807fd",
+    "semantic_hash": "cef9d2b4a9e22f03f5a9f4fb120807fd"
+  },
+  "www/map/districts.js": {
+    "mtime": 1777240642.1212137,
+    "ast_hash": "7ab910e2f1336e4f74d1e019cbc13fe6",
+    "semantic_hash": "7ab910e2f1336e4f74d1e019cbc13fe6"
+  },
+  "www/map/kingdom.js": {
+    "mtime": 1780606854.8353038,
+    "ast_hash": "62f1a3bbb44f2e65bd95e3d0c15f4541",
+    "semantic_hash": "62f1a3bbb44f2e65bd95e3d0c15f4541"
+  },
+  "www/map/map.js": {
+    "mtime": 1780606809.1779933,
+    "ast_hash": "a5a3fb9d0afed4b7e4ed7ec512446814",
+    "semantic_hash": "a5a3fb9d0afed4b7e4ed7ec512446814"
+  },
+  "www/map/overpass-service.js": {
+    "mtime": 1777230490.7233245,
+    "ast_hash": "cdff16e79cc02d45444f2e9a347aeafa",
+    "semantic_hash": "cdff16e79cc02d45444f2e9a347aeafa"
+  },
+  "www/map/poi.js": {
+    "mtime": 1776522685.345328,
+    "ast_hash": "aaf7e2d90c5b9bd0358c52c7359f30c7",
+    "semantic_hash": "aaf7e2d90c5b9bd0358c52c7359f30c7"
+  },
+  "www/map/procedural-map-ui.js": {
+    "mtime": 1781289338.9789906,
+    "ast_hash": "7a1652fa30344a6ecac0923a0b21e889",
+    "semantic_hash": "7a1652fa30344a6ecac0923a0b21e889"
+  },
+  "www/map/territory-canvas.js": {
+    "mtime": 1778972383.0888748,
+    "ast_hash": "f1e014837a7b7ef32940d57cc3cd4c28",
+    "semantic_hash": "f1e014837a7b7ef32940d57cc3cd4c28"
+  },
+  "www/map/territory-service.js": {
+    "mtime": 1778188817.1455712,
+    "ast_hash": "86ea2d50767a308250a287d5a176c148",
+    "semantic_hash": "86ea2d50767a308250a287d5a176c148"
+  },
+  "www/player/game-state.js": {
+    "mtime": 1780035722.4130087,
+    "ast_hash": "aedb3d1d73ca48e425e4869389db3dec",
+    "semantic_hash": "aedb3d1d73ca48e425e4869389db3dec"
+  },
+  "www/player/index.js": {
+    "mtime": 1781334645.516679,
+    "ast_hash": "2e0c1180ec743cda55f8a21406a1009e",
+    "semantic_hash": "2e0c1180ec743cda55f8a21406a1009e"
+  },
+  "www/player/inventory.js": {
+    "mtime": 1781333442.4031272,
+    "ast_hash": "b4c8c68dab365d2660ad67e2f322d2fe",
+    "semantic_hash": "b4c8c68dab365d2660ad67e2f322d2fe"
+  },
+  "www/player/save-load.js": {
+    "mtime": 1781333447.5586097,
+    "ast_hash": "030a94141ec1d702333fe24cef7afca9",
+    "semantic_hash": "030a94141ec1d702333fe24cef7afca9"
+  },
+  "www/player/stats.js": {
+    "mtime": 1781334642.2235372,
+    "ast_hash": "a9f96f07a7f356d5a4b4e9ff5b556163",
+    "semantic_hash": "a9f96f07a7f356d5a4b4e9ff5b556163"
+  },
+  "www/procedural/h3-spatial.js": {
+    "mtime": 1778972377.969242,
+    "ast_hash": "e22f491ba8cf3f4502b766b1d6c90063",
+    "semantic_hash": "e22f491ba8cf3f4502b766b1d6c90063"
+  },
+  "www/procedural/h3-territory.js": {
+    "mtime": 1777225850.8649025,
+    "ast_hash": "6f141cced7d02c6f8d9c60f33603db1d",
+    "semantic_hash": "6f141cced7d02c6f8d9c60f33603db1d"
+  },
+  "www/procedural/index.js": {
+    "mtime": 1780033174.5033064,
+    "ast_hash": "0fb57396f9b19c917ed336a146585e7d",
+    "semantic_hash": "0fb57396f9b19c917ed336a146585e7d"
+  },
+  "www/procedural/procedural-engine-v2.js": {
+    "mtime": 1779787264.3947515,
+    "ast_hash": "3fc1673e9fd635b4def1b89b95c40b97",
+    "semantic_hash": "3fc1673e9fd635b4def1b89b95c40b97"
+  },
+  "www/procedural/procedural-engine.js": {
+    "mtime": 1777215607.0181105,
+    "ast_hash": "909b115ccec7d36c840cae9758bbd438",
+    "semantic_hash": "909b115ccec7d36c840cae9758bbd438"
+  },
+  "www/procedural/procedural-v2-citadels.js": {
+    "mtime": 1779787234.4257936,
+    "ast_hash": "acec68cc7ce5597457db4c4efdc34966",
+    "semantic_hash": "acec68cc7ce5597457db4c4efdc34966"
+  },
+  "www/procedural/procedural-world-renderer.js": {
+    "mtime": 1781298517.1823049,
+    "ast_hash": "14eab4248a50a7b72bb28fe2f2c1c102",
+    "semantic_hash": "14eab4248a50a7b72bb28fe2f2c1c102"
+  },
+  "www/procedural/territory-math.js": {
+    "mtime": 1777222434.6231468,
+    "ast_hash": "0386ca30cc90a923e7c0e282a0afb44f",
+    "semantic_hash": "0386ca30cc90a923e7c0e282a0afb44f"
+  },
+  "www/procedural/zone-engine.js": {
+    "mtime": 1781298510.938153,
+    "ast_hash": "538ede8d974309b8e32cae793d2644c0",
+    "semantic_hash": "538ede8d974309b8e32cae793d2644c0"
+  },
+  "www/procedural/zone-generator.js": {
+    "mtime": 1779787182.0600038,
+    "ast_hash": "9403eb1ebd52af8df257e9a7d1a3a3e3",
+    "semantic_hash": "9403eb1ebd52af8df257e9a7d1a3a3e3"
+  },
+  "www/shared/constants.js": {
+    "mtime": 1779780971.2022998,
+    "ast_hash": "95c3817f58f3b68a36a4fe1e1adc1884",
+    "semantic_hash": "95c3817f58f3b68a36a4fe1e1adc1884"
+  },
+  "www/shared/helpers.js": {
+    "mtime": 1779780975.260666,
+    "ast_hash": "f8f111e2a441740243926811cf847ae0",
+    "semantic_hash": "f8f111e2a441740243926811cf847ae0"
+  },
+  "www/shared/index.js": {
+    "mtime": 1779780977.2812862,
+    "ast_hash": "180eece55b497af03c1137c7928fdbeb",
+    "semantic_hash": "180eece55b497af03c1137c7928fdbeb"
+  },
+  "www/shared/random.js": {
+    "mtime": 1779780977.035593,
+    "ast_hash": "68c537d3195c04b774d88c232f18eec4",
+    "semantic_hash": "68c537d3195c04b774d88c232f18eec4"
+  },
+  "changelog.md": {
+    "mtime": 1778972376.6554677,
+    "ast_hash": "064063d69c45e30f627025da005708b1",
+    "semantic_hash": "064063d69c45e30f627025da005708b1"
+  },
+  "CLAUDE.md": {
+    "mtime": 1778972376.6354253,
+    "ast_hash": "f26fafd0d0dd6c3a4c65c79a879641b8",
+    "semantic_hash": "f26fafd0d0dd6c3a4c65c79a879641b8"
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1776682951.9282024,
+    "ast_hash": "25e7129e54371901c3d5c432a19a337c",
+    "semantic_hash": "25e7129e54371901c3d5c432a19a337c"
+  },
+  "GEMINI.md": {
+    "mtime": 1778968764.3220778,
+    "ast_hash": "06d86afc75140b11d788359197cff0ed",
+    "semantic_hash": "06d86afc75140b11d788359197cff0ed"
+  },
+  "README.md": {
+    "mtime": 1778972376.6354253,
+    "ast_hash": "62d6cf3591c12262bed096ece79eff6a",
+    "semantic_hash": "62d6cf3591c12262bed096ece79eff6a"
+  },
+  ".ai_shared/INSTRUCTIONS.md": {
+    "mtime": 1777828509.0693443,
+    "ast_hash": "8743dbc054582794e2e9883aa01e31b3",
+    "semantic_hash": "8743dbc054582794e2e9883aa01e31b3"
+  },
+  ".ai_shared/context/design-system-strictness.md": {
+    "mtime": 1776609213.7905288,
+    "ast_hash": "cd7ae7c706793a51550af055e610ed9b",
+    "semantic_hash": "cd7ae7c706793a51550af055e610ed9b"
+  },
+  ".ai_shared/directives/template-sync.md": {
+    "mtime": 1777119944.7988703,
+    "ast_hash": "696b43cd4776977ead11627152329873",
+    "semantic_hash": "696b43cd4776977ead11627152329873"
+  },
+  ".ai_shared/directives/_index.md": {
+    "mtime": 1777828453.6917622,
+    "ast_hash": "92b4d6ec827315dee1c0cb0361627584",
+    "semantic_hash": "92b4d6ec827315dee1c0cb0361627584"
+  },
+  ".analysis/accessibility.txt": {
+    "mtime": 1777819932.4749453,
+    "ast_hash": "bd74b1ea4daea55dc39732c02fb9757c",
+    "semantic_hash": "bd74b1ea4daea55dc39732c02fb9757c"
+  },
+  ".analysis/page-content.html": {
+    "mtime": 1777819932.4905984,
+    "ast_hash": "0d14154411b6a115b5cd6fd14125c87e",
+    "semantic_hash": "0d14154411b6a115b5cd6fd14125c87e"
+  },
+  ".analysis/visible-text.txt": {
+    "mtime": 1777819932.4985945,
+    "ast_hash": "6b8b819c471d90f6940dbb4c3fe22f19",
+    "semantic_hash": "6b8b819c471d90f6940dbb4c3fe22f19"
+  },
+  ".claude/agent-memory/fightcraft-game-dev/MEMORY.md": {
+    "mtime": 1777032985.4754226,
+    "ast_hash": "b5b3df6a9b73b8d01cd5c878e5ca982c",
+    "semantic_hash": "b5b3df6a9b73b8d01cd5c878e5ca982c"
+  },
+  ".claude/agent-memory/fightcraft-game-dev/project_zone_architecture.md": {
+    "mtime": 1777032973.774687,
+    "ast_hash": "86756133a957f88423b3106db6ad33cb",
+    "semantic_hash": "86756133a957f88423b3106db6ad33cb"
+  },
+  ".claude/agent-memory/logic-reviewer/combat_formulas.md": {
+    "mtime": 1777832085.9272203,
+    "ast_hash": "c3c6a692e6f88533af60765d419d0321",
+    "semantic_hash": "c3c6a692e6f88533af60765d419d0321"
+  },
+  ".claude/agent-memory/logic-reviewer/MEMORY.md": {
+    "mtime": 1777832087.6607935,
+    "ast_hash": "1e654b3c8cfbb44cfb36e81c2937b3ed",
+    "semantic_hash": "1e654b3c8cfbb44cfb36e81c2937b3ed"
+  },
+  ".claude/agent-memory/logic-reviewer/trust_boundary_violations.md": {
+    "mtime": 1777832087.442309,
+    "ast_hash": "a9b7d4efe44380593042f83f8d52f91b",
+    "semantic_hash": "a9b7d4efe44380593042f83f8d52f91b"
+  },
+  ".claude/agents/fightcraft-game-dev.md": {
+    "mtime": 1776597075.2876084,
+    "ast_hash": "34d3f4399d160d98eff60756a1b47c64",
+    "semantic_hash": "34d3f4399d160d98eff60756a1b47c64"
+  },
+  ".claude/agents/fullstack-coder.md": {
+    "mtime": 1776597045.3334198,
+    "ast_hash": "2411ea8eb91807f4adcf5a71b1debc45",
+    "semantic_hash": "2411ea8eb91807f4adcf5a71b1debc45"
+  },
+  ".claude/agents/logic-reviewer.md": {
+    "mtime": 1776597061.4421327,
+    "ast_hash": "b0950c5016e110c8849d3adf54bd1859",
+    "semantic_hash": "b0950c5016e110c8849d3adf54bd1859"
+  },
+  ".claude/agents/perf-reviewer.md": {
+    "mtime": 1776597077.956494,
+    "ast_hash": "2c1f95786be0707c6e73c51fcfcc9d3f",
+    "semantic_hash": "2c1f95786be0707c6e73c51fcfcc9d3f"
+  },
+  ".claude/agents/security-reviewer.md": {
+    "mtime": 1776597054.3437374,
+    "ast_hash": "443fbd6625f842f565ba43b58205317b",
+    "semantic_hash": "443fbd6625f842f565ba43b58205317b"
+  },
+  ".claude/agents/system-architect.md": {
+    "mtime": 1776597030.5730815,
+    "ast_hash": "993fe62b102dea36123b70d735f68716",
+    "semantic_hash": "993fe62b102dea36123b70d735f68716"
+  },
+  ".claude/rules/firebase-logic.md": {
+    "mtime": 1776604344.95853,
+    "ast_hash": "b08d7aff6769b7994a032bb90c930ecd",
+    "semantic_hash": "b08d7aff6769b7994a032bb90c930ecd"
+  },
+  ".claude/rules/playwright-mcp.md": {
+    "mtime": 1778257408.853977,
+    "ast_hash": "057050af3e36557238f627d125718c80",
+    "semantic_hash": "057050af3e36557238f627d125718c80"
+  },
+  ".claude/rules/project-structure.md": {
+    "mtime": 1778091041.9111214,
+    "ast_hash": "90a2dd72f36ab91090d460af68ee86e3",
+    "semantic_hash": "90a2dd72f36ab91090d460af68ee86e3"
+  },
+  ".claude/rules/security-linting.md": {
+    "mtime": 1777828926.6621196,
+    "ast_hash": "56052ce3e7740679b9d27ead196144e5",
+    "semantic_hash": "56052ce3e7740679b9d27ead196144e5"
+  },
+  ".claude/rules/testing-requirements.md": {
+    "mtime": 1778257409.196926,
+    "ast_hash": "b0c9d2fbfe33f7aa623104bccda8229d",
+    "semantic_hash": "b0c9d2fbfe33f7aa623104bccda8229d"
+  },
+  ".claude/skills/design-an-interface/SKILL.md": {
+    "mtime": 1777214023.4236429,
+    "ast_hash": "cf16e738a9f79a1726af63c964a1822c",
+    "semantic_hash": "cf16e738a9f79a1726af63c964a1822c"
+  },
+  ".claude/skills/grill-me/SKILL.md": {
+    "mtime": 1777214023.4236429,
+    "ast_hash": "0dc3fcbdb6a27228f328ea86f4505c11",
+    "semantic_hash": "0dc3fcbdb6a27228f328ea86f4505c11"
+  },
+  ".claude/skills/h3-js/reference.md": {
+    "mtime": 1778973786.960693,
+    "ast_hash": "7b4034590e86692815b669ed7635915b",
+    "semantic_hash": "7b4034590e86692815b669ed7635915b"
+  },
+  ".claude/skills/h3-js/SKILL.md": {
+    "mtime": 1778973786.9612021,
+    "ast_hash": "33032de1e0cbc78e049aaecca067dfa3",
+    "semantic_hash": "33032de1e0cbc78e049aaecca067dfa3"
+  },
+  ".claude/skills/improve-codebase-architecture/REFERENCE.md": {
+    "mtime": 1777214023.4251487,
+    "ast_hash": "f40250fa074d662dec50d411d00d2b51",
+    "semantic_hash": "f40250fa074d662dec50d411d00d2b51"
+  },
+  ".claude/skills/improve-codebase-architecture/SKILL.md": {
+    "mtime": 1777214023.4251487,
+    "ast_hash": "5e1bee2a2c39bab20bdb61f1176177dc",
+    "semantic_hash": "5e1bee2a2c39bab20bdb61f1176177dc"
+  },
+  ".claude/skills/request-refactor-plan/SKILL.md": {
+    "mtime": 1777214023.4251487,
+    "ast_hash": "a1c09824559ee760282abcffafce50bf",
+    "semantic_hash": "a1c09824559ee760282abcffafce50bf"
+  },
+  ".claude/skills/tdd/deep-modules.md": {
+    "mtime": 1777214023.4267337,
+    "ast_hash": "b5ab090a761366ce3c2c02117b776445",
+    "semantic_hash": "b5ab090a761366ce3c2c02117b776445"
+  },
+  ".claude/skills/tdd/interface-design.md": {
+    "mtime": 1777214023.4267337,
+    "ast_hash": "bcd6f09692098ec7a748a7d98e99d3ea",
+    "semantic_hash": "bcd6f09692098ec7a748a7d98e99d3ea"
+  },
+  ".claude/skills/tdd/mocking.md": {
+    "mtime": 1777214023.4272375,
+    "ast_hash": "d5bba1ea1f387c4809b7dc7c4e75c862",
+    "semantic_hash": "d5bba1ea1f387c4809b7dc7c4e75c862"
+  },
+  ".claude/skills/tdd/refactoring.md": {
+    "mtime": 1777214023.4272375,
+    "ast_hash": "e8a3e0973fa19f267a836fa6edc195ad",
+    "semantic_hash": "e8a3e0973fa19f267a836fa6edc195ad"
+  },
+  ".claude/skills/tdd/SKILL.md": {
+    "mtime": 1777214023.4251487,
+    "ast_hash": "4d548cb9d14300b2e6bb148716c42052",
+    "semantic_hash": "4d548cb9d14300b2e6bb148716c42052"
+  },
+  ".claude/skills/tdd/tests.md": {
+    "mtime": 1777214023.4278347,
+    "ast_hash": "2927904135046181aae6793038e5f6c7",
+    "semantic_hash": "2927904135046181aae6793038e5f6c7"
+  },
+  ".claude/skills/to-issues/SKILL.md": {
+    "mtime": 1777214023.42834,
+    "ast_hash": "08227b4e923007a3131c2b5982c4bbca",
+    "semantic_hash": "08227b4e923007a3131c2b5982c4bbca"
+  },
+  ".claude/skills/to-prd/SKILL.md": {
+    "mtime": 1777214023.4288692,
+    "ast_hash": "a708af0d87faf18c4ab8473712aab88d",
+    "semantic_hash": "a708af0d87faf18c4ab8473712aab88d"
+  },
+  ".claude/skills/triage-issue/SKILL.md": {
+    "mtime": 1777214023.429511,
+    "ast_hash": "d3701aeffd2728641b91e9b365aeb932",
+    "semantic_hash": "d3701aeffd2728641b91e9b365aeb932"
+  },
+  ".claude/tasks/prd-improvement/findings-architect.md": {
+    "mtime": 1776597763.524738,
+    "ast_hash": "a9121b495e46a502c28d5b1433b08964",
+    "semantic_hash": "a9121b495e46a502c28d5b1433b08964"
+  },
+  ".claude/tasks/prd-improvement/findings-logic.md": {
+    "mtime": 1776597887.2335262,
+    "ast_hash": "c3862d659842dc818f7f337937057a59",
+    "semantic_hash": "c3862d659842dc818f7f337937057a59"
+  },
+  ".claude/tasks/prd-improvement/findings-perf.md": {
+    "mtime": 1776597717.478368,
+    "ast_hash": "bdcb014c992801f60df06db66cf709d5",
+    "semantic_hash": "bdcb014c992801f60df06db66cf709d5"
+  },
+  ".claude/tasks/prd-improvement/findings-security.md": {
+    "mtime": 1776597710.7736323,
+    "ast_hash": "5549f5605bdd966c714175f051854d06",
+    "semantic_hash": "5549f5605bdd966c714175f051854d06"
+  },
+  "android/app/src/main/assets/public/admin.html": {
+    "mtime": 1770243810.2711668,
+    "ast_hash": "10a152823c24642da675e700ac305c01",
+    "semantic_hash": "10a152823c24642da675e700ac305c01"
+  },
+  "android/app/src/main/assets/public/backup.html": {
+    "mtime": 1769628625.937596,
+    "ast_hash": "170c14c592926b30cd72788fa6dac248",
+    "semantic_hash": "170c14c592926b30cd72788fa6dac248"
+  },
+  "android/app/src/main/assets/public/character-selection-ui.html": {
+    "mtime": 1770235770.7903693,
+    "ast_hash": "8fcde95265704f7d42e5cdc262f4b3dc",
+    "semantic_hash": "8fcde95265704f7d42e5cdc262f4b3dc"
+  },
+  "android/app/src/main/assets/public/db-usage.html": {
+    "mtime": 1770237297.2997763,
+    "ast_hash": "26ac4178e47e18b2db9da128935709b4",
+    "semantic_hash": "26ac4178e47e18b2db9da128935709b4"
+  },
+  "android/app/src/main/assets/public/gameplay_castle.html": {
+    "mtime": 1770057635.9879448,
+    "ast_hash": "5943fe2b64a576f88eb839b966613602",
+    "semantic_hash": "5943fe2b64a576f88eb839b966613602"
+  },
+  "android/app/src/main/assets/public/gameplay_citadels.html": {
+    "mtime": 1770057662.085764,
+    "ast_hash": "d157a099817f907f8eb4a008750b55db",
+    "semantic_hash": "d157a099817f907f8eb4a008750b55db"
+  },
+  "android/app/src/main/assets/public/gameplay_leveling.html": {
+    "mtime": 1770057663.951593,
+    "ast_hash": "fc5deecfbbdb9ea418ff30e1a9823e14",
+    "semantic_hash": "fc5deecfbbdb9ea418ff30e1a9823e14"
+  },
+  "android/app/src/main/assets/public/gameplay_monsters.html": {
+    "mtime": 1770057629.2897236,
+    "ast_hash": "50ff6f3a8d40f556a363630fa8cfe3da",
+    "semantic_hash": "50ff6f3a8d40f556a363630fa8cfe3da"
+  },
+  "android/app/src/main/assets/public/gameplay_shops.html": {
+    "mtime": 1770057634.0985198,
+    "ast_hash": "551d06069abbbb2f0b6638bf57a28265",
+    "semantic_hash": "551d06069abbbb2f0b6638bf57a28265"
+  },
+  "android/app/src/main/assets/public/gameplay_vaults.html": {
+    "mtime": 1770057258.7887237,
+    "ast_hash": "ec92914908dcee91ac27212b170891bc",
+    "semantic_hash": "ec92914908dcee91ac27212b170891bc"
+  },
+  "android/app/src/main/assets/public/index-backup.html": {
+    "mtime": 1769329630.0,
+    "ast_hash": "825c9467f6c3a544dbe18e62fc918be8",
+    "semantic_hash": "825c9467f6c3a544dbe18e62fc918be8"
+  },
+  "android/app/src/main/assets/public/index-modular-clean.html": {
+    "mtime": 1769329630.0,
+    "ast_hash": "825c9467f6c3a544dbe18e62fc918be8",
+    "semantic_hash": "825c9467f6c3a544dbe18e62fc918be8"
+  },
+  "android/app/src/main/assets/public/index-modular-template.html": {
+    "mtime": 1769548075.52876,
+    "ast_hash": "a1f18c3e68fd9417b8964e908f0f427c",
+    "semantic_hash": "a1f18c3e68fd9417b8964e908f0f427c"
+  },
+  "android/app/src/main/assets/public/index-modular.html": {
+    "mtime": 1769548189.0609033,
+    "ast_hash": "e00ac19490f77361696ba3e9da9d65df",
+    "semantic_hash": "e00ac19490f77361696ba3e9da9d65df"
+  },
+  "android/app/src/main/assets/public/index-test.html": {
+    "mtime": 1769548230.2814364,
+    "ast_hash": "0347895c6010152876db257fae114453",
+    "semantic_hash": "0347895c6010152876db257fae114453"
+  },
+  "android/app/src/main/assets/public/index.html": {
+    "mtime": 1775405437.1974947,
+    "ast_hash": "93004b1c25b841bbc4071b45a07df96e",
+    "semantic_hash": "93004b1c25b841bbc4071b45a07df96e"
+  },
+  "android/app/src/main/assets/public/login.html": {
+    "mtime": 1769633986.403135,
+    "ast_hash": "5c8809e62080cd34acd553e5bbbb8055",
+    "semantic_hash": "5c8809e62080cd34acd553e5bbbb8055"
+  },
+  "android/app/src/main/assets/public/migrate-monsters.html": {
+    "mtime": 1769775101.2665894,
+    "ast_hash": "e21f3c863d52b5ae7525cbbe8d87101b",
+    "semantic_hash": "e21f3c863d52b5ae7525cbbe8d87101b"
+  },
+  "android/app/src/main/assets/public/templates_map.html": {
+    "mtime": 1770065406.971642,
+    "ast_hash": "fc3581479663f7b12732299e542d5f54",
+    "semantic_hash": "fc3581479663f7b12732299e542d5f54"
+  },
+  "docs/DEV-QUICK-REFERENCE.md": {
+    "mtime": 1776662139.253852,
+    "ast_hash": "b94b87c37d94f12f4496a73242ce95c6",
+    "semantic_hash": "b94b87c37d94f12f4496a73242ce95c6"
+  },
+  "docs/GAMEPLAY_SCENARIOS.md": {
+    "mtime": 1777012929.9584968,
+    "ast_hash": "1d1c1384cee37e5ebbbbcc6b75b6f49d",
+    "semantic_hash": "1d1c1384cee37e5ebbbbcc6b75b6f49d"
+  },
+  "docs/ISSUES-STATIC-ANCHORS.md": {
+    "mtime": 1777223706.5156145,
+    "ast_hash": "d7c5d2ea460eb92e07b1745023bd67e0",
+    "semantic_hash": "d7c5d2ea460eb92e07b1745023bd67e0"
+  },
+  "docs/PRD.md": {
+    "mtime": 1778982500.87804,
+    "ast_hash": "464b7016070f67f17a918991a402ccac",
+    "semantic_hash": "464b7016070f67f17a918991a402ccac"
+  },
+  "docs/REFACTOR-PLAN-GLOBAL-TERRITORY.md": {
+    "mtime": 1777222271.716685,
+    "ast_hash": "41f6d41e549de537b82f081744c85fee",
+    "semantic_hash": "41f6d41e549de537b82f081744c85fee"
+  },
+  "docs/SRC.md": {
+    "mtime": 1776662514.044196,
+    "ast_hash": "5df70a1a981666443bef4586c54a7139",
+    "semantic_hash": "5df70a1a981666443bef4586c54a7139"
+  },
+  "docs/playwright-test-results/page.html": {
+    "mtime": 1778052939.036369,
+    "ast_hash": "d7a38cc389df802765839833131f884f",
+    "semantic_hash": "d7a38cc389df802765839833131f884f"
+  },
+  "docs/proposals/PROPOSAL-ARCHITECTURE.md": {
+    "mtime": 1777832004.5423748,
+    "ast_hash": "e2d5c7c1c15e4583ea0d630bf9e59a76",
+    "semantic_hash": "e2d5c7c1c15e4583ea0d630bf9e59a76"
+  },
+  "docs/proposals/PROPOSAL-CHUNKED-SNAPSHOTS.md": {
+    "mtime": 1778972376.6825733,
+    "ast_hash": "09c66038452c338cd2761fdc971a015c",
+    "semantic_hash": "09c66038452c338cd2761fdc971a015c"
+  },
+  "docs/proposals/PROPOSAL-LOGIC.md": {
+    "mtime": 1777832058.8325098,
+    "ast_hash": "eedd063864aca0497117b33f4242fab3",
+    "semantic_hash": "eedd063864aca0497117b33f4242fab3"
+  },
+  "docs/proposals/PROPOSAL-PERFORMANCE.md": {
+    "mtime": 1777832168.4611166,
+    "ast_hash": "169ccea8f338a78143c0f4170bf01232",
+    "semantic_hash": "169ccea8f338a78143c0f4170bf01232"
+  },
+  "docs/proposals/PROPOSAL-SECURITY.md": {
+    "mtime": 1777832382.2140212,
+    "ast_hash": "72453d02eb517ec6a7e2e768f1f527dc",
+    "semantic_hash": "72453d02eb517ec6a7e2e768f1f527dc"
+  },
+  "docs/reports/2026-05-12-seed-snapshot-refactor.md": {
+    "mtime": 1778972376.7007332,
+    "ast_hash": "b852ddc705f0a444a4e21a85eb087f27",
+    "semantic_hash": "b852ddc705f0a444a4e21a85eb087f27"
+  },
+  "docs/reports/project-analysis-uk.md": {
+    "mtime": 1778972376.7345037,
+    "ast_hash": "4478e1219c47c0141ff24663ddcc3a5e",
+    "semantic_hash": "4478e1219c47c0141ff24663ddcc3a5e"
+  },
+  "docs/superpowers/plans/2026-04-24-global-generation-overpass-citadels-plan.md": {
+    "mtime": 1777036670.9166772,
+    "ast_hash": "c80b8f6bb2d149b197299e5e673ed667",
+    "semantic_hash": "c80b8f6bb2d149b197299e5e673ed667"
+  },
+  "docs/superpowers/plans/2026-04-24-monster-distribution-plan.md": {
+    "mtime": 1777058176.8712523,
+    "ast_hash": "1b0ee8d07d6edb23301963cd6b8f8d7f",
+    "semantic_hash": "1b0ee8d07d6edb23301963cd6b8f8d7f"
+  },
+  "docs/superpowers/plans/2026-04-24-osm-population-scaling.md": {
+    "mtime": 1777041054.280796,
+    "ast_hash": "8662577a2e3a0f87244242a668fd527c",
+    "semantic_hash": "8662577a2e3a0f87244242a668fd527c"
+  },
+  "docs/superpowers/plans/2026-04-24-overpass-api-fix.md": {
+    "mtime": 1777046544.9951458,
+    "ast_hash": "5880028d73bc8c14e066ef8fc3cabf3d",
+    "semantic_hash": "5880028d73bc8c14e066ef8fc3cabf3d"
+  },
+  "docs/superpowers/plans/2026-04-24-template-ui.md": {
+    "mtime": 1777050159.6415565,
+    "ast_hash": "55284dd9fe00b6a147a8d92eb4841ac3",
+    "semantic_hash": "55284dd9fe00b6a147a8d92eb4841ac3"
+  },
+  "docs/superpowers/plans/2026-05-21-modular-monolith-implementation-plan.md": {
+    "mtime": 1779365979.183184,
+    "ast_hash": "28159d19ff392ba34c532b9753e9048e",
+    "semantic_hash": "28159d19ff392ba34c532b9753e9048e"
+  },
+  "docs/superpowers/specs/2026-04-24-global-generation-overpass-citadels-design.md": {
+    "mtime": 1777036510.263148,
+    "ast_hash": "7a96878b33aa67882ec5fe38c8e3847a",
+    "semantic_hash": "7a96878b33aa67882ec5fe38c8e3847a"
+  },
+  "docs/superpowers/specs/2026-04-24-monster-distribution-design.md": {
+    "mtime": 1777057958.8916988,
+    "ast_hash": "add69afdd1c9571b94f0b898859afbf4",
+    "semantic_hash": "add69afdd1c9571b94f0b898859afbf4"
+  },
+  "docs/superpowers/specs/2026-04-24-osm-population-scaling-design.md": {
+    "mtime": 1777040826.6670043,
+    "ast_hash": "7a15c548d126895904dc360078ee5ee6",
+    "semantic_hash": "7a15c548d126895904dc360078ee5ee6"
+  },
+  "docs/superpowers/specs/2026-04-24-overpass-api-fix-design.md": {
+    "mtime": 1777046426.4046104,
+    "ast_hash": "8aed4036405c4b38f149e637fc6ee164",
+    "semantic_hash": "8aed4036405c4b38f149e637fc6ee164"
+  },
+  "docs/superpowers/specs/2026-04-24-template-ui-design.md": {
+    "mtime": 1777049562.0148525,
+    "ast_hash": "cfbb89e93ef2340d609cdaafe803c9a7",
+    "semantic_hash": "cfbb89e93ef2340d609cdaafe803c9a7"
+  },
+  "docs/superpowers/specs/2026-05-03-scripts-and-ai-infra-migration-design.md": {
+    "mtime": 1777827205.9828093,
+    "ast_hash": "3067878322c881c4fe8cbfbd1ddeb28f",
+    "semantic_hash": "3067878322c881c4fe8cbfbd1ddeb28f"
+  },
+  "docs/superpowers/specs/2026-05-21-modular-monolith-refactoring-design.md": {
+    "mtime": 1779356484.378683,
+    "ast_hash": "b373af209285486d2de2e319a28ccc92",
+    "semantic_hash": "b373af209285486d2de2e319a28ccc92"
+  },
+  "docs/tasks/migrate_procedural_map.md": {
+    "mtime": 1778972376.858477,
+    "ast_hash": "da2e6c97e40564f3ef6c60733f356070",
+    "semantic_hash": "da2e6c97e40564f3ef6c60733f356070"
+  },
+  "docs/tasks/Procedural World Generation Engine v2.md": {
+    "mtime": 1778972376.858477,
+    "ast_hash": "ed3f5b116ed6c8c4daab97739fdf448b",
+    "semantic_hash": "ed3f5b116ed6c8c4daab97739fdf448b"
+  },
+  "www/index.html": {
+    "mtime": 1776522072.5978694,
+    "ast_hash": "52855c19d47d9ff7d85d77a9bbeec631",
+    "semantic_hash": "52855c19d47d9ff7d85d77a9bbeec631"
+  },
+  "www/auth-ui/character-selection-ui.html": {
+    "mtime": 1776945962.3330994,
+    "ast_hash": "ac36d280f5ec63d0744053ffe5fba59b",
+    "semantic_hash": "ac36d280f5ec63d0744053ffe5fba59b"
+  },
+  "www/auth-ui/login.html": {
+    "mtime": 1777668269.5265062,
+    "ast_hash": "ef16044dd274e69e5427c582341b874b",
+    "semantic_hash": "ef16044dd274e69e5427c582341b874b"
+  },
+  "www/core/index.html": {
+    "mtime": 1777669522.798612,
+    "ast_hash": "a302eefe8cd9ac359312075da3274a4b",
+    "semantic_hash": "a302eefe8cd9ac359312075da3274a4b"
+  },
+  "www/gameplay/zone-generator.test.html": {
+    "mtime": 1777236499.660975,
+    "ast_hash": "f1b08e161e1d9e58d0b476c93be6c974",
+    "semantic_hash": "f1b08e161e1d9e58d0b476c93be6c974"
+  },
+  "www/map/templates_map.html": {
+    "mtime": 1779040042.0633588,
+    "ast_hash": "77fcc9cc20b84bb3d83f6e08f4c96e19",
+    "semantic_hash": "77fcc9cc20b84bb3d83f6e08f4c96e19"
+  },
+  "www/tests/territory-math.test.html": {
+    "mtime": 1777222486.9908388,
+    "ast_hash": "55d34d4b7c456762f17095e979177097",
+    "semantic_hash": "55d34d4b7c456762f17095e979177097"
+  },
+  ".claude/sessions1.json": {
+    "mtime": 1778187932.1089995,
+    "ast_hash": "c2305e57776153b7b31a01e322430107",
+    "semantic_hash": "c2305e57776153b7b31a01e322430107"
+  },
+  ".claude/settings1.json": {
+    "mtime": 1781339872.1144857,
+    "ast_hash": "52e5c9510244ea31b48d934275e8e5be",
+    "semantic_hash": "52e5c9510244ea31b48d934275e8e5be"
+  },
+  ".claude/settings1.local.json": {
+    "mtime": 1780036575.4462702,
+    "ast_hash": "aa2f70de23d2a9d69a84e7a0426c9c9d",
+    "semantic_hash": "aa2f70de23d2a9d69a84e7a0426c9c9d"
+  },
+  "scripts/tests/vitest/auth-module.test.js": {
+    "mtime": 1781299548.0320387,
+    "ast_hash": "a3f185ff6c8d2e5b14f0cd81d5530b15",
+    "semantic_hash": "a3f185ff6c8d2e5b14f0cd81d5530b15"
+  },
+  "scripts/tests/vitest/event-bus.test.js": {
+    "mtime": 1781342136.691043,
+    "ast_hash": "efb5185c50a196643fba99f8897c4de2",
+    "semantic_hash": "efb5185c50a196643fba99f8897c4de2"
+  },
+  "scripts/tests/vitest/game-loops.test.js": {
+    "mtime": 1781342110.872894,
+    "ast_hash": "4e1fb1e5866add6b0e33f56622c5064b",
+    "semantic_hash": "4e1fb1e5866add6b0e33f56622c5064b"
+  },
+  "scripts/tests/vitest/map-module.test.js": {
+    "mtime": 1780606959.248666,
+    "ast_hash": "7e54964b3642f4ff0c7256787ba7e4af",
+    "semantic_hash": "7e54964b3642f4ff0c7256787ba7e4af"
+  },
+  "vitest.config.js": {
+    "mtime": 1781300933.0650477,
+    "ast_hash": "ed57e012bf466586b1b1515befa64407",
+    "semantic_hash": "ed57e012bf466586b1b1515befa64407"
+  },
+  "www/admin/__test-globals.js": {
+    "mtime": 1770199903.3280554,
+    "ast_hash": "d0629b5a74e857b995f06dfad7f126dc",
+    "semantic_hash": "d0629b5a74e857b995f06dfad7f126dc"
+  },
+  "www/admin/admin-bundler.js": {
+    "mtime": 1776519999.5547216,
+    "ast_hash": "ea236195aea7fc68aa9d9fae4af83535",
+    "semantic_hash": "ea236195aea7fc68aa9d9fae4af83535"
+  },
+  "www/admin/admin-castles.js": {
+    "mtime": 1779006142.8814118,
+    "ast_hash": "49554a676f79335a7c9ca2e1f130a90e",
+    "semantic_hash": "49554a676f79335a7c9ca2e1f130a90e"
+  },
+  "www/admin/admin-citadel-generator.js": {
+    "mtime": 1777670348.0254047,
+    "ast_hash": "f6c05e19ecb60db7b2d857290c46e0a9",
+    "semantic_hash": "f6c05e19ecb60db7b2d857290c46e0a9"
+  },
+  "www/admin/admin-citadels.js": {
+    "mtime": 1781289331.4261177,
+    "ast_hash": "2b3abfeb668390c4e4685cd8b61e1e95",
+    "semantic_hash": "2b3abfeb668390c4e4685cd8b61e1e95"
+  },
+  "www/admin/admin-core.js": {
+    "mtime": 1778056403.9519286,
+    "ast_hash": "fb4788bf9c17bbc95644d5694a5eb073",
+    "semantic_hash": "fb4788bf9c17bbc95644d5694a5eb073"
+  },
+  "www/admin/admin-entity-config.js": {
+    "mtime": 1778986173.431013,
+    "ast_hash": "f6d2787fa41206a94d55b5892dac6189",
+    "semantic_hash": "f6d2787fa41206a94d55b5892dac6189"
+  },
+  "www/admin/admin-leveling.js": {
+    "mtime": 1777012571.597227,
+    "ast_hash": "99f6db779a41cf35be3bef24b1ecf82e",
+    "semantic_hash": "99f6db779a41cf35be3bef24b1ecf82e"
+  },
+  "www/admin/admin-monsters.js": {
+    "mtime": 1781289323.3801684,
+    "ast_hash": "47b4fd8a0fef8a5b7a8acf0f1dfa36cc",
+    "semantic_hash": "47b4fd8a0fef8a5b7a8acf0f1dfa36cc"
+  },
+  "www/admin/admin-recipe-adapter.js": {
+    "mtime": 1781289425.1616871,
+    "ast_hash": "ed768f1975c533422722b8853398c958",
+    "semantic_hash": "ed768f1975c533422722b8853398c958"
+  },
+  "www/admin/admin-recipe-ui.js": {
+    "mtime": 1781289417.4339912,
+    "ast_hash": "efac319a8adf662d490665b2e801e009",
+    "semantic_hash": "efac319a8adf662d490665b2e801e009"
+  },
+  "www/admin/admin-shops.js": {
+    "mtime": 1781289316.321263,
+    "ast_hash": "2d45b09299ead5198f3928905ce1bf9d",
+    "semantic_hash": "2d45b09299ead5198f3928905ce1bf9d"
+  },
+  "www/admin/admin-validators.js": {
+    "mtime": 1779040042.060844,
+    "ast_hash": "bdb0604fc6476b3db0f08ed10d68808c",
+    "semantic_hash": "bdb0604fc6476b3db0f08ed10d68808c"
+  },
+  "www/admin/admin-vaults.js": {
+    "mtime": 1779006142.0873194,
+    "ast_hash": "8f389bb8f82f39831d58e864911930f0",
+    "semantic_hash": "8f389bb8f82f39831d58e864911930f0"
+  },
+  "www/admin/admin-world.js": {
+    "mtime": 1778972382.9161298,
+    "ast_hash": "075fe00b8c1995aa4581ab655da457ef",
+    "semantic_hash": "075fe00b8c1995aa4581ab655da457ef"
+  },
+  "www/admin/backup-firestore.js": {
+    "mtime": 1769597861.0716844,
+    "ast_hash": "9729ac142a7d0e9bb1f7ccd2ca494d65",
+    "semantic_hash": "9729ac142a7d0e9bb1f7ccd2ca494d65"
+  },
+  "www/admin/berlin-boundary.json": {
+    "mtime": 1778972382.973925,
+    "ast_hash": "79ebed17d59b6d33a94d315ff3dde019",
+    "semantic_hash": "79ebed17d59b6d33a94d315ff3dde019"
+  },
+  "www/admin/cleanup-duplicates.js": {
+    "mtime": 1769686705.174654,
+    "ast_hash": "d7958125270a7f6c164199dce69abc9c",
+    "semantic_hash": "d7958125270a7f6c164199dce69abc9c"
+  },
+  "www/admin/cleanup-testplayer103.js": {
+    "mtime": 1769677196.4247456,
+    "ast_hash": "6a212271cc24233530f3970d9a76e16e",
+    "semantic_hash": "6a212271cc24233530f3970d9a76e16e"
+  },
+  "www/admin/components/admin-guard.js": {
+    "mtime": 1777012150.8073318,
+    "ast_hash": "5247a67b951c09745d1eec6fc26631e6",
+    "semantic_hash": "5247a67b951c09745d1eec6fc26631e6"
+  },
+  "www/admin/components/admin-header.js": {
+    "mtime": 1781288898.700806,
+    "ast_hash": "df8f08009b6921f8c1c7167d46986cd9",
+    "semantic_hash": "df8f08009b6921f8c1c7167d46986cd9"
+  },
+  "www/admin/deep-nuke.js": {
+    "mtime": 1769681239.209092,
+    "ast_hash": "5752fa6c63fdb8a624a54e3f9c5bac7a",
+    "semantic_hash": "5752fa6c63fdb8a624a54e3f9c5bac7a"
+  },
+  "www/admin/diagnose-multiplayer.js": {
+    "mtime": 1769556692.9079492,
+    "ast_hash": "445e7c1a4fea76365303d34eadc8acf8",
+    "semantic_hash": "445e7c1a4fea76365303d34eadc8acf8"
+  },
+  "www/admin/emergency-cleanup.js": {
+    "mtime": 1769677392.4553995,
+    "ast_hash": "f6e46439eb4a85bf975b2a7f522ad42e",
+    "semantic_hash": "f6e46439eb4a85bf975b2a7f522ad42e"
+  },
+  "www/admin/global-cleanup.js": {
+    "mtime": 1769680691.1924417,
+    "ast_hash": "16cf296d7d0ac9f82904856e882ac604",
+    "semantic_hash": "16cf296d7d0ac9f82904856e882ac604"
+  },
+  "www/admin/local-snapshots.js": {
+    "mtime": 1778972382.9970052,
+    "ast_hash": "c975b3ff906e407a51582b91dedb7502",
+    "semantic_hash": "c975b3ff906e407a51582b91dedb7502"
+  },
+  "www/admin/migrate-monsters-script.js": {
+    "mtime": 1776519999.5604942,
+    "ast_hash": "364351538664db1265fd4261c10b194c",
+    "semantic_hash": "364351538664db1265fd4261c10b194c"
+  },
+  "www/admin/nuke-all-others.js": {
+    "mtime": 1769681641.5536346,
+    "ast_hash": "47f42d8ecf28be7cd388667ece1e3028",
+    "semantic_hash": "47f42d8ecf28be7cd388667ece1e3028"
+  },
+  "www/admin/procedural-map-ui.js": {
+    "mtime": 1779040042.0633588,
+    "ast_hash": "6b149454a873e44fd6e180863ff35a4e",
+    "semantic_hash": "6b149454a873e44fd6e180863ff35a4e"
+  },
+  "www/admin/restore-char.js": {
+    "mtime": 1776519999.5613525,
+    "ast_hash": "bdeef128963b3cba27124ca6885c14d7",
+    "semantic_hash": "bdeef128963b3cba27124ca6885c14d7"
+  },
+  "www/admin/restore-firestore.js": {
+    "mtime": 1769597882.4824064,
+    "ast_hash": "de40bb2d3295342f42883d136ba38195",
+    "semantic_hash": "de40bb2d3295342f42883d136ba38195"
+  },
+  "www/admin/template-bulk-actions.js": {
+    "mtime": 1777013280.8620682,
+    "ast_hash": "fc067a0cf84918d8eb9002f9838395ba",
+    "semantic_hash": "fc067a0cf84918d8eb9002f9838395ba"
+  },
+  "www/admin/test-character-selection.js": {
+    "mtime": 1769599746.807342,
+    "ast_hash": "cb859c67ae73541e05f5cbf3a880dd52",
+    "semantic_hash": "cb859c67ae73541e05f5cbf3a880dd52"
+  },
+  "www/auth/character-selection.js": {
+    "mtime": 1781337863.6872003,
+    "ast_hash": "c9bd66f8a14398812618c5dc8c56f289",
+    "semantic_hash": "c9bd66f8a14398812618c5dc8c56f289"
+  },
+  "www/auth/index.js": {
+    "mtime": 1780638550.7476943,
+    "ast_hash": "3f889ec559a80d8e3c3d123d10ddd670",
+    "semantic_hash": "3f889ec559a80d8e3c3d123d10ddd670"
+  },
+  "www/auth/login.js": {
+    "mtime": 1780638543.5355735,
+    "ast_hash": "8a0c65ac2dedcfddbf446f4559c527d2",
+    "semantic_hash": "8a0c65ac2dedcfddbf446f4559c527d2"
+  },
+  "www/combat/battle-logic.js": {
+    "mtime": 1780598381.308374,
+    "ast_hash": "f20de97f52544c156fc2238339e4563d",
+    "semantic_hash": "f20de97f52544c156fc2238339e4563d"
+  },
+  "www/combat/combat-engine.js": {
+    "mtime": 1781333946.3772697,
+    "ast_hash": "1fe5e4d66c7a63b01ed2cec7ad78908b",
+    "semantic_hash": "1fe5e4d66c7a63b01ed2cec7ad78908b"
+  },
+  "www/combat/combat-pvp.js": {
+    "mtime": 1780599111.4878535,
+    "ast_hash": "b12235f88a3eb1673dd1e36d2e37729b",
+    "semantic_hash": "b12235f88a3eb1673dd1e36d2e37729b"
+  },
+  "www/combat/combat-resolution.js": {
+    "mtime": 1781334589.7384458,
+    "ast_hash": "e009f79d733ddad7b45157c196ab3566",
+    "semantic_hash": "e009f79d733ddad7b45157c196ab3566"
+  },
+  "www/combat/combat-ui.js": {
+    "mtime": 1780598987.178754,
+    "ast_hash": "68fd9bd8ff51f52ef33fbc2061c6597c",
+    "semantic_hash": "68fd9bd8ff51f52ef33fbc2061c6597c"
+  },
+  "www/combat/combat.js": {
+    "mtime": 1780606852.601573,
+    "ast_hash": "7c8ef625affe4c155b4517adf5a7e5fd",
+    "semantic_hash": "7c8ef625affe4c155b4517adf5a7e5fd"
+  },
+  "www/combat/groups.js": {
+    "mtime": 1780598481.6206686,
+    "ast_hash": "7b1a6ea7b1dc2fbfc1ddd606fefd24f4",
+    "semantic_hash": "7b1a6ea7b1dc2fbfc1ddd606fefd24f4"
+  },
+  "www/combat/index.js": {
+    "mtime": 1780599591.9541228,
+    "ast_hash": "9598bf7d6f54c17d57fc6b9215191091",
+    "semantic_hash": "9598bf7d6f54c17d57fc6b9215191091"
+  },
+  "www/combat/pvp.js": {
+    "mtime": 1780598489.054643,
+    "ast_hash": "3fd0be733baf6f6a7d9e462c8cc5be4d",
+    "semantic_hash": "3fd0be733baf6f6a7d9e462c8cc5be4d"
+  },
+  "www/core/debug.js": {
+    "mtime": 1781334635.926054,
+    "ast_hash": "e8cf49d2240d30b99812da24b764d855",
+    "semantic_hash": "e8cf49d2240d30b99812da24b764d855"
+  },
+  "www/core/game-loops.js": {
+    "mtime": 1781333362.7498877,
+    "ast_hash": "1c78cc1cc75aa542115c28adc26f0f7d",
+    "semantic_hash": "1c78cc1cc75aa542115c28adc26f0f7d"
+  },
+  "www/core/init-helpers.js": {
+    "mtime": 1781342919.9054167,
+    "ast_hash": "39a66eeacfe916881eb499a8318269d3",
+    "semantic_hash": "39a66eeacfe916881eb499a8318269d3"
+  },
+  "www/core/ui-loader.js": {
+    "mtime": 1781337858.1969445,
+    "ast_hash": "00e1f9a412e9d35a9cc1c0dbbca24e7e",
+    "semantic_hash": "00e1f9a412e9d35a9cc1c0dbbca24e7e"
+  },
+  "www/map/fog.js": {
+    "mtime": 1780606681.3192332,
+    "ast_hash": "9f3179681c37650304bec3ff50106e46",
+    "semantic_hash": "9f3179681c37650304bec3ff50106e46"
+  },
+  "www/map/index.js": {
+    "mtime": 1780637685.8980722,
+    "ast_hash": "324ac49586a6c945191ba5d7280cda81",
+    "semantic_hash": "324ac49586a6c945191ba5d7280cda81"
+  },
+  "www/map/map-init.js": {
+    "mtime": 1780637697.906648,
+    "ast_hash": "c6b8d95707094d91724210cb1d7af6fe",
+    "semantic_hash": "c6b8d95707094d91724210cb1d7af6fe"
+  },
+  "www/map/markers.js": {
+    "mtime": 1780637669.2589016,
+    "ast_hash": "6391dd40b91c8973338fd85bf490eac8",
+    "semantic_hash": "6391dd40b91c8973338fd85bf490eac8"
+  },
+  "www/map/monster-markers.js": {
+    "mtime": 1780637711.4860947,
+    "ast_hash": "1ba335830fc4a29a214392928260ab5f",
+    "semantic_hash": "1ba335830fc4a29a214392928260ab5f"
+  },
+  "www/map/player-controls.js": {
+    "mtime": 1781334599.0427306,
+    "ast_hash": "9e9d702f3d83e1312d43a0aefe9b0d9a",
+    "semantic_hash": "9e9d702f3d83e1312d43a0aefe9b0d9a"
+  },
+  "www/map/poi-income.js": {
+    "mtime": 1780605766.717294,
+    "ast_hash": "12f6d6fb079d94461093a4c4c2cc404e",
+    "semantic_hash": "12f6d6fb079d94461093a4c4c2cc404e"
+  },
+  "www/map/poi-render.js": {
+    "mtime": 1780605766.1722684,
+    "ast_hash": "a2db111aeec1b4e19d7a644cbee97959",
+    "semantic_hash": "a2db111aeec1b4e19d7a644cbee97959"
+  },
+  "www/map/territory.js": {
+    "mtime": 1780606740.511385,
+    "ast_hash": "cb060c61c546a36cdd9ada91a0012a5b",
+    "semantic_hash": "cb060c61c546a36cdd9ada91a0012a5b"
+  },
+  "www/ui/hud.js": {
+    "mtime": 1781334677.4309247,
+    "ast_hash": "6ddac821ee380b7d968348303cd7f57a",
+    "semantic_hash": "6ddac821ee380b7d968348303cd7f57a"
+  },
+  "www/ui/index.js": {
+    "mtime": 1781287955.0455081,
+    "ast_hash": "b2f3791df17e1bf38fe455ddb8bb49dc",
+    "semantic_hash": "b2f3791df17e1bf38fe455ddb8bb49dc"
+  },
+  "www/ui/modals.js": {
+    "mtime": 1781218602.0902803,
+    "ast_hash": "f74129c27cd5d98891f9bc00cd0a8487",
+    "semantic_hash": "f74129c27cd5d98891f9bc00cd0a8487"
+  },
+  "www/ui/notifications.js": {
+    "mtime": 1781334627.649147,
+    "ast_hash": "b521baa688d7cb8b416549f5b7916bdd",
+    "semantic_hash": "b521baa688d7cb8b416549f5b7916bdd"
+  },
+  "www/ui/online-players.js": {
+    "mtime": 1781287768.7387154,
+    "ast_hash": "3e3edec840fb407d2edd09f023c6d135",
+    "semantic_hash": "3e3edec840fb407d2edd09f023c6d135"
+  },
+  "www/ui/panels.js": {
+    "mtime": 1781333464.3722632,
+    "ast_hash": "1dc2c4ebf38e1dd21016dc43db152bba",
+    "semantic_hash": "1dc2c4ebf38e1dd21016dc43db152bba"
+  },
+  "www/world/data.js": {
+    "mtime": 1778351681.276838,
+    "ast_hash": "12790c15563ab5971b4821434b857d68",
+    "semantic_hash": "12790c15563ab5971b4821434b857d68"
+  },
+  "www/world/index.js": {
+    "mtime": 1780043251.9996068,
+    "ast_hash": "ec9128135a5db3fdc29b253a0f0100a3",
+    "semantic_hash": "ec9128135a5db3fdc29b253a0f0100a3"
+  },
+  "www/world/monsters.js": {
+    "mtime": 1781334606.8760753,
+    "ast_hash": "3bbe809880e6ce36283b3d4cce6a396d",
+    "semantic_hash": "3bbe809880e6ce36283b3d4cce6a396d"
+  },
+  "www/world/snapshot-activation.js": {
+    "mtime": 1780042447.4787595,
+    "ast_hash": "08752a07d93ee117c40f5816b5e2c5a2",
+    "semantic_hash": "08752a07d93ee117c40f5816b5e2c5a2"
+  },
+  "www/world/snapshot-recipe.js": {
+    "mtime": 1778972378.1092331,
+    "ast_hash": "62c00b3b5eaedcc4fe1ef08ff520dc4d",
+    "semantic_hash": "62c00b3b5eaedcc4fe1ef08ff520dc4d"
+  },
+  "www/world/snapshot-service.js": {
+    "mtime": 1780042388.6572926,
+    "ast_hash": "c7f568dee287d3fb748e351d0c702054",
+    "semantic_hash": "c7f568dee287d3fb748e351d0c702054"
+  },
+  "www/world/snapshot-stats.js": {
+    "mtime": 1778972378.1092331,
+    "ast_hash": "cddcdc9f1b8132619af4ffbd4f6b661e",
+    "semantic_hash": "cddcdc9f1b8132619af4ffbd4f6b661e"
+  },
+  "www/world/sync-engine.js": {
+    "mtime": 1778188628.5628352,
+    "ast_hash": "4cd9fb59e09033abee7a9ab85ae1181f",
+    "semantic_hash": "4cd9fb59e09033abee7a9ab85ae1181f"
+  },
+  "www/world/world-cities-loader.js": {
+    "mtime": 1778972378.1227763,
+    "ast_hash": "5f68c37279ec46e7b4b77f6a0cab222d",
+    "semantic_hash": "5f68c37279ec46e7b4b77f6a0cab222d"
+  },
+  "www/world/world-merge.js": {
+    "mtime": 1778972378.1227763,
+    "ast_hash": "74787bb1c220c6cef03b6898a9ee369d",
+    "semantic_hash": "74787bb1c220c6cef03b6898a9ee369d"
+  },
+  "www/world/world_cities.js": {
+    "mtime": 1777703598.262939,
+    "ast_hash": "0654bc7bbe021a2840603710d05dc354",
+    "semantic_hash": "0654bc7bbe021a2840603710d05dc354"
+  },
+  "www/world/world_cities.json": {
+    "mtime": 1778972378.2100885,
+    "ast_hash": "6efc00142a82bfe3a65ac608ee87ab13",
+    "semantic_hash": "6efc00142a82bfe3a65ac608ee87ab13"
+  },
+  "www/world/world_cities_boundaries.json": {
+    "mtime": 1778972378.847711,
+    "ast_hash": "9f7380b0e5acc97852db960bf5ce7433",
+    "semantic_hash": "9f7380b0e5acc97852db960bf5ce7433"
+  },
+  "www/world/world_cities_pois.json": {
+    "mtime": 1778978799.0012639,
+    "ast_hash": "00b6c283c094a0a8d5ef46f381d992d4",
+    "semantic_hash": "00b6c283c094a0a8d5ef46f381d992d4"
+  },
+  "www/world/zone-generator.js": {
+    "mtime": 1780033154.499705,
+    "ast_hash": "836dc27c6d8f19c824de3618f420c489",
+    "semantic_hash": "836dc27c6d8f19c824de3618f420c489"
+  }
+}

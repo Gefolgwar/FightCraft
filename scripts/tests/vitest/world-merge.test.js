@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mergeProceduralAndManual } from "../../../www/gameplay/world-merge.js";
+import { mergeProceduralAndManual } from "../../../www/world/index.js";
 
 // ── Cycle 1: Tracer Bullet — empty inputs ──────────────────────────
 describe("mergeProceduralAndManual", () => {

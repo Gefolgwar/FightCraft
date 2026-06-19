@@ -2,8 +2,9 @@
 import {
   gameState,
   getStaticMonsters,
-} from "../core/gameState.js";
-import { showNotification } from "../auth-ui/ui-controller.js";
+} from "../player/index.js";
+import { showNotification } from "../ui/index.js";
+import { startCombat, startGroupCombat, showPreCombatDialog } from "../combat/index.js";
 import {
   map, monsterMarkers, monsterCluster, canvasMonsterLayer,
   proceduralMonsters, defeatedMonsterIds, validTerritoryCells,
@@ -32,12 +33,12 @@ export function handleCanvasMonsterClick(entity) {
   );
 
   if (dist <= gameState.player.interactionRadius) {
-    if (gameState.currentGroup && window.startGroupCombat) {
-      window.startGroupCombat(monster, true);
-    } else if (window.showPreCombatDialog) {
-      window.showPreCombatDialog(monster, true);
+    if (gameState.currentGroup && startGroupCombat) {
+      startGroupCombat(monster, true);
+    } else if (showPreCombatDialog) {
+      showPreCombatDialog(monster, true);
     } else {
-      window.startCombat(monster, true);
+      startCombat(monster, true);
     }
   } else {
     showNotification("❌ Get closer!", "warning");
@@ -79,7 +80,7 @@ export async function loadProceduralMonsters() {
   proceduralMonsters.clear();
   const canvasEntities = [];
 
-  const isAdmin = window.gameState?.player?.role === "admin";
+  const isAdmin = gameState?.player?.role === "admin";
 
   for (const m of monsters) {
     if (!isAdmin) {
@@ -291,12 +292,12 @@ export function renderStaticMonsters(force = false, center) {
         monster.lng,
       );
       if (dist <= gameState.player.interactionRadius) {
-        if (gameState.currentGroup && window.startGroupCombat) {
-          window.startGroupCombat(monster, true);
-        } else if (window.showPreCombatDialog) {
-          window.showPreCombatDialog(monster, true);
+        if (gameState.currentGroup && startGroupCombat) {
+          startGroupCombat(monster, true);
+        } else if (showPreCombatDialog) {
+          showPreCombatDialog(monster, true);
         } else {
-          window.startCombat(monster, true);
+          startCombat(monster, true);
         }
       } else {
         showNotification("❌ Get closer!", "warning");

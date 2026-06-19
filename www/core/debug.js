@@ -1,15 +1,15 @@
 // debug.js - Debug & administration functions for FightCraft
-import { gameState, recalculateStats } from "./gameState.js";
+import { gameState, recalculateStats } from "../player/index.js";
 import { updatePlayerPosition, renderStaticMonsters } from "../map/index.js";
-import { showNotification, addEventLog, renderInventory, updateHUD } from "../auth-ui/ui-controller.js";
+import { showNotification, addEventLog, renderInventory, updateHUD, refreshSettingsVisibility } from "../ui/index.js";
 import { saveGame } from "../player/save-load.js";
-import { ITEMS_DB } from "../gameplay/data.js";
-import { buildStaticMonsters } from "../gameplay/monsters.js";
+import { ITEMS_DB } from "../world/index.js";
+import { buildStaticMonsters } from "../world/index.js";
 import { addXP } from "../player/stats.js";
 
 export async function initializeDebugMode() {
   const { isAdmin, isModerator } =
-    await import("../firebase/firebase-service.js");
+    await import("../firebase/index.js");
   const isAuthorized = isAdmin() || isModerator();
 
   const badge = document.getElementById("debug-badge");
@@ -50,7 +50,7 @@ export async function initializeDebugMode() {
       }
     });
 
-    import("../auth-ui/ui-controller.js").then(
+    import("../ui/index.js").then(
       ({
         refreshPlayersList,
         updateMultiplayerDebugUI,
@@ -79,19 +79,19 @@ export async function initializeDebugMode() {
   }
 }
 
-window.toggleDebugMode = function () {
+export function toggleDebugMode() {
   gameState.debug.enabled = !gameState.debug.enabled;
 
   initializeDebugMode();
 
-  if (window.refreshSettingsVisibility) {
-    window.refreshSettingsVisibility();
+  if (refreshSettingsVisibility) {
+    refreshSettingsVisibility();
   }
 
   if (gameState.debug.enabled) {
     showNotification("🔧 Debug Mode ON", "warning");
 
-    import("../firebase/firebase-service.js").then(
+    import("../firebase/index.js").then(
       ({ loadTestPlayersToMap }) => {
         loadTestPlayersToMap();
       },
@@ -102,15 +102,13 @@ window.toggleDebugMode = function () {
 
   localStorage.setItem("debugModeEnabled", gameState.debug.enabled.toString());
   saveGame();
-};
+}
 
-window.toggleGameDebug = window.toggleDebugMode;
-
-window.teleportToCoords = function () {
-  const latInput = document.getElementById("teleport-lat");
-  const lngInput = document.getElementById("teleport-lng");
-  const lat = parseFloat(latInput.value);
-  const lng = parseFloat(lngInput.value);
+export function teleportToCoords() {
+  const latInput = document.getElementById("teleport-lat-old");
+  const lngInput = document.getElementById("teleport-lng-old");
+  const lat = latInput ? parseFloat(latInput.value) : NaN;
+  const lng = lngInput ? parseFloat(lngInput.value) : NaN;
 
   if (isNaN(lat) || isNaN(lng)) {
     showNotification("❌ Invalid coordinates", "error");
@@ -122,9 +120,9 @@ window.teleportToCoords = function () {
     `📍 Teleported to ${lat.toFixed(4)}, ${lng.toFixed(4)}`,
     "success",
   );
-};
+}
 
-window.resetGame = async function () {
+export async function resetGame() {
   if (
     confirm(
       "Are you sure you want to reset all progress? This will reset your Level, Stats, Inventory and Gold!",
@@ -162,30 +160,30 @@ window.resetGame = async function () {
 
     await saveGame();
 
-    import("./gameState.js").then(({ STATIC_MONSTER_KEY }) => {
+    import("../player/index.js").then(({ STATIC_MONSTER_KEY }) => {
       localStorage.removeItem("fightcraft_v3");
       localStorage.removeItem(STATIC_MONSTER_KEY);
       location.reload();
     });
   }
-};
+}
 
-window.spawnTestMonsters = function () {
+export function spawnTestMonsters() {
   showNotification("🧪 Regenerating monsters...", "info");
   buildStaticMonsters();
   renderStaticMonsters();
   showNotification("✅ Monsters regenerated!", "success");
-};
+}
 
-window.healPlayer = function () {
+export function healPlayer() {
   const p = recalculateStats();
   p.hp = p.maxHp;
 
   updateHUD();
   showNotification("❤️ Player fully healed", "success");
-};
+}
 
-window.giveTestItems = function () {
+export function giveTestItems() {
   const items = ["ironSword", "leatherArmor", "leatherBoots", "leatherGloves"];
   let addedCount = 0;
 
@@ -204,19 +202,19 @@ window.giveTestItems = function () {
 
   renderInventory();
   saveGame();
-};
+}
 
-window.addTestXP = function () {
+export function addTestXP() {
   addXP(1000);
-};
+}
 
-window.addTestGold = function () {
+export function addTestGold() {
   gameState.player.gold += 500;
   showNotification("💰 Added 500 Gold", "success");
   updateHUD();
-};
+}
 
-window.setMoveSpeed = function (speed) {
+export function setMoveSpeed(speed) {
   gameState.debug.moveSpeed = speed;
   showNotification(`🏃 Speed: ${speed}x`, "info");
 
@@ -228,4 +226,41 @@ window.setMoveSpeed = function (speed) {
       btn.classList.remove("active");
     }
   });
-};
+}
+
+// Delegated click handler for debug actions
+document.addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (!actionEl) return;
+
+  const action = actionEl.dataset.action;
+  switch (action) {
+    case 'teleport':
+      teleportToCoords();
+      break;
+    case 'set-speed':
+      setMoveSpeed(parseFloat(actionEl.dataset.speed));
+      break;
+    case 'toggle-debug-mode':
+      toggleDebugMode();
+      break;
+    case 'reset-game':
+      resetGame();
+      break;
+    case 'spawn-test-monsters':
+      spawnTestMonsters();
+      break;
+    case 'heal-player':
+      healPlayer();
+      break;
+    case 'give-test-items':
+      giveTestItems();
+      break;
+    case 'add-test-xp':
+      addTestXP();
+      break;
+    case 'add-test-gold':
+      addTestGold();
+      break;
+  }
+});

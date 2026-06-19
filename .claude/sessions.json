@@ -1,9 +1,0 @@
-{
-  "currentSession": "antigravity",
-  "sessions": {
-    "antigravity": {
-      "apiKey": "sk-ant-antigravity-pool",
-      "baseUrl": "http://localhost:8080"
-    }
-  }
-}

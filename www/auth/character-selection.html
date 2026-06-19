@@ -20,13 +20,13 @@
 
         <!-- Create New Character -->
         <div id="char-create-section" class="hidden">
-            <button onclick="showCreateCharacterForm()" id="show-create-btn"
+            <button data-action="show-create-character-form" id="show-create-btn"
                 class="w-full py-3 bg-purple-600 hover:bg-purple-500 rounded-lg font-bold mb-4">
                 ➕ Create New Character
             </button>
 
             <!-- Create Form (hidden by default) -->
-            <form id="char-create-form" class="hidden menu-panel rounded-xl p-4 space-y-3" onsubmit="event.preventDefault(); createNewCharacter();">
+            <form id="char-create-form" class="hidden menu-panel rounded-xl p-4 space-y-3">
                 <h3 class="font-bold text-purple-300">Create Character</h3>
                 <input type="text" id="char-name-input" name="char-name" placeholder="Character name" maxlength="20"
                     class="w-full px-3 py-2 bg-gray-800 border border-purple-900 rounded-lg focus:border-purple-500 outline-none" autocomplete="off">
@@ -35,22 +35,22 @@
                 <div>
                     <p class="text-sm text-gray-400 mb-2">Choose avatar:</p>
                     <div class="grid grid-cols-6 gap-2">
-                        <button type="button" onclick="selectAvatar('🧙')"
+                        <button type="button" data-action="select-avatar"
                             class="avatar-btn text-3xl p-2 bg-gray-800 hover:bg-purple-900 rounded-lg border-2 border-transparent"
                             data-avatar="🧙">🧙</button>
-                        <button type="button" onclick="selectAvatar('⚔️')"
+                        <button type="button" data-action="select-avatar"
                             class="avatar-btn text-3xl p-2 bg-gray-800 hover:bg-purple-900 rounded-lg border-2 border-transparent"
                             data-avatar="⚔️">⚔️</button>
-                        <button type="button" onclick="selectAvatar('🛡️')"
+                        <button type="button" data-action="select-avatar"
                             class="avatar-btn text-3xl p-2 bg-gray-800 hover:bg-purple-900 rounded-lg border-2 border-transparent"
                             data-avatar="🛡️">🛡️</button>
-                        <button type="button" onclick="selectAvatar('🏹')"
+                        <button type="button" data-action="select-avatar"
                             class="avatar-btn text-3xl p-2 bg-gray-800 hover:bg-purple-900 rounded-lg border-2 border-transparent"
                             data-avatar="🏹">🏹</button>
-                        <button type="button" onclick="selectAvatar('🧝')"
+                        <button type="button" data-action="select-avatar"
                             class="avatar-btn text-3xl p-2 bg-gray-800 hover:bg-purple-900 rounded-lg border-2 border-transparent"
                             data-avatar="🧝">🧝</button>
-                        <button type="button" onclick="selectAvatar('🧛')"
+                        <button type="button" data-action="select-avatar"
                             class="avatar-btn text-3xl p-2 bg-gray-800 hover:bg-purple-900 rounded-lg border-2 border-transparent"
                             data-avatar="🧛">🧛</button>
                     </div>
@@ -61,7 +61,7 @@
                         class="flex-1 py-2 bg-green-600 hover:bg-green-500 rounded-lg font-bold">
                         ✅ Create
                     </button>
-                    <button type="button" onclick="hideCreateCharacterForm()"
+                    <button type="button" data-action="hide-create-character-form"
                         class="flex-1 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg">
                         Cancel
                     </button>
@@ -84,14 +84,14 @@
     </div>
 
     <div class="space-y-2">
-        <button onclick="window.openMenu('statistics')"
+        <button data-action="open-menu" data-target="statistics"
             class="w-full py-2 bg-blue-700 hover:bg-blue-600 rounded text-xs font-bold border border-blue-900 transition-colors">
             🏆 Leaderboard
         </button>
 
         <div class="border-t border-gray-700/50 pt-2 mt-2">
             <div class="text-[10px] text-gray-400 mb-1">Testing Controls:</div>
-            <button onclick="toggleJoystick()"
+            <button data-action="toggle-joystick"
                 class="w-full py-1 bg-purple-700 hover:bg-purple-600 rounded text-[10px] border border-purple-900">
                 🕹️ Toggle Joystick
             </button>

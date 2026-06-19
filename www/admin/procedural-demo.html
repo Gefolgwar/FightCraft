@@ -376,7 +376,7 @@
                 getObjectById,
                 findCityForCell,
                 clearCellCityCache,
-            } from "../core/procedural-engine-v2.js";
+            } from "../procedural/index.js";
             import {
                 getTypesForZoom,
                 getResolutionForZoom,
@@ -387,13 +387,13 @@
                 getViewportKey,
                 generateZoneGeoJSON,
                 filterCitadelsInBounds,
-            } from "../core/procedural-world-renderer.js";
+            } from "../procedural/index.js";
             import {
                 generateZonesForCity,
                 zonesToGeoJSON,
                 loadBoundaries,
                 getCityBoundary,
-            } from "../core/zone-engine.js";
+            } from "../procedural/index.js";
 
             let map,
                 citadelClusterGroup,

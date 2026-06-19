@@ -12,7 +12,10 @@ import {
   saveCityZones,
   getCityZones,
   isAdmin,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
+
+import { clientGeneratedZones } from "../world/index.js";
+import { gameState } from "../player/index.js";
 
 import {
   haversineMeters as _haversineMeters,
@@ -21,7 +24,7 @@ import {
   estimateTerritoryBoundary,
   isContested,
   getNearestCitadels,
-} from "../core/territory-math.js";
+} from "../procedural/index.js";
 
 // ==================== DELEGATED GEOMETRY HELPERS ====================
 // Canonical implementations live in core/territory-math.js.
@@ -95,11 +98,10 @@ export function getZoneOwner(lat, lng) {
 
 /**
  * Get the zone owner for the current player's position.
- * Uses window.gameState to avoid circular imports.
  * @returns {{ citadel: Object, distance: number } | null}
  */
 export function getPlayerZoneOwner() {
-  const gs = window.gameState;
+  const gs = gameState;
   if (!gs?.player?.position) return null;
   return getZoneOwner(gs.player.position.lat, gs.player.position.lng);
 }
@@ -137,7 +139,7 @@ export function computeAllTerritoryBoundaries(numRays = 36, maxDistKm = 50) {
  * @returns {{contested: boolean, owner: Object|null, challenger: Object|null, ratio: number}}
  */
 export function isPlayerInContestedZone() {
-  const gs = window.gameState;
+  const gs = gameState;
   if (!gs?.player?.position)
     return { contested: false, owner: null, challenger: null, ratio: 0 };
   return isContested(

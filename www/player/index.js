@@ -23,4 +23,5 @@ export {
     loadGame,
     initSaveSystem,
     restoreBigInts,
+    triggerSave,
 } from './save-load.js';

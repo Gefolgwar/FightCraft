@@ -1,5 +1,5 @@
 
-import { getDB, getStorageInstance, getCurrentUser } from '../firebase/firebase-service.js';
+import { getDB, getStorageInstance, getCurrentUser } from '../firebase/index.js';
 import { collection, getDocs, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 

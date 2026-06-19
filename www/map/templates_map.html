@@ -631,8 +631,8 @@
                 saveWorldSnapshotChunked,
                 getDb,
                 loadSnapshotChunks,
-            } from "../firebase/firebase-service.js";
-            import { CITY_ANCHORS } from "../gameplay/data.js";
+            } from "../firebase/index.js";
+            import { CITY_ANCHORS } from "../world/index.js";
             import { OverpassService } from "./overpass-service.js";
             import { generateCitadelsAndZones } from "../admin/admin-citadel-generator.js";
             import {
@@ -640,7 +640,7 @@
                 getTerritoryZones,
             } from "./territory-service.js";
             import { BulkActions } from "../admin/template-bulk-actions.js";
-            import { computeSnapshotStats } from "../gameplay/snapshot-stats.js";
+            import { computeSnapshotStats } from "../world/index.js";
 
             let map;
             let currentSnapshot = null;
@@ -2281,7 +2281,7 @@
                     logConsole("Loading zones from zone_chunks...");
                     try {
                         const { loadZoneChunks } =
-                            await import("../firebase/snapshot-service.js");
+                            await import("../world/index.js");
                         const zonesGeoJson = await loadZoneChunks(
                             currentSnapshot.id,
                             currentSnapshot.zoneConfig.chunkCount,
@@ -2567,19 +2567,116 @@
                 await mergeAndRenderSnapshots(snaps);
             }
 
+            function buildProceduralRecipeFromSnapshot(snap) {
+                const recipe = {
+                    seed: parseInt(snap.seed, 10) || 42,
+                    densityRatios: {
+                        monster:
+                            parseInt(
+                                document.getElementById("ratio-monster").value,
+                            ) || 1000,
+                        shop:
+                            parseInt(
+                                document.getElementById("ratio-shop").value,
+                            ) || 16000,
+                        castle:
+                            parseInt(
+                                document.getElementById("ratio-castle").value,
+                            ) || 5000,
+                        citadel:
+                            parseInt(
+                                document.getElementById("ratio-citadel").value,
+                            ) || 100000,
+                        vault: 34783,
+                    },
+                    layers: {},
+                };
+
+                if (snap.densityRatios) {
+                    recipe.densityRatios = {
+                        ...recipe.densityRatios,
+                        ...snap.densityRatios,
+                    };
+                }
+
+                const entityConfig = snap.entityConfig || {};
+                const typeByLayer = {
+                    monsters: "monster",
+                    shops: "shop",
+                    vaults: "vault",
+                    castles: "castle",
+                    citadels: "citadel",
+                };
+                const currentWorldStats =
+                    typeof window._getWorldStats === "function"
+                        ? window._getWorldStats()
+                        : null;
+                const totalPopulation =
+                    snap.totalPopulation ||
+                    snap.worldStats?.totalPopulation ||
+                    currentWorldStats?.totalPopulation ||
+                    0;
+                const snapshotCounts = { ...(snap.worldStats || {}) };
+                const citadelCountFromName = String(snap.name || "").match(
+                    /(\d+)\s+citadels/i,
+                );
+                if (!snapshotCounts.citadel && citadelCountFromName) {
+                    snapshotCounts.citadel = parseInt(citadelCountFromName[1], 10);
+                }
+
+                ["monster", "shop", "vault", "castle", "citadel"].forEach(
+                    (type) => {
+                        if (totalPopulation > 0 && snapshotCounts[type] > 0) {
+                            recipe.densityRatios[type] = Math.max(
+                                1,
+                                Math.round(totalPopulation / snapshotCounts[type]),
+                            );
+                        }
+                    },
+                );
+
+                Object.entries(typeByLayer).forEach(([layerName, type]) => {
+                    const entries = (entityConfig[layerName] || []).filter(
+                        (entry) => (entry.count || entry.weight || 0) > 0,
+                    );
+                    if (entries.length === 0) return;
+
+                    const totalCount = entries.reduce(
+                        (sum, entry) => sum + (entry.count || entry.weight || 0),
+                        0,
+                    );
+                    recipe.layers[layerName] = {
+                        templates: entries.map((entry) => ({
+                            templateId: entry.templateId,
+                            weight: entry.count || entry.weight || 1,
+                        })),
+                    };
+
+                    if (totalPopulation > 0 && totalCount > 0) {
+                        recipe.densityRatios[type] = Math.max(
+                            1,
+                            Math.round(totalPopulation / totalCount),
+                        );
+                    }
+                });
+
+                return recipe;
+            }
+
             async function selectSnapshot(snap) {
                 _lastLoadedZonesFC = null; // reset cached zones for new snapshot
 
                 // SEED-BASED SNAPSHOT: regenerate from seed (deterministic)
-                if (snap.seed && !snap.chunked) {
+                if (snap.seed && window.generateProceduralWorld) {
                     logConsole(
                         `\ud83c\udf31 Regenerating from seed <b>${snap.seed}</b>...`,
                     );
                     // Load seed into UI and regenerate using new procedural map module
                     const seedInput = document.getElementById("seed");
                     if (seedInput && snap.seed) seedInput.value = snap.seed;
-                    if (window.generateProceduralWorld)
-                        window.generateProceduralWorld();
+                    await window.generateProceduralWorld(
+                        buildProceduralRecipeFromSnapshot(snap),
+                    );
                 }
                 // LEGACY: chunked snapshot — load objects from Firestore subcollection
                 if (
@@ -3223,19 +3320,19 @@
                 setRecipe,
                 generateWorld,
                 getWorldStats,
-            } from "./procedural-map-ui.js?v=2";
+            } from "../admin/procedural-map-ui.js?v=2";
             window._initProceduralMap = initProceduralMap;
             window._toggleProceduralVisibility = toggleVisibility;
             window._getWorldStats = getWorldStats;
 
-            window.generateProceduralWorld = async function () {
+            window.generateProceduralWorld = async function (recipeOverride = null) {
                 const btn = document.getElementById("btn-generate");
                 if (btn) {
                     btn.disabled = true;
                     btn.innerHTML = "Generating...";
                 }
 
-                setRecipe({
+                const uiRecipe = {
                     seed: parseInt(document.getElementById("seed").value) || 42,
                     densityRatios: {
                         monster:
@@ -3256,7 +3353,9 @@
                             ) || 100000,
                         vault: 34783, // Fixed value as in procedural-demo
                     },
-                });
+                };
+
+                setRecipe(recipeOverride || uiRecipe);
 
                 await generateWorld();
 

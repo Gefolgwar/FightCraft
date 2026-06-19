@@ -76,7 +76,7 @@ vi.mock('@www/firebase/firebase-service.js', () => ({
   fetchLeaderboard: vi.fn(async () => []),
 }));
 
-vi.mock('@www/map/map.js', () => ({
+vi.mock('@www/map/index.js', () => ({
   getDistance: vi.fn(() => 10),
   renderStaticMonsters: vi.fn(),
   isInsideArena: vi.fn(() => true),
@@ -87,9 +87,10 @@ vi.mock('@www/map/map.js', () => ({
   centerOnPlayer: vi.fn(),
   updateArenas: vi.fn(),
   renderArena: vi.fn(),
+  updatePlayerInteractionRadius: vi.fn(),
 }));
 
-vi.unmock('@www/auth-ui/ui-controller.js');
+vi.unmock('@www/ui/index.js');
 vi.mock('@www/core/app.js', () => ({
   saveGame: vi.fn(),
   resetGame: vi.fn(),
@@ -97,10 +98,10 @@ vi.mock('@www/core/app.js', () => ({
 }));
 
 // ─── Production Imports (after mocks) ──────────────────────────
-import { gameState, recalculateStats, updatePlayer } from '@www/core/gameState.js';
-import { showPreCombatDialog, processFleePenalty, startCombat, fleeCombat } from '@www/gameplay/combat.js';
-import { showNotification, addEventLog, updateHUD } from '@www/auth-ui/ui-controller.js';
-import { subscribeToBattleRequests } from '@www/firebase/firebase-service.js';
+import { gameState, recalculateStats, updatePlayer } from '@www/player/index.js';
+import { showPreCombatDialog, processFleePenalty, startCombat, fleeCombat } from '@www/combat/index.js';
+import { showNotification, addEventLog, updateHUD } from '@www/ui/index.js';
+import { subscribeToBattleRequests } from '@www/firebase/index.js';
 
 // Wire up the hoisted mock
 subscribeToBattleRequests.mockImplementation(rtdbMock.getSubscribeToBattleRequests());

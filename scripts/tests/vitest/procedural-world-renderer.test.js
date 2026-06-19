@@ -75,7 +75,7 @@ import {
   generateViewportObjects,
   generateZoneGeoJSON,
   filterCitadelsInBounds,
-} from "@www/core/procedural-world-renderer.js";
+} from "@www/procedural/index.js";
 
 import {
   findCityForCell,

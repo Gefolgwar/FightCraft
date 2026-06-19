@@ -39,8 +39,9 @@ import {
   monitoredGetDocs,
   monitoredOnSnapshot,
 } from "./firebase-init.js";
-import { gameState, recalculateStats } from "../core/gameState.js";
-import { showNotification, addEventLog } from "../auth-ui/ui-controller.js";
+import { gameState, recalculateStats } from "../player/index.js";
+import { session } from "../core/session.js";
+import { showNotification, addEventLog } from "../ui/index.js";
 import { isAdmin } from "./auth-service.js";
 import { savePlayerToCloud } from "./player-repo.js";
 
@@ -209,12 +210,12 @@ export async function registerPlayerInRTDB(lat, lng) {
     console.warn("📡 RTDB: No current user for sync");
     return;
   }
-  if (!window._currentCharacterId) {
+  if (!session.currentCharacterId) {
     console.warn("📡 RTDB: No character ID for sync");
     return;
   }
 
-  const path = `live_players/${window._currentCharacterId}`;
+  const path = `live_players/${session.currentCharacterId}`;
   try {
     const playerRef = ref(rtdb, path);
 
@@ -223,7 +224,7 @@ export async function registerPlayerInRTDB(lat, lng) {
 
     // Повний запис усіх даних гравця
     await set(playerRef, {
-      id: window._currentCharacterId,
+      id: session.currentCharacterId,
       userId: currentUser.uid,
       name: gameState.player.name || "Hero",
       avatar: gameState.player.avatar || "🧙",
@@ -256,9 +257,9 @@ export async function registerPlayerInRTDB(lat, lng) {
 export async function updatePlayerLocationRTDB(lat, lng) {
   if (!rtdb) return;
   if (!currentUser) return;
-  if (!window._currentCharacterId) return;
+  if (!session.currentCharacterId) return;
 
-  const path = `live_players/${window._currentCharacterId}`;
+  const path = `live_players/${session.currentCharacterId}`;
   try {
     const playerRef = ref(rtdb, path);
 
@@ -304,7 +305,7 @@ export function subscribeToPlayersRTDB(onUpdate) {
 
       const currentUserId = currentUser?.uid;
       const currentCharId =
-        window._currentCharacterId || window._currentlyPlayingCharacterId;
+        session.currentCharacterId || session.currentlyPlayingCharacterId;
 
       const players = Object.values(data).map((p) => ({
         ...p,
@@ -376,8 +377,8 @@ export function subscribeToPlayers(onUpdate) {
               avatar: data.player?.avatar || "🧙",
               isSelf:
                 userId === currentUserId &&
-                (doc.id === window._currentCharacterId ||
-                  doc.id === window._currentlyPlayingCharacterId),
+                (doc.id === session.currentCharacterId ||
+                  doc.id === session.currentlyPlayingCharacterId),
               isTestPlayer: isTestPlayer,
             });
           }
@@ -535,7 +536,7 @@ export async function loadTestPlayersToMap() {
 
     // Dynamically import map module
     const { otherPlayerMarkers, createPlayerMarker } =
-      await import("../map/map.js");
+      await import("../map/index.js");
 
     let loaded = 0;
     testPlayers.forEach((player) => {
@@ -636,7 +637,7 @@ export async function deleteTestPlayer(characterId, ownerUID = null) {
 export function getOnlinePlayersCount() {
   // This would be updated by subscribeToPlayers callback
   // For now, return from a global variable that's updated by the subscription
-  return window._cachedOnlinePlayersCount || 0;
+  return session.cachedOnlinePlayersCount || 0;
 }
 
 // ==================== LIVE PLAYER LOOKUP ====================
@@ -755,7 +756,7 @@ export async function inviteToGroup(
     await set(ref(rtdb, `group_invites/${targetCharId}/${groupId}`), {
       groupId,
       inviterName,
-      inviterCharId: window._currentCharacterId,
+      inviterCharId: session.currentCharacterId,
       groupColor,
       createdAt: rtdbTimestamp(),
     });

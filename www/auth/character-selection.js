@@ -1,6 +1,6 @@
 // Character Selection Module
-import { initFirebase, getCurrentUser } from '../firebase/firebase-service.js';
-import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
+import { initFirebase, getCurrentUser } from '../firebase/index.js';
+import { showNotification, addEventLog } from '../ui/index.js';
 import { bus } from '../core/event-bus.js';
 
 let selectedAvatar = '🧙'; // Default avatar
@@ -123,7 +123,7 @@ async function loadCharacterSelectionUI() {
  * Load list of characters for current user
  */
 async function loadCharactersList() {
-    const { getAllCharacters } = await import('../firebase/firebase-service.js');
+    const { getAllCharacters } = await import('../firebase/index.js');
 
     const loading = document.getElementById('char-loading');
     const list = document.getElementById('char-list');
@@ -164,7 +164,7 @@ async function loadCharactersList() {
                         <h3 class="font-bold">${char.data.player.name}</h3>
                         <p class="text-sm text-gray-400">Level ${char.data.player.level} • ${char.data.player.gold} gold</p>
                     </div>
-                    <button onclick="deleteCharacter('${char.id}', event)" class="px-3 py-1 bg-red-700 hover:bg-red-600 rounded text-xs">
+                    <button data-action="delete-character" data-id="${char.id}" class="px-3 py-1 bg-red-700 hover:bg-red-600 rounded text-xs">
                         🗑️
                     </button>
                 </div>
@@ -197,15 +197,15 @@ async function selectCharacter(characterId, characterData) {
     if (screen) screen.classList.add('hidden');
 
     // Trigger game start with this character
-    if (window.startGameWithCharacter) {
-        window.startGameWithCharacter(characterId, characterData);
-    }
+    import('../core/app.js').then(({ startGameWithCharacter }) => {
+        if (startGameWithCharacter) startGameWithCharacter(characterId, characterData);
+    });
 }
 
 /**
  * Show create character form
  */
-window.showCreateCharacterForm = function () {
+function showCreateCharacterForm() {
     document.getElementById('show-create-btn').classList.add('hidden');
     document.getElementById('char-create-form').classList.remove('hidden');
 
@@ -218,21 +218,21 @@ window.showCreateCharacterForm = function () {
         }
         input.focus();
     }
-};
+}
 
 /**
  * Hide create character form
  */
-window.hideCreateCharacterForm = function () {
+function hideCreateCharacterForm() {
     document.getElementById('show-create-btn').classList.remove('hidden');
     document.getElementById('char-create-form').classList.add('hidden');
     document.getElementById('char-name-input').value = '';
-};
+}
 
 /**
  * Select avatar
  */
-window.selectAvatar = function (avatar) {
+function selectAvatar(avatar) {
     selectedAvatar = avatar;
 
     // Update UI
@@ -246,12 +246,12 @@ window.selectAvatar = function (avatar) {
         btn.classList.remove('border-transparent');
         btn.classList.add('border-purple-500');
     }
-};
+}
 
 /**
  * Create new character
  */
-window.createNewCharacter = async function () {
+async function createNewCharacter() {
     const nameInput = document.getElementById('char-name-input');
     const name = nameInput.value.trim();
 
@@ -266,7 +266,7 @@ window.createNewCharacter = async function () {
     }
 
     try {
-        const { createCharacter } = await import('../firebase/firebase-service.js');
+        const { createCharacter } = await import('../firebase/index.js');
 
         showNotification('Creating character...', 'info');
 
@@ -282,12 +282,12 @@ window.createNewCharacter = async function () {
         console.error('Error creating character:', error);
         showCharError('Failed to create character: ' + error.message);
     }
-};
+}
 
 /**
  * Delete character
  */
-window.deleteCharacter = async function (characterId, event) {
+async function deleteCharacter(characterId, event) {
     if (event) event.stopPropagation();
 
     if (!confirm('Delete this character? This cannot be undone!')) {
@@ -295,7 +295,7 @@ window.deleteCharacter = async function (characterId, event) {
     }
 
     try {
-        const { deleteCharacter } = await import('../firebase/firebase-service.js');
+        const { deleteCharacter } = await import('../firebase/index.js');
         await deleteCharacter(currentUserId, characterId);
 
         showNotification('Character deleted', 'success');
@@ -307,14 +307,40 @@ window.deleteCharacter = async function (characterId, event) {
         console.error('Error deleting character:', error);
         showCharError('Failed to delete character');
     }
-};
+}
+
+// Click delegated handler for character selection actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.dataset.action;
+    if (action === 'show-create-character-form') {
+        showCreateCharacterForm();
+    } else if (action === 'hide-create-character-form') {
+        hideCreateCharacterForm();
+    } else if (action === 'select-avatar') {
+        selectAvatar(actionEl.dataset.avatar);
+    } else if (action === 'delete-character') {
+        e.stopPropagation();
+        deleteCharacter(actionEl.dataset.id, e);
+    }
+});
+
+// Submit delegated handler for character creation form
+document.addEventListener('submit', (e) => {
+    if (e.target && e.target.id === 'char-create-form') {
+        e.preventDefault();
+        createNewCharacter();
+    }
+});
 
 /**
  * Load character data
  */
 async function loadCharacterData(characterId) {
     try {
-        const { getCharacter } = await import('../firebase/firebase-service.js');
+        const { getCharacter } = await import('../firebase/index.js');
         return await getCharacter(currentUserId, characterId);
     } catch (error) {
         console.error('Error loading character:', error);

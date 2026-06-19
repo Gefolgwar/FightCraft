@@ -3,7 +3,7 @@
 // Every player sees identical monsters at the same location — no Firestore needed.
 
 import { latLngToH3, h3ToLatLng, H3_RES_ENTITY } from "./h3-spatial.js";
-import { MONSTER_LIBRARY } from "../gameplay/data.js";
+import { MONSTER_LIBRARY } from "../world/index.js";
 
 // ==================== PRNG: Mulberry32 ====================
 

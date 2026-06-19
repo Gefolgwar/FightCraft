@@ -19,7 +19,7 @@ import {
   isAdmin,
   trackUsage,
   getCurrentUser,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
 
 // ==================== CONSTANTS ====================
 

@@ -1,8 +1,8 @@
 // Game loops management for FightCraft
-import { gameState, recalculateStats } from "./gameState.js";
-import { CITY_ANCHORS } from "../gameplay/data.js";
-import { subscribeToSpawnedObjects } from "../firebase/firebase-service.js";
-import { updateHUD } from "../auth-ui/ui-controller.js";
+import { gameState, recalculateStats } from "../player/index.js";
+import { CITY_ANCHORS } from "../world/index.js";
+import { subscribeToSpawnedObjects } from "../firebase/index.js";
+import { updateHUD } from "../ui/index.js";
 import { getDistance, processIncome } from "../map/index.js";
 
 let _loopsInterval = null;
@@ -59,7 +59,7 @@ export function setupWorldSync() {
     );
 
     // Sync Monsters
-    import("./gameState.js").then(({ setStaticMonsters }) => {
+    import("../player/index.js").then(({ setStaticMonsters }) => {
       setStaticMonsters(monsters);
       import("../map/index.js").then(({ renderStaticMonsters }) => {
         renderStaticMonsters(true);

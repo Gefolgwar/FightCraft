@@ -4,7 +4,7 @@
 (async function restoreChar() {
     console.log('🚑 Starting Emergency Restoration...');
 
-    const { getDb, getCurrentUser } = await import('../firebase/firebase-service.js');
+    const { getDb, getCurrentUser } = await import('../firebase/index.js');
     const { doc, updateDoc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
 
     const db = getDb();

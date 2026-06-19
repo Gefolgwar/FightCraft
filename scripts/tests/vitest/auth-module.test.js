@@ -31,25 +31,6 @@ describe('Phase 8: auth/ module structure', () => {
     });
   });
 
-  describe('shims at auth-ui/ for backward compatibility', () => {
-    it('www/auth-ui/character-selection.js exists as shim', () => {
-      const content = readFileSync(resolve(WWW, 'auth-ui/character-selection.js'), 'utf-8');
-      expect(content).toContain("from '../auth/character-selection.js'");
-    });
-
-    it('www/auth-ui/ui-loader.js exists as shim', () => {
-      const path = resolve(WWW, 'auth-ui/ui-loader.js');
-      expect(existsSync(path)).toBe(true);
-      const content = readFileSync(path, 'utf-8');
-      expect(content).toContain('../core/ui-loader.js');
-    });
-
-    it('www/auth-ui/ui-controller.js stays in place (not moved)', () => {
-      const content = readFileSync(resolve(WWW, 'auth-ui/ui-controller.js'), 'utf-8');
-      expect(content).toContain('showNotification');
-    });
-  });
-
   describe('updated references', () => {
     it('core/index.html references ./ui-loader.js (not ../auth-ui/)', () => {
       const content = readFileSync(resolve(WWW, 'core/index.html'), 'utf-8');
@@ -68,9 +49,9 @@ describe('Phase 8: auth/ module structure', () => {
       expect(content).not.toContain('../auth-ui/character-selection-ui.html');
     });
 
-    it('auth/character-selection.js imports ui-controller from ../auth-ui/', () => {
+    it('auth/character-selection.js imports ui from ../ui/index.js', () => {
       const content = readFileSync(resolve(WWW, 'auth/character-selection.js'), 'utf-8');
-      expect(content).toContain("from '../auth-ui/ui-controller.js'");
+      expect(content).toContain("from '../ui/index.js'");
     });
 
     it('app.js imports from ../auth/character-selection.js', () => {
@@ -109,9 +90,9 @@ describe('Phase 8: auth/ module structure', () => {
   });
 
   describe('vitest setup mock paths', () => {
-    it('setup.js mocks @www/auth-ui/ui-controller.js (stays until Phase 9)', () => {
+    it('setup.js mocks @www/ui/index.js', () => {
       const content = readFileSync(resolve(__dirname, 'setup.js'), 'utf-8');
-      expect(content).toContain("@www/auth-ui/ui-controller.js");
+      expect(content).toContain("@www/ui/index.js");
     });
   });
 });

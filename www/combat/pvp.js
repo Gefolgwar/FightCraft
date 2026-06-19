@@ -1,8 +1,9 @@
 
-import { gameState } from '../core/gameState.js';
-import { subscribeToPlayers, loadPlayerDataById } from '../firebase/firebase-service.js';
-import { showPreCombatDialog, startCombat } from '../gameplay/combat.js';
-import { showNotification } from '../auth-ui/ui-controller.js';
+import { gameState } from '../player/index.js';
+import { subscribeToPlayers, loadPlayerDataById } from '../firebase/index.js';
+import { showPreCombatDialog, startCombat, invitePlayerToGroup } from './index.js';
+import { showNotification } from '../ui/index.js';
+import { onPlayerAction } from '../map/index.js';
 
 // ==================== PVP & LEADERBOARDS ====================
 
@@ -13,17 +14,22 @@ let battleRequestInterval = null;
 // --- Statistics UI ---
 
 export function initPvP() {
-    window.switchStatsTab = switchStatsTab;
-    window.loadLeaderboard = loadLeaderboard;
-    window.onBattleAction = onBattleAction; // New action handler
-
     // Listen for RTDB Battle Requests
-    import('../firebase/firebase-service.js').then(m => {
+    import('../firebase/index.js').then(m => {
         if (m.subscribeToBattleRequests) {
             m.subscribeToBattleRequests(handleBattleRequest, handleBattleStatusChange);
         }
     });
 }
+
+// Delegated click handler for PvP Battle Request/Encounter actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action="pvp-action"]');
+    if (!actionEl) return;
+
+    const actionType = actionEl.dataset.actionType;
+    onBattleAction(actionType);
+});
 
 
 export function switchStatsTab(tab) {
@@ -85,7 +91,7 @@ export async function loadLeaderboard(type) {
     // Fetch Data
     let players = [];
     try {
-        const { fetchLeaderboard } = await import('../firebase/firebase-service.js');
+        const { fetchLeaderboard } = await import('../firebase/index.js');
         if (fetchLeaderboard) {
             players = await fetchLeaderboard(type);
         } else {
@@ -158,7 +164,7 @@ function handleBattleRequest(data) {
     // Determine my role
     const { getCurrentUser } = gameState; // Access via app state not ideal, but we need currentUser
     // Better to use exported getter from service or assume imported
-    import('../firebase/firebase-service.js').then(({ getCurrentUser }) => {
+    import('../firebase/index.js').then(({ getCurrentUser }) => {
         const user = getCurrentUser();
         if (!user) return;
 
@@ -177,7 +183,7 @@ async function handleBattleStatusChange(data) {
 
     // Handle status
     if (data.status === 'active') {
-        const { startPvPCombat } = await import('../gameplay/combat.js');
+        const { startPvPCombat } = await import('./index.js');
         closeBattleDialog();
         startPvPCombat(data.battleId); // Start the actual combat
         showNotification("⚔️ Combat Started!", "success");
@@ -191,9 +197,9 @@ async function handleBattleStatusChange(data) {
         activeBattleRequestId = null;
 
         // Handle mid-combat flee/cancel
-        const { gameState } = await import('../core/gameState.js');
+        const { gameState } = await import('../player/index.js');
         if (gameState.combat && gameState.combat.isPvP && gameState.combat.logic?.battleId === data.battleId) {
-            const { victory } = await import('../gameplay/combat.js');
+            const { victory } = await import('./index.js');
             console.log("⚔️ PvP: Opponent fled/cancelled. Triggering victory.");
             victory();
         }
@@ -232,18 +238,18 @@ function showBattleRequestDialog(data, amIAttacker) {
 
     if (amIAttacker) {
         footer.innerHTML = `
-            <button onclick="onBattleAction('cancel')" id="btn-pvp-cancel"
+            <button data-action="pvp-action" data-action-type="cancel" id="btn-pvp-cancel"
                 class="flex-1 py-3 bg-gray-600 hover:bg-gray-500 rounded-lg font-bold transition-all">
                 ❌ Cancel
             </button>
         `;
     } else {
         footer.innerHTML = `
-            <button onclick="onBattleAction('fight')" id="btn-pvp-fight"
+            <button data-action="pvp-action" data-action-type="fight" id="btn-pvp-fight"
                 class="flex-1 py-3 bg-red-600 hover:bg-red-500 rounded-lg font-bold transition-all">
                 ⚔️ Fight
             </button>
-            <button onclick="onBattleAction('flee')" id="btn-pvp-flee"
+            <button data-action="pvp-action" data-action-type="flee" id="btn-pvp-flee"
                 class="flex-1 py-3 bg-gray-600 hover:bg-gray-500 rounded-lg font-bold transition-all">
                 🏃 Flee
             </button>
@@ -280,7 +286,7 @@ function closeBattleDialog() {
  */
 export async function onBattleAction(action) {
     if (!activeBattleRequestId) return;
-    const { updateBattleRequestStatus, applyFleePenalty, getCurrentUser } = await import('../firebase/firebase-service.js');
+    const { updateBattleRequestStatus, applyFleePenalty, getCurrentUser } = await import('../firebase/index.js');
     const user = getCurrentUser();
     if (!user) return;
 
@@ -352,7 +358,7 @@ export async function onBattleAction(action) {
         // Ideally we need `submitBattleChoice(battleId, choice)` in service.
         // I'll implement the logic here using generic update for now.
 
-        import('../firebase/firebase-service.js').then(async (service) => {
+        import('../firebase/index.js').then(async (service) => {
             if (service.submitBattleChoice) {
                 await service.submitBattleChoice(activeBattleRequestId, 'fight');
                 showNotification("You accepted the fight! Waiting for opponent...", "info");
@@ -367,7 +373,7 @@ export async function onBattleAction(action) {
         if (!battleId) return;
 
         // Отримуємо дані ДО того як скасуємо бій, щоб вони точно були в базі
-        import('../firebase/firebase-service.js').then(async (service) => {
+        import('../firebase/index.js').then(async (service) => {
             const battleData = await service.getBattleRequest(battleId);
             const myUid = user.uid;
             const targetCharId = battleData?.attackerId === myUid ? battleData.targetCharId : battleData.attackerCharId;
@@ -376,8 +382,8 @@ export async function onBattleAction(action) {
             service.updateBattleRequestStatus(battleId, { status: 'cancelled' });
             activeBattleRequestId = null;
 
-            if (targetCharId && window.invitePlayerToGroup) {
-                window.invitePlayerToGroup(targetCharId);
+            if (targetCharId && invitePlayerToGroup) {
+                invitePlayerToGroup(targetCharId);
             }
         });
     }
@@ -446,9 +452,7 @@ export function showPlayerInteractionMenu(targetUserId, targetCharId, name, leve
     if (challengeBtn && !isSameGroup) {
         challengeBtn.addEventListener('click', () => {
             modal.remove();
-            if (window._onPlayerAction) {
-                window._onPlayerAction('challenge', targetUserId, targetCharId, name);
-            }
+            onPlayerAction('challenge', targetUserId, targetCharId, name);
         });
     }
 
@@ -456,9 +460,7 @@ export function showPlayerInteractionMenu(targetUserId, targetCharId, name, leve
     if (inviteBtn && !isSameGroup) {
         inviteBtn.addEventListener('click', () => {
             modal.remove();
-            if (window._onPlayerAction) {
-                window._onPlayerAction('group', targetUserId, targetCharId, name);
-            }
+            onPlayerAction('group', targetUserId, targetCharId, name);
         });
     }
 }

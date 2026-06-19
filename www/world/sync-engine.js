@@ -3,13 +3,15 @@
  * Strategy: "Meta-Check" (1 Read) -> IndexedDB
  */
 
-import { getStorageInstance } from "../firebase/firebase-service.js";
+import { getStorageInstance } from "../firebase/index.js";
 
 const DB_NAME = "FightCraftDB";
 const DB_VERSION = 4;
 const STORE_NAME = "spawned_objects";
 const METADATA_STORE = "world_metadata";
 const DEFEATED_STORE = "defeated_objects";
+
+export let clientGeneratedZones = null;
 
 export const SyncEngine = {
   db: null,
@@ -190,7 +192,7 @@ export const SyncEngine = {
         let storage;
         try {
           // Use the already-initialized storage instance
-          const mod = await import("../firebase/firebase-service.js");
+          const mod = await import("../firebase/index.js");
           storage = mod.getStorageInstance();
         } catch (e) {
           /* ignore */
@@ -347,10 +349,10 @@ export const SyncEngine = {
     console.log("🌍 Initiating deterministic client-side generation...");
     
     // 1. Imports & Data
-    const { getTemplates, getWorldSnapshots } = await import("../firebase/firebase-service.js");
+    const { getTemplates, getWorldSnapshots } = await import("../firebase/index.js");
     const { collection, getDocs, query } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
-    const { CITY_ANCHORS } = await import("../gameplay/data.js");
-    const { SeededRandom } = await import("../core/random.js");
+    const { CITY_ANCHORS } = await import("./index.js");
+    const { SeededRandom } = await import("../shared/index.js");
     const turf = window.turf || window.Turf;
     
     if (!turf) {
@@ -503,7 +505,7 @@ export const SyncEngine = {
     }
     
     // Save zones to a local variable/indexedDB if needed, or window for map
-    window._clientGeneratedZones = cityZones;
+    clientGeneratedZones = cityZones;
     
     return cityObjects;
   },

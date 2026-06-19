@@ -1,6 +1,5 @@
-import { gameState } from '../core/gameState.js';
-import { saveGame } from '../core/app.js';
-import { showNotification, updateHUD } from '../auth-ui/ui-controller.js';
+import { gameState, saveGame } from '../player/index.js';
+import { showNotification, updateHUD } from '../ui/index.js';
 import { getDistance } from './map-init.js';
 import { renderPOIs } from './poi-render.js';
 
@@ -25,7 +24,7 @@ export function processIncome() {
         if (dist > interactionRadius) {
             console.log(`Left castle zone of ${castle.name}. Relinquishing control...`);
             abandonedAny = true;
-            import('../firebase/firebase-service.js').then(({ abandonCastle }) => {
+            import('../firebase/index.js').then(({ abandonCastle }) => {
                 abandonCastle(castle.id);
             });
             showNotification(`Relinquished ${castle.name} (Out of range)`, 'warning');
@@ -93,6 +92,3 @@ export function processIncome() {
         }
     }
 }
-
-// Export for global access
-window.processIncome = processIncome;

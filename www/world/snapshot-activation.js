@@ -18,7 +18,7 @@ import {
   trackUsage,
   saveCityZones,
   getTemplates,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
 import { generateObjectsFromConfig } from "../firebase/entity-config-generator.js";
 import {
   SNAPSHOT_VERSION,

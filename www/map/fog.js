@@ -1,5 +1,5 @@
 // fog.js — Fog of war rendering
-import { gameState } from "../core/gameState.js";
+import { gameState } from "../player/index.js";
 import { map } from "./map-init.js";
 
 // ==================== FOG OF WAR ====================

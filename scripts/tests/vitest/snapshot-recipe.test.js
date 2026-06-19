@@ -30,7 +30,7 @@ import {
   updateTemplateWeight,
   DEFAULT_DENSITY_RATIOS,
   DEFAULT_H3_RESOLUTION,
-} from '@www/gameplay/snapshot-recipe.js';
+} from '@www/world/index.js';
 
 // ─── Test Fixtures ─────────────────────────────────────────────
 

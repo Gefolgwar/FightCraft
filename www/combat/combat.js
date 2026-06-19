@@ -1,7 +1,7 @@
 // Combat module -- attack execution, zone selection, pre-combat dialog, window globals
 import { gameState, recalculateStats, saveGame } from '../player/index.js';
 import { ITEMS_DB } from '../world/index.js';
-import { showNotification, addEventLog, updateHUD } from '../auth-ui/ui-controller.js';
+import { showNotification, addEventLog, updateHUD } from '../ui/index.js';
 import { renderStaticMonsters } from '../map/index.js';
 import {
     startCombat, startGroupCombat, distributeDamage,
@@ -16,6 +16,7 @@ import {
     arenaDefeat, checkArenaBoundary
 } from './combat-resolution.js';
 import { startPvPCombat } from './combat-pvp.js';
+import { session } from '../core/session.js';
 
 // ==================== COMBAT INITIATION ====================
 
@@ -158,8 +159,8 @@ export async function executeAttack() {
 
     // --- UNIFIED GROUP COMBAT (RTDB SYNC) ---
     if (combat.isUnified) {
-        const { submitUnifiedCombatMove } = await import('../firebase/firebase-service.js');
-        const myCharId = window._currentCharacterId;
+        const { submitUnifiedCombatMove } = await import('../firebase/index.js');
+        const myCharId = session.currentCharacterId;
 
         console.log(`⚔️ Executing Unified Combat Move. Zone: ${selectedAttackZone}`);
 
@@ -278,17 +279,42 @@ function applyDamageToTarget(target, result, attackerName, zone) {
     }
 }
 
-// Global exports for HTML onclick handlers
-window.selectAttackZone = selectAttackZone;
-window.selectDefense = selectDefense;
-window.executeAttack = executeAttack;
-window.fleeCombat = fleeCombat;
-window.closeVictory = closeVictory;
-window.closeDefeat = closeDefeat;
-window.closeDraw = closeDraw;
+// Delegated click handler for Combat UI actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
 
-window.startCombat = startCombat;
-window.startPvPCombat = startPvPCombat;
-window.showPreCombatDialog = showPreCombatDialog;
-window.startGroupCombat = startGroupCombat;
-window.checkArenaBoundary = checkArenaBoundary;
+    const action = actionEl.dataset.action;
+    switch (action) {
+        case 'select-attack-zone': {
+            const zone = actionEl.dataset.zone;
+            selectAttackZone(zone);
+            break;
+        }
+        case 'select-defense': {
+            const defense = actionEl.dataset.defense;
+            selectDefense(defense);
+            break;
+        }
+        case 'execute-attack': {
+            executeAttack();
+            break;
+        }
+        case 'flee-combat': {
+            fleeCombat();
+            break;
+        }
+        case 'close-victory': {
+            closeVictory();
+            break;
+        }
+        case 'close-draw': {
+            closeDraw();
+            break;
+        }
+        case 'close-defeat': {
+            closeDefeat();
+            break;
+        }
+    }
+});

@@ -111,7 +111,6 @@ vi.mock('@www/map/poi-income.js', () => ({
 }));
 
 // Unmock map modules so we can test real implementations
-vi.unmock('@www/map/map.js');
 vi.unmock('@www/map/map-init.js');
 vi.unmock('@www/map/markers.js');
 vi.unmock('@www/map/fog.js');
@@ -273,7 +272,7 @@ describe('calculateFogRadius()', () => {
     const mapMod = await import('@www/map/index.js');
     calculateFogRadius = mapMod.calculateFogRadius;
 
-    const gsMod = await import('@www/core/gameState.js');
+    const gsMod = await import('@www/player/index.js');
     gameState = gsMod.gameState;
 
     // Set known stats

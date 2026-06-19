@@ -27,7 +27,7 @@ import {
   loadRecipe,
   DEFAULT_DENSITY_RATIOS,
   DEFAULT_H3_RESOLUTION,
-} from '../gameplay/snapshot-recipe.js';
+} from '../world/index.js';
 
 import {
   generateObjectsForCell,
@@ -35,12 +35,12 @@ import {
   getObjectsForViewport,
   calculateCityObjectCount,
   findCityForCell,
-} from '../core/procedural-engine-v2.js';
+} from '../procedural/index.js';
 
 import {
   getViewportCells,
   getCellsInRadius,
-} from '../core/h3-spatial.js';
+} from '../procedural/index.js';
 
 // ==================== CONSTANTS ====================
 

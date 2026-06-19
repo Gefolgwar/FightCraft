@@ -55,7 +55,7 @@ import {
   getObjectsForViewport,
   getObjectById,
   clearCellCityCache,
-} from "@www/core/procedural-engine-v2.js";
+} from "@www/procedural/index.js";
 
 // ─── Test Fixtures ─────────────────────────────────────────────
 
@@ -469,7 +469,7 @@ describe("Per-Cell Generation (generateObjectsForCell)", () => {
   });
 
   it("objects are positioned near the cell center (within POSITION_JITTER = 0.004)", async () => {
-    const { h3ToLatLng } = await import("@www/core/h3-spatial.js");
+    const { h3ToLatLng } = await import("@www/procedural/index.js");
     const center = h3ToLatLng(TEST_CELL);
     const HALF_JITTER = 0.004 / 2;
     const objects = generateObjectsForCell(

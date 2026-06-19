@@ -1,11 +1,14 @@
 // Group System — RTDB-synced real-time groups
 import { gameState } from '../player/index.js';
-import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
+import { showNotification, addEventLog } from '../ui/index.js';
 import {
     createGroupRTDB, inviteToGroup, acceptGroupInviteRTDB,
     leaveGroupRTDB, disbandGroupRTDB, subscribeToGroupRTDB,
     subscribeToGroupInvites, subscribeToGroupDeclines, declineGroupInviteRTDB, updatePlayerStatus, getCurrentUser
-} from '../firebase/firebase-service.js';
+} from '../firebase/index.js';
+import { session } from '../core/session.js';
+import { otherPlayerMarkers } from '../map/index.js';
+import { showGroupInviteDialog } from '../ui/index.js';
 
 const GROUP_COLORS = ['#22c55e']; // Завжди зелений
 let _groupUnsubscribe = null;
@@ -15,7 +18,7 @@ let _declineUnsubscribe = null;
 // ==================== INIT ====================
 
 export function initGroups() {
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     if (!charId) return;
 
     // Підписка на запрошення
@@ -46,7 +49,7 @@ export async function createGroup() {
         return;
     }
 
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     const user = getCurrentUser();
     if (!charId || !user) return;
 
@@ -113,7 +116,7 @@ export async function acceptGroupInvite(groupId) {
         return;
     }
 
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     if (!charId) return;
 
     const success = await acceptGroupInviteRTDB(groupId, {
@@ -133,7 +136,7 @@ export async function acceptGroupInvite(groupId) {
 export async function leaveGroup() {
     if (!gameState.currentGroup) return;
 
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     const groupId = gameState.currentGroup.id;
 
     await leaveGroupRTDB(groupId, charId);
@@ -145,7 +148,7 @@ export async function leaveGroup() {
 export async function disbandGroup() {
     if (!gameState.currentGroup) return;
 
-    const charId = window._currentCharacterId;
+    const charId = session.currentCharacterId;
     if (gameState.currentGroup.leaderId !== charId) {
         showNotification('⚠️ Only the leader can disband!', 'warning');
         return;
@@ -157,7 +160,7 @@ export async function disbandGroup() {
 }
 
 export async function declineGroupInvite(groupId, inviterCharId) {
-    const myCharId = window._currentCharacterId;
+    const myCharId = session.currentCharacterId;
     if (!myCharId) return;
     
     await declineGroupInviteRTDB(groupId, myCharId, inviterCharId);
@@ -176,7 +179,7 @@ export function checkGroupProximity(targetLat, targetLng) {
     }
 
     const outOfRange = [];
-    const myCharId = window._currentCharacterId;
+    const myCharId = session.currentCharacterId;
 
     // Потрібні живі позиції всіх членів групи з RTDB
     // Використовуємо кешовані дані з map.js (otherPlayerMarkers)
@@ -189,7 +192,7 @@ export function checkGroupProximity(targetLat, targetLng) {
             memberPos = gameState.player.position;
         } else {
             // Отримати позицію з маркера на карті
-            const marker = window._otherPlayerMarkers?.[charId];
+            const marker = otherPlayerMarkers?.[charId];
             if (marker) {
                 const latlng = marker.getLatLng();
                 memberPos = { lat: latlng.lat, lng: latlng.lng };
@@ -245,14 +248,14 @@ function _subscribeToGroupUpdates(groupId) {
         };
 
         updateGroupHUD();
-        import('../map/map.js').then(({ refreshAllPlayerMarkers }) => {
+        import('../map/index.js').then(({ refreshAllPlayerMarkers }) => {
             if (refreshAllPlayerMarkers) refreshAllPlayerMarkers();
         });
 
         // Фаза 2: Якщо з'явився новий activeCombat — затягуємо гравця в бій
         if (newCombat && newCombat !== oldCombat) {
             console.log(`⚔️ Group entered unified combat: ${newCombat}`);
-            import('../gameplay/combat.js').then(({ joinUnifiedCombat }) => {
+            import('./index.js').then(({ joinUnifiedCombat }) => {
                 if (joinUnifiedCombat) {
                     joinUnifiedCombat(newCombat);
                 }
@@ -265,11 +268,11 @@ function _cleanupLocalGroup() {
     if (_groupUnsubscribe) { _groupUnsubscribe(); _groupUnsubscribe = null; }
     gameState.currentGroup = null;
     // Оновити свій статус у live_players (групу видалено — очищаємо groupId)
-    if (window._currentCharacterId) {
-        updatePlayerStatus(window._currentCharacterId, 'idle', { groupId: null });
+    if (session.currentCharacterId) {
+        updatePlayerStatus(session.currentCharacterId, 'idle', { groupId: null });
     }
     updateGroupHUD();
-    import('../map/map.js').then(({ refreshAllPlayerMarkers }) => {
+    import('../map/index.js').then(({ refreshAllPlayerMarkers }) => {
         if (refreshAllPlayerMarkers) refreshAllPlayerMarkers();
     });
 }
@@ -285,8 +288,8 @@ function handleGroupInvite(invite) {
     }
 
     // Показати діалог запрошення
-    if (window.showGroupInviteDialog) {
-        window.showGroupInviteDialog(invite.groupId, invite.inviterName, invite.groupColor, invite.inviterCharId);
+    if (showGroupInviteDialog) {
+        showGroupInviteDialog(invite.groupId, invite.inviterName, invite.groupColor, invite.inviterCharId);
     } else {
         // Фолбек — автоприйняття для тестування
         console.log(`👥 Group invite from ${invite.inviterName} — auto-accepting`);
@@ -321,7 +324,7 @@ export function updateGroupHUD() {
     container.classList.remove('hidden');
     const members = gameState.currentGroup.members || {};
     const color = gameState.currentGroup.color || '#22d3ee';
-    const isLeader = gameState.currentGroup.leaderId === window._currentCharacterId;
+    const isLeader = gameState.currentGroup.leaderId === session.currentCharacterId;
 
     container.innerHTML = `
         <div class="flex items-center gap-1" style="border-color: ${color}">
@@ -332,17 +335,18 @@ export function updateGroupHUD() {
             </div>
             <span class="text-[10px] text-gray-400 ml-1">${Object.keys(members).length}/4</span>
             ${isLeader
-                ? `<button onclick="disbandGroup()" class="text-[10px] text-red-400 hover:text-red-300 ml-1" title="Disband">✕</button>`
-                : `<button onclick="leaveGroup()" class="text-[10px] text-yellow-400 hover:text-yellow-300 ml-1" title="Leave">🚪</button>`
+                ? `<button data-action="disband-group" class="text-[10px] text-red-400 hover:text-red-300 ml-1" title="Disband">✕</button>`
+                : `<button data-action="leave-group" class="text-[10px] text-yellow-400 hover:text-yellow-300 ml-1" title="Leave">🚪</button>`
             }
         </div>
     `;
 }
 
-// ==================== WINDOW EXPORTS ====================
-window.createGroup = createGroup;
-window.invitePlayerToGroup = invitePlayerToGroup;
-window.acceptGroupInvite = acceptGroupInvite;
-window.leaveGroup = leaveGroup;
-window.disbandGroup = disbandGroup;
-window.declineGroupInvite = declineGroupInvite;
+// Delegated click handler for group HUD actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    if (action === 'disband-group') disbandGroup();
+    else if (action === 'leave-group') leaveGroup();
+});

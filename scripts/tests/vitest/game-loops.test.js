@@ -10,7 +10,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-import { gameState, recalculateStats } from '@www/core/gameState.js';
+import { gameState, recalculateStats } from '@www/player/index.js';
 import {
   updateRegeneration,
   setupWorldSync,

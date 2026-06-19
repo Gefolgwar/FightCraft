@@ -40,6 +40,9 @@ export function mockBrowserGlobals() {
   // Stub window properties used by production code
   globalThis.window.triggerSave = vi.fn();
   globalThis.window.updatePlayerInteractionRadius = vi.fn();
+  globalThis.window.addEventListener = vi.fn();
+  globalThis.window.removeEventListener = vi.fn();
+  globalThis.window.dispatchEvent = vi.fn();
   globalThis.window.addXP = vi.fn(() => false);
   globalThis.window._currentCharacterId = 'test-char-001';
   globalThis.window._currentUserId = 'test-user-001';
@@ -140,6 +143,7 @@ export function mockFirebaseService() {
     loadPlayerFromCloud: vi.fn(async () => null),
     saveCharacter: vi.fn(async () => true),
     getCharacter: vi.fn(async () => null),
+    updateUserProfile: vi.fn(async () => true),
     logout: vi.fn(async () => true),
 
     // Firestore
@@ -162,6 +166,24 @@ export function mockFirebaseService() {
     updateUnifiedCombatRTDB: vi.fn(async () => true),
     submitUnifiedCombatMove: vi.fn(async () => true),
     subscribeToUnifiedCombat: vi.fn(() => vi.fn()),
+    subscribeToBattleRequests: vi.fn(() => vi.fn()),
+    subscribeToBattleChanges: vi.fn(() => vi.fn()),
+    submitCombatMove: vi.fn(async () => true),
+    submitRoundResult: vi.fn(async () => true),
+    getBattleRequest: vi.fn(async () => null),
+    submitBattleChoice: vi.fn(async () => true),
+    checkFleePenalty: vi.fn(async () => null),
+    applyFleePenalty: vi.fn(async () => true),
+    updateBattleRequestStatus: vi.fn(async () => true),
+    sendCombatInvite: vi.fn(async () => true),
+    acceptCombatInvite: vi.fn(async () => true),
+    updateCombatState: vi.fn(async () => true),
+    subscribeToCombat: vi.fn(() => vi.fn()),
+    subscribeToInviteStatus: vi.fn(() => vi.fn()),
+    sendGroupInvite: vi.fn(async () => true),
+    subscribeToInvites: vi.fn(() => vi.fn()),
+    acceptGroupInvite: vi.fn(async () => true),
+    subscribeToGroup: vi.fn(() => vi.fn()),
 
     // Auth helpers
     isAdmin: vi.fn(() => false),

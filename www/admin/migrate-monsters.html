@@ -35,8 +35,8 @@
     </div>
 
     <script type="module">
-        import { MONSTER_LIBRARY } from '../gameplay/data.js';
-        import { initFirebase, saveTemplate } from '../firebase/firebase-service.js';
+        import { MONSTER_LIBRARY } from '../world/index.js';
+        import { initFirebase, saveTemplate } from '../firebase/index.js';
 
         window.startMigration = async function () {
             const btn = document.getElementById('migrate-btn');

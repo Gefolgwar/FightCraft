@@ -6,6 +6,7 @@ export {
   setupDynamicLoading, pruneDistantObjects, updateVisibility, getDistance,
   map, playerMarker, playerRangeCircle, monsterMarkers, monsterCluster,
   poiCluster, citadelLayerGroup, validTerritoryCells, otherPlayerMarkers,
+  updatePlayerInteractionRadius,
 } from './map-init.js';
 
 // Player markers — creation, avatar, updates
@@ -19,6 +20,7 @@ export {
   initJoystick, updatePlayerPosition, centerOnPlayer,
   convertPlayerToOtherMarker, createPlayerMarkerAt, restorePlayerMarker,
   renderArena, removeArenaFromMap, isInsideArena, updateArenas,
+  onPlayerAction,
 } from './player-controls.js';
 
 // Monster markers — H3 procedural + static rendering

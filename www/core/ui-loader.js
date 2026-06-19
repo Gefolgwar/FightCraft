@@ -4,8 +4,7 @@
 (async function loadAllUITemplates() {
     console.log('🎭 Loading UI Templates...');
 
-    // Expose a promise so modules can wait for UI templates to be fully loaded if needed
-    window.uiLoaded = (async () => {
+    const uiLoaded = (async () => {
         const templates = [
             { path: '../ui/hud.html', targetId: 'game-container' },
             { path: '../ui/online-players.html', targetId: 'game-container' },
@@ -85,5 +84,5 @@
         console.log('✨ All UI templates loaded successfully');
     })();
 
-    await window.uiLoaded;
+    await uiLoaded;
 })();

@@ -23,9 +23,9 @@ import {
   monitoredOnSnapshot,
 } from './firebase-init.js';
 import { isAdmin } from './auth-service.js';
-import { gameState } from '../core/gameState.js';
-import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
-import { SyncEngine } from '../gameplay/sync-engine.js';
+import { gameState } from '../player/index.js';
+import { showNotification, addEventLog } from '../ui/index.js';
+import { SyncEngine } from '../world/index.js';
 import { trackUsage } from './rtdb-service.js';
 
 // ==================== MODULE-LEVEL CACHES ====================

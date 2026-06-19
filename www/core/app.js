@@ -1,6 +1,6 @@
 // Main application initialization — pure init orchestrator.
 // Heavy lifting delegated to init-helpers.js and game-loops.js.
-import { gameState, recalculateStats } from "./gameState.js";
+import { gameState, recalculateStats } from "../player/index.js";
 import { saveGame } from "../player/save-load.js";
 import {
   getCurrentUser,
@@ -8,14 +8,15 @@ import {
   registerPlayerInRTDB,
   fetchSpawnedObjectsOnce,
   getTemplates,
-} from "../firebase/firebase-service.js";
+} from "../firebase/index.js";
 import {
   showNotification,
   addEventLog,
-} from "../auth-ui/ui-controller.js";
+  refreshSettingsVisibility,
+} from "../ui/index.js";
 import { initMap } from "../map/index.js";
 import { initCharacterSelection } from "../auth/character-selection.js";
-import "../gameplay/combat.js"; // Combat system (exports to window)
+import "../combat/index.js";
 import { initLogger } from "./logger.js";
 import {
   restorePlayerDefaults,
@@ -25,9 +26,10 @@ import {
   finalizeStartup,
   createProgressUpdater,
 } from "./init-helpers.js";
+import { session } from "./session.js";
 
-window.logout = logout;
-console.log("✅ app.js module loaded - setting up window functions...");
+export { logout };
+console.log("✅ app.js module loaded");
 
 // Init logger early to catch all startup logs
 initLogger();
@@ -54,9 +56,9 @@ async function init() {
   updateProgress(`Syncing ${data.player.name}...`, 25);
 
   const user = getCurrentUser();
-  window._currentUserId = user?.uid;
-  window._currentCharacterId = characterId;
-  window._currentlyPlayingCharacterId = characterId;
+  session.currentUserId = user?.uid;
+  session.currentCharacterId = characterId;
+  session.currentlyPlayingCharacterId = characterId;
 
   Object.assign(gameState, data);
   restorePlayerDefaults();
@@ -110,7 +112,7 @@ async function init() {
 }
 
 // ==================== START WITH CHARACTER ====================
-window.startGameWithCharacter = async function (characterId, data) {
+export async function startGameWithCharacter(characterId, data) {
   console.log(`🚀 Starting game with: ${data.player.name}`);
 
   const updateProgress = createProgressUpdater();
@@ -120,8 +122,8 @@ window.startGameWithCharacter = async function (characterId, data) {
   updateProgress("Loading character...", 20);
 
   const user = getCurrentUser();
-  window._currentUserId = user.uid;
-  window._currentCharacterId = characterId;
+  session.currentUserId = user.uid;
+  session.currentCharacterId = characterId;
 
   Object.assign(gameState, data);
   gameState.player = { ...gameState.player, ...data.player };
@@ -159,7 +161,7 @@ window.startGameWithCharacter = async function (characterId, data) {
     await initMap();
     updateProgress("Spawning monsters...", 80);
 
-    import("./gameState.js").then(({ STATIC_MONSTER_KEY }) => {
+    import("../player/index.js").then(({ STATIC_MONSTER_KEY }) => {
       localStorage.removeItem(STATIC_MONSTER_KEY);
     });
 
@@ -176,8 +178,8 @@ window.startGameWithCharacter = async function (characterId, data) {
 
   finalizeStartup();
 
-  if (window.refreshSettingsVisibility) {
-    window.refreshSettingsVisibility();
+  if (refreshSettingsVisibility) {
+    refreshSettingsVisibility();
   }
 
   console.log("✅ Game started successfully!");
@@ -224,10 +226,6 @@ async function acquireGPS(data) {
 
 // ==================== QUEST PROGRESS ====================
 export function updateQuestProgress() {}
-
-window.saveGame = saveGame;
-window.getPlayerStats = recalculateStats;
-window.updateQuestProgress = updateQuestProgress;
 
 // Start the game
 window.addEventListener("DOMContentLoaded", () => {

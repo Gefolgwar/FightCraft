@@ -32,9 +32,10 @@ import {
   runTransaction,
   rtdbTimestamp,
 } from "./firebase-init.js";
-import { gameState } from "../core/gameState.js";
-import { showNotification, addEventLog } from "../auth-ui/ui-controller.js";
+import { gameState } from "../player/index.js";
+import { showNotification, addEventLog } from "../ui/index.js";
 import { loadPlayerDataById } from "./player-repo.js";
+import { session } from "../core/session.js";
 
 // ==================== GROUP SYSTEM ====================
 
@@ -49,7 +50,7 @@ export async function sendGroupInvite(targetUserId, targetCharId) {
     const inviteRef = collection(db, "users", targetUserId, "invites");
     await addDoc(inviteRef, {
       type: "group_invite",
-      fromId: window._currentCharacterId,
+      fromId: session.currentCharacterId,
       fromName: gameState.player.name,
       fromUserId: currentUser.uid,
       targetCharId: targetCharId,
@@ -133,7 +134,7 @@ export async function acceptGroupInvite(invite) {
         leaderUserId: invite.fromUserId,
         members: [
           { id: invite.fromId, name: invite.fromName },
-          { id: window._currentCharacterId, name: gameState.player.name },
+          { id: session.currentCharacterId, name: gameState.player.name },
         ],
         createdAt: serverTimestamp(),
       });
@@ -152,7 +153,7 @@ export async function acceptGroupInvite(invite) {
       const groupRef = doc(db, "groups", groupId);
       await updateDoc(groupRef, {
         members: arrayUnion({
-          id: window._currentCharacterId,
+          id: session.currentCharacterId,
           name: gameState.player.name,
         }),
       });
@@ -164,7 +165,7 @@ export async function acceptGroupInvite(invite) {
       "users",
       currentUser.uid,
       "characters",
-      window._currentCharacterId,
+      session.currentCharacterId,
     );
     await updateDoc(ownCharRef, { groupId: groupId });
 
@@ -210,7 +211,7 @@ export async function sendCombatInvite(targetUserId, targetCharId) {
     );
     const docRef = await addDoc(inviteRef, {
       type: "combat_invite",
-      fromId: window._currentCharacterId,
+      fromId: session.currentCharacterId,
       fromName: gameState.player.name,
       fromUserId: currentUser.uid,
       targetCharId: targetCharId,
@@ -264,7 +265,7 @@ export async function acceptCombatInvite(invite) {
           maxHp: attackerData.maxHp || 100,
         },
         {
-          id: window._currentCharacterId,
+          id: session.currentCharacterId,
           userId: currentUser.uid,
           name: gameState.player.name,
           hp: gameState.player.hp,
@@ -383,7 +384,7 @@ export async function createBattleRequest(targetUserId, targetCharId) {
 
     const battleId = newRequestRef.key;
     const myCharId =
-      window._currentCharacterId || window._currentlyPlayingCharacterId;
+      session.currentCharacterId || session.currentlyPlayingCharacterId;
 
     await set(newRequestRef, {
       battleId: battleId,

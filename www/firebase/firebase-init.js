@@ -48,8 +48,8 @@ import {
   monitoredGetDocs,
   monitoredOnSnapshot,
 } from "./firebase-monitor.js";
-import { gameState, recalculateStats } from "../core/gameState.js";
-import { showNotification, addEventLog } from "../auth-ui/ui-controller.js";
+import { gameState, recalculateStats } from "../player/index.js";
+import { showNotification, addEventLog } from "../ui/index.js";
 
 // Configuration from google-services.json
 const firebaseConfig = {
@@ -102,7 +102,6 @@ export async function initFirebase() {
     rtdb = getDatabase(app);
     storage = getStorage(app);
     console.log("✅ RTDB Initialized:", !!rtdb);
-    window.firebaseFirestore = { collectionGroup, query, onSnapshot };
 
     return new Promise((resolve) => {
       console.log("⏳ Waiting for Firebase Auth State...");
@@ -121,8 +120,7 @@ export async function initFirebase() {
 
         if (user) {
           currentUser = user;
-          // Expose email globally to avoid circular imports in UI
-          window.currentUserEmail = user.email;
+          gameState.player.userName = user.email;
           console.log(
             `✅ Firebase: Auth detected in ${duration}s for ${user.email}`,
           );

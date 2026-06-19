@@ -1,12 +1,12 @@
 <!-- Character Panel -->
 <div id="character-panel" class="fixed inset-0 z-[2000] hidden">
-    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div class="absolute inset-0 bg-black/70" data-action="close-menu"></div>
     <div
         class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
         <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
             <h2 class="text-xl font-bold rpg-font text-purple-300">Character <span id="header-info-character"
                     class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
-            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+            <button data-action="close-menu" class="text-2xl hover:text-purple-400">✕</button>
         </div>
         <div class="flex-1 overflow-y-auto p-4 space-y-4">
             <div class="flex items-center gap-4">
@@ -30,7 +30,7 @@
                         <span>💪 Strength:</span>
                         <div class="flex items-center gap-1">
                             <span id="stat-str" class="text-orange-400">5</span>
-                            <button onclick="allocateStat('strength')"
+                            <button data-action="allocate-stat" data-stat="strength"
                                 class="stat-plus-btn hidden w-5 h-5 bg-orange-600 hover:bg-orange-500 rounded text-xs font-bold">+</button>
                         </div>
                     </div>
@@ -38,7 +38,7 @@
                         <span>🏃 Agility:</span>
                         <div class="flex items-center gap-1">
                             <span id="stat-agi" class="text-green-400">5</span>
-                            <button onclick="allocateStat('agility')"
+                            <button data-action="allocate-stat" data-stat="agility"
                                 class="stat-plus-btn hidden w-5 h-5 bg-green-600 hover:bg-green-500 rounded text-xs font-bold">+</button>
                         </div>
                     </div>
@@ -46,7 +46,7 @@
                         <span>👁️ Intuition:</span>
                         <div class="flex items-center gap-1">
                             <span id="stat-int" class="text-yellow-400">5</span>
-                            <button onclick="allocateStat('intuition')"
+                            <button data-action="allocate-stat" data-stat="intuition"
                                 class="stat-plus-btn hidden w-5 h-5 bg-yellow-600 hover:bg-yellow-500 rounded text-xs font-bold">+</button>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                         <span>❤️ Vitality:</span>
                         <div class="flex items-center gap-1">
                             <span id="stat-vit" class="text-red-400">5</span>
-                            <button onclick="allocateStat('vitality')"
+                            <button data-action="allocate-stat" data-stat="vitality"
                                 class="stat-plus-btn hidden w-5 h-5 bg-red-600 hover:bg-red-500 rounded text-xs font-bold">+</button>
                         </div>
                     </div>
@@ -62,7 +62,7 @@
                         <span>🧠 Intellect:</span>
                         <div class="flex items-center gap-1">
                             <span id="stat-intl" class="text-blue-400">5</span>
-                            <button onclick="allocateStat('intellect')"
+                            <button data-action="allocate-stat" data-stat="intellect"
                                 class="stat-plus-btn hidden w-5 h-5 bg-blue-600 hover:bg-blue-500 rounded text-xs font-bold">+</button>
                         </div>
                     </div>
@@ -70,7 +70,7 @@
                         <span>📖 Wisdom:</span>
                         <div class="flex items-center gap-1">
                             <span id="stat-wis" class="text-purple-400">5</span>
-                            <button onclick="allocateStat('wisdom')"
+                            <button data-action="allocate-stat" data-stat="wisdom"
                                 class="stat-plus-btn hidden w-5 h-5 bg-purple-600 hover:bg-purple-500 rounded text-xs font-bold">+</button>
                         </div>
                     </div>
@@ -107,13 +107,13 @@
 
 <!-- Inventory Panel (Combined with Equipment) -->
 <div id="inventory-panel" class="fixed inset-0 z-[2000] hidden">
-    <div class="absolute inset-0 bg-black/70" onclick="closeMenu()"></div>
+    <div class="absolute inset-0 bg-black/70" data-action="close-menu"></div>
     <div
         class="absolute inset-x-3 top-12 bottom-12 menu-panel rounded-2xl overflow-hidden flex flex-col max-w-lg mx-auto">
         <div class="p-4 border-b border-purple-900/50 flex justify-between items-center">
             <h2 class="text-xl font-bold rpg-font text-purple-300">Equipment <span id="header-info-inventory"
                     class="text-xs text-purple-300/50 font-mono ml-2 font-normal"></span></h2>
-            <button onclick="closeMenu()" class="text-2xl hover:text-purple-400">✕</button>
+            <button data-action="close-menu" class="text-2xl hover:text-purple-400">✕</button>
         </div>
 
         <!-- Equipment Section with Character -->
@@ -122,19 +122,19 @@
                 <!-- Left Equipment Column -->
                 <div class="flex flex-col gap-2">
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="sword"
-                        onclick="handleEquipSlot('sword')">
+                        data-action="handle-equip-slot" data-slot-type="sword">
                         <span id="equip-sword-icon" class="text-xl">⚔️</span>
                     </div>
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="belt"
-                        onclick="handleEquipSlot('belt')">
+                        data-action="handle-equip-slot" data-slot-type="belt">
                         <span id="equip-belt-icon" class="text-xl">🥋</span>
                     </div>
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="armor"
-                        onclick="handleEquipSlot('armor')">
+                        data-action="handle-equip-slot" data-slot-type="armor">
                         <span id="equip-armor-icon" class="text-xl">🦺</span>
                     </div>
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="gloves"
-                        onclick="handleEquipSlot('gloves')">
+                        data-action="handle-equip-slot" data-slot-type="gloves">
                         <span id="equip-gloves-icon" class="text-xl">🧤</span>
                     </div>
                 </div>
@@ -142,7 +142,7 @@
                 <!-- Character Image -->
                 <div class="flex flex-col gap-2">
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="helmet"
-                        onclick="handleEquipSlot('helmet')">
+                        data-action="handle-equip-slot" data-slot-type="helmet">
                         <span id="equip-helmet-icon" class="text-xl">🪖</span>
                     </div>
                     <div
@@ -154,11 +154,11 @@
                 <!-- Right Equipment Column -->
                 <div class="flex flex-col gap-2">
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="shield"
-                        onclick="handleEquipSlot('shield')">
+                        data-action="handle-equip-slot" data-slot-type="shield">
                         <span id="equip-shield-icon" class="text-xl">🛡️</span>
                     </div>
                     <div class="item-slot empty" style="width: 50px; height: 50px;" data-slot="boots"
-                        onclick="handleEquipSlot('boots')">
+                        data-action="handle-equip-slot" data-slot-type="boots">
                         <span id="equip-boots-icon" class="text-xl">👢</span>
                     </div>
                 </div>
@@ -205,14 +205,10 @@
 
         <!-- Inventory Filters -->
         <div class="flex gap-2 p-2 border-b border-purple-900/50 overflow-x-auto">
-            <button onclick="filterInventory('all')" class="px-3 py-1 bg-purple-700 rounded text-sm inv-filter"
-                data-filter="all">All</button>
-            <button onclick="filterInventory('weapon')" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter"
-                data-filter="weapon">Weapons</button>
-            <button onclick="filterInventory('armor')" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter"
-                data-filter="armor">Armor</button>
-            <button onclick="filterInventory('consumable')" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter"
-                data-filter="consumable">Resources</button>
+            <button data-action="filter-inventory" data-filter="all" class="px-3 py-1 bg-purple-700 rounded text-sm inv-filter">All</button>
+            <button data-action="filter-inventory" data-filter="weapon" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter">Weapons</button>
+            <button data-action="filter-inventory" data-filter="armor" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter">Armor</button>
+            <button data-action="filter-inventory" data-filter="consumable" class="px-3 py-1 bg-gray-700 rounded text-sm inv-filter">Resources</button>
         </div>
 
         <!-- Inventory Grid -->
@@ -229,7 +225,7 @@
 
 <!-- Item Modal -->
 <div id="item-modal" class="fixed inset-0 z-[3000] hidden flex items-center justify-center p-4">
-    <div class="absolute inset-0 bg-black/80" onclick="closeItemModal()"></div>
+    <div class="absolute inset-0 bg-black/80" data-action="close-item-modal"></div>
     <div class="menu-panel rounded-2xl p-4 w-full max-w-sm relative">
         <div class="text-center">
             <div class="text-5xl mb-2" id="modal-item-icon">⚔️</div>

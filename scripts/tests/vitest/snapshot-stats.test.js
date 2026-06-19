@@ -5,7 +5,7 @@
  * AC1: Generating a snapshot saves pre-calculated object counts
  */
 import { describe, it, expect } from "vitest";
-import { computeSnapshotStats } from "../../../www/gameplay/snapshot-stats.js";
+import { computeSnapshotStats } from "../../../www/world/index.js";
 
 // ─── Slice 1: Empty array → zero counts ───
 describe("computeSnapshotStats", () => {

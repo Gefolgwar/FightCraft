@@ -1,25 +1,32 @@
 import { gameState } from './game-state.js';
-import { saveCharacter } from '../firebase/firebase-service.js';
-import { loadPlayerFromCloud } from '../firebase/firebase-service.js';
+import { saveCharacter } from '../firebase/index.js';
+import { loadPlayerFromCloud } from '../firebase/index.js';
 import { bus } from '../core/event-bus.js';
+import { session } from '../core/session.js';
 
 let saveTimeout = null;
 
+export function triggerSave(immediate = false) {
+    if (immediate) {
+        saveGame();
+        return;
+    }
+    if (saveTimeout) clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+        saveGame();
+    }, 5000);
+}
+
 export function initSaveSystem() {
-    window.triggerSave = (immediate = false) => {
-        if (immediate) {
-            saveGame();
-            return;
-        }
-        if (saveTimeout) clearTimeout(saveTimeout);
-        saveTimeout = setTimeout(() => {
-            saveGame();
-        }, 5000);
-    };
+    // Listen for save triggers via the event bus
+    bus.on('player:trigger-save', (opts) => {
+        const immediate = opts?.immediate || false;
+        triggerSave(immediate);
+    });
 }
 
 export async function saveGame() {
-    if (window._isSwitching) return;
+    if (session.isSwitching) return;
     const now = Date.now();
     Object.keys(gameState.inactiveMonsters).forEach((id) => {
         if (gameState.inactiveMonsters[id] < now)
@@ -39,28 +46,28 @@ export async function saveGame() {
     );
 
     const isTestMode =
-        !!(window._controllingPlayer && window._controllingPlayer.id) ||
+        !!(session.controllingPlayer && session.controllingPlayer.id) ||
         gameState.isTestPlayer === true ||
         gameState.player?.isTestPlayer === true;
 
     const targetCharId = isTestMode
-        ? ((window._controllingPlayer && window._controllingPlayer.id) ||
-           (gameState.id && gameState.id !== window._currentCharacterId ? gameState.id : null))
-        : window._currentCharacterId;
+        ? ((session.controllingPlayer && session.controllingPlayer.id) ||
+           (gameState.id && gameState.id !== session.currentCharacterId ? gameState.id : null))
+        : session.currentCharacterId;
 
     if (isTestMode) {
-        if (window._currentUserId && targetCharId) {
-            saveCharacter(window._currentUserId, targetCharId, data);
+        if (session.currentUserId && targetCharId) {
+            saveCharacter(session.currentUserId, targetCharId, data);
         }
     } else {
         localStorage.setItem("fightcraft_v3", JSON.stringify(data));
-        if (window._currentUserId && window._currentCharacterId) {
-            saveCharacter(window._currentUserId, window._currentCharacterId, data);
+        if (session.currentUserId && session.currentCharacterId) {
+            saveCharacter(session.currentUserId, session.currentCharacterId, data);
         }
     }
 
     bus.emit('player:save-requested', {
-        userId: window._currentUserId,
+        userId: session.currentUserId,
         characterId: targetCharId,
         data: data
     });

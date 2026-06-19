@@ -1,6 +1,6 @@
 // map-init.js — Map initialization, shared state, utilities
-import { gameState, setStaticMonsters } from "../core/gameState.js";
-import { CITY_ANCHORS } from "../gameplay/data.js";
+import { gameState, setStaticMonsters } from "../player/index.js";
+import { CITY_ANCHORS } from "../world/index.js";
 import { CanvasEntityLayer } from "./canvas-renderer.js";
 import { TerritoryCanvasLayer } from "./territory-canvas.js";
 
@@ -18,7 +18,6 @@ let lastPlayerPos = null;
 export const validTerritoryCells = new Set();
 
 export let otherPlayerMarkers = {};
-window._otherPlayerMarkers = otherPlayerMarkers; // expose for group proximity checks
 let arenaLayers = {}; // Active arena circles on map
 
 // Sync Throttling — Leading + Trailing Edge
@@ -114,12 +113,12 @@ export function _gameClusterIcon(cluster) {
 export async function _loadH3Modules() {
   if (_h3Spatial && _proceduralEngine) return true;
   try {
-    if (!_h3Spatial) _h3Spatial = await import("../core/h3-spatial.js");
+    if (!_h3Spatial) _h3Spatial = await import("../procedural/index.js");
     // Load the h3-js CDN library before anything tries to use H3 functions
     await _h3Spatial.ensureH3Loaded();
     if (!_proceduralEngine)
-      _proceduralEngine = await import("../core/procedural-engine.js");
-    if (!_h3Territory) _h3Territory = await import("../core/h3-territory.js");
+      _proceduralEngine = await import("../procedural/index.js");
+    if (!_h3Territory) _h3Territory = await import("../procedural/index.js");
     return true;
   } catch {
     // Modules not yet created — canvas layer will remain empty until they are
@@ -201,7 +200,7 @@ export async function initMap() {
   map.addLayer(citadelLayerGroup);
 
   // Get userName from current auth user (more reliable than gameState after refresh)
-  const { getCurrentUser } = await import("../firebase/firebase-service.js");
+  const { getCurrentUser } = await import("../firebase/index.js");
   const currentUser = getCurrentUser();
   const displayName =
     currentUser?.displayName ||
@@ -332,7 +331,7 @@ export function updateDebugCoords() {
  */
 export async function setupDynamicLoading() {
   // Determine collections
-  // const { fetchNearbyObjects } = await import('../firebase/firebase-service.js');
+  // const { fetchNearbyObjects } = await import('../firebase/index.js');
   // ... logic would go here
 }
 
@@ -431,7 +430,7 @@ function _flushPositionSync() {
   _pendingSyncPosition = null;
   lastSharedPosSync = Date.now();
 
-  import("../firebase/firebase-service.js").then(
+  import("../firebase/index.js").then(
     ({ updatePlayerLocationRTDB }) => {
       updatePlayerLocationRTDB(lat, lng);
     },
@@ -442,13 +441,13 @@ function _flushPositionSync() {
 export async function updateVisibility() {
   console.log("🔄 Updating visibility (5km boundary crossed)");
   const { fetchSpawnedObjectsOnce } =
-    await import("../firebase/firebase-service.js");
+    await import("../firebase/index.js");
   const objects = await fetchSpawnedObjectsOnce(true);
 
   const monsters = objects.filter((o) => o.type === "monster");
   setStaticMonsters(monsters);
 
-  const { renderStaticMonsters } = await import("./markers.js");
+  const { renderStaticMonsters } = await import("./monster-markers.js");
   renderStaticMonsters(true);
 
   const { addExternalPOIs, renderPOIs } = await import("./poi-render.js");
@@ -465,7 +464,7 @@ export async function updateVisibility() {
  * Update the player's interaction radius circle.
  * Called from gameState.js when Wisdom changes.
  */
-window.updatePlayerInteractionRadius = function (newRadius) {
+export function updatePlayerInteractionRadius(newRadius) {
   if (playerRangeCircle) {
     playerRangeCircle.setRadius(newRadius);
     console.log(`⭕ Map Circle Updated: ${newRadius}m`);
@@ -484,4 +483,4 @@ window.updatePlayerInteractionRadius = function (newRadius) {
       },
     ).addTo(map);
   }
-};
+}

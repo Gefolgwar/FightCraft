@@ -36,7 +36,8 @@ export {
     moveItemToStorage,
     retrieveItemFromStorage,
     depositGold,
-    withdrawGold
+    withdrawGold,
+    showVaultDialog
 } from './modals.js';
 
 export {

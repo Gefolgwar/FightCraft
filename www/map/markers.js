@@ -1,10 +1,12 @@
 // markers.js — Player marker creation, updates, avatar
 import {
   gameState,
-} from "../core/gameState.js";
+} from "../player/index.js";
 import {
   map, playerMarker, otherPlayerMarkers,
 } from "./map-init.js";
+import { session } from "../core/session.js";
+import { bus } from "../core/event-bus.js";
 
 // ==================== MULTIPLAYER ====================
 
@@ -43,9 +45,9 @@ export function updateOtherPlayers(players) {
 
   // Get current controlled character ID
   const currentCharId =
-    window._currentlyPlayingCharacterId ||
-    window._currentCharacterId ||
-    (window._controllingPlayer ? window._controllingPlayer.id : null);
+    session.currentlyPlayingCharacterId ||
+    session.currentCharacterId ||
+    (session.controllingPlayer ? session.controllingPlayer.id : null);
 
   const activeIds = new Set(
     players.filter((p) => p.id !== currentCharId).map((p) => p.id),
@@ -266,7 +268,7 @@ export function createPlayerMarker(
   marker.on("click", async () => {
     const currentStatus = marker.options.playerData?.status || "idle";
     if (currentStatus === "in_combat") {
-      import("../auth-ui/ui-controller.js").then((m) =>
+      import("../ui/index.js").then((m) =>
         m.showNotification("⚔️ This player is in combat!", "warning"),
       );
       return;
@@ -281,7 +283,7 @@ export function createPlayerMarker(
     const dist = turf.distance(from, to, { units: "kilometers" }) * 1000;
 
     if (dist > 50) {
-      import("../auth-ui/ui-controller.js").then((m) =>
+      import("../ui/index.js").then((m) =>
         m.showNotification(`❌ Too far! (${Math.round(dist)}m)`, "warning"),
       );
       return;
@@ -293,7 +295,7 @@ export function createPlayerMarker(
     const isSameGroup =
       myGroupId && latestGroupId && latestGroupId === myGroupId;
 
-    import("../gameplay/pvp.js").then((m) => {
+    import("../combat/index.js").then((m) => {
       if (m.showPlayerInteractionMenu) {
         m.showPlayerInteractionMenu(
           userId,
@@ -357,5 +359,6 @@ export function updatePlayerMarkerIcon(
   playerMarker.setIcon(newIcon);
 }
 
-window.updatePlayerMarkerIcon = updatePlayerMarkerIcon;
-window.updateOtherPlayers = updateOtherPlayers;
+bus.on('map:player-marker-icon-update', ({ avatar, level, name }) => {
+  updatePlayerMarkerIcon(avatar, level, name);
+});

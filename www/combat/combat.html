@@ -6,11 +6,11 @@
         <h2 class="text-xl font-bold mb-2">Encounter!</h2>
         <p class="text-gray-400 mb-4" id="encounter-text">You encountered another player</p>
         <div class="flex gap-3">
-            <button onclick="startEncounterFight()"
+            <button data-action="pvp-action" data-action-type="fight"
                 class="flex-1 py-3 bg-red-600 hover:bg-red-500 rounded-lg font-bold">
                 ⚔️ Fight
             </button>
-            <button onclick="closeEncounter()"
+            <button data-action="pvp-action" data-action-type="flee"
                 class="flex-1 py-3 bg-gray-600 hover:bg-gray-500 rounded-lg font-bold">
                 🏃 Retreat
             </button>
@@ -146,20 +146,16 @@
             <div class="flex-1 menu-panel rounded-lg p-2">
                 <p class="text-xs text-red-400 font-bold mb-2 text-center">⚔️ ATTACK</p>
                 <div class="flex flex-col gap-1">
-                    <button onclick="selectAttackZone('head')" class="combat-zone enemy-zone text-xs py-2"
-                        data-zone="head">
+                    <button data-action="select-attack-zone" data-zone="head" class="combat-zone enemy-zone text-xs py-2">
                         🎯 Head
                     </button>
-                    <button onclick="selectAttackZone('body')" class="combat-zone enemy-zone text-xs py-2"
-                        data-zone="body">
+                    <button data-action="select-attack-zone" data-zone="body" class="combat-zone enemy-zone text-xs py-2">
                         🎯 Body
                     </button>
-                    <button onclick="selectAttackZone('body')" class="combat-zone enemy-zone text-xs py-2"
-                        data-zone="belt">
+                    <button data-action="select-attack-zone" data-zone="belt" class="combat-zone enemy-zone text-xs py-2">
                         🎯 Belt
                     </button>
-                    <button onclick="selectAttackZone('legs')" class="combat-zone enemy-zone text-xs py-2"
-                        data-zone="legs">
+                    <button data-action="select-attack-zone" data-zone="legs" class="combat-zone enemy-zone text-xs py-2">
                         🎯 Legs
                     </button>
                 </div>
@@ -169,20 +165,16 @@
             <div class="flex-1 menu-panel rounded-lg p-2">
                 <p class="text-xs text-green-400 font-bold mb-2 text-center">🛡️ DEFENSE</p>
                 <div class="flex flex-col gap-1">
-                    <button onclick="selectDefense('head-body')" class="defense-btn combat-zone text-xs py-2"
-                        data-defense="head-body">
+                    <button data-action="select-defense" data-defense="head-body" class="defense-btn combat-zone text-xs py-2">
                         Head + Body
                     </button>
-                    <button onclick="selectDefense('body-belt')" class="defense-btn combat-zone text-xs py-2"
-                        data-defense="body-belt">
+                    <button data-action="select-defense" data-defense="body-belt" class="defense-btn combat-zone text-xs py-2">
                         Body + Belt
                     </button>
-                    <button onclick="selectDefense('belt-legs')" class="defense-btn combat-zone text-xs py-2"
-                        data-defense="belt-legs">
+                    <button data-action="select-defense" data-defense="belt-legs" class="defense-btn combat-zone text-xs py-2">
                         Belt + Legs
                     </button>
-                    <button onclick="selectDefense('head-legs')" class="defense-btn combat-zone text-xs py-2"
-                        data-defense="head-legs">
+                    <button data-action="select-defense" data-defense="head-legs" class="defense-btn combat-zone text-xs py-2">
                         Head + Legs
                     </button>
                 </div>
@@ -191,12 +183,12 @@
 
         <!-- Action Buttons -->
         <div class="flex gap-2">
-            <button onclick="executeAttack()" id="attack-btn"
+            <button data-action="execute-attack" id="attack-btn"
                 class="flex-1 py-3 bg-red-700 hover:bg-red-600 rounded-lg font-bold disabled:opacity-50 transition-all"
                 disabled>
                 ⚔️ ATTACK
             </button>
-            <button onclick="fleeCombat()"
+            <button data-action="flee-combat"
                 class="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-bold transition-all">
                 🏃 Flee
             </button>
@@ -221,7 +213,7 @@
         <div id="level-up-notice" class="hidden bg-yellow-600/30 rounded-lg p-3 mb-4 border border-yellow-500">
             <p class="text-yellow-300 font-bold">🎉 LEVEL UP!</p>
         </div>
-        <button onclick="closeVictory()" class="w-full py-3 btn-action rounded-lg font-bold">Continue</button>
+        <button data-action="close-victory" class="w-full py-3 btn-action rounded-lg font-bold">Continue</button>
     </div>
 </div>
 
@@ -233,7 +225,7 @@
         <h2 class="text-2xl font-bold rpg-font text-yellow-400 mb-4">DRAW!</h2>
         <p class="text-gray-400 mb-4">Both fighters fell at the same time!</p>
         <p class="text-sm text-gray-500 mb-4">HP restored to 30%</p>
-        <button onclick="closeDraw()" class="w-full py-3 btn-action rounded-lg font-bold">Continue</button>
+        <button data-action="close-draw" class="w-full py-3 btn-action rounded-lg font-bold">Continue</button>
     </div>
 </div>
 
@@ -244,6 +236,6 @@
         <div class="text-6xl mb-4">💀</div>
         <h2 class="text-2xl font-bold rpg-font text-red-400 mb-4">DEFEAT</h2>
         <p class="text-gray-400 mb-4">You were defeated.</p>
-        <button onclick="closeDefeat()" class="w-full py-3 btn-action rounded-lg font-bold">Revive</button>
+        <button data-action="close-defeat" class="w-full py-3 btn-action rounded-lg font-bold">Revive</button>
     </div>
 </div>

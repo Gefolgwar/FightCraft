@@ -1,6 +1,6 @@
 
 import { requireAdmin } from './admin-core.js';
-import { isAdmin, getTemplates, initFirebase } from '../firebase/firebase-service.js';
+import { isAdmin, getTemplates, initFirebase } from '../firebase/index.js';
 
 async function init() {
     await requireAdmin(async () => {
@@ -55,7 +55,7 @@ async function renderMonsterTable() {
     if (templates.length === 0) {
         // Fallback to library in data.js if empty (legacy)
         try {
-            const { MONSTER_LIBRARY } = await import('../gameplay/data.js');
+            const { MONSTER_LIBRARY } = await import('../world/index.js');
             templates = MONSTER_LIBRARY.map(m => ({
                 name: m.name,
                 icon: m.icon,

@@ -1,5 +1,5 @@
-import { gameState, recalculateStats } from '../core/gameState.js';
-import { ITEMS_DB } from '../gameplay/data.js';
+import { gameState, recalculateStats, triggerSave } from '../player/index.js';
+import { ITEMS_DB } from '../world/index.js';
 import { showNotification } from './notifications.js';
 import { updateHUD } from './hud.js';
 import { formatBigInt } from './hud.js';
@@ -8,7 +8,7 @@ import { bus } from '../core/event-bus.js';
 
 
 function saveGame() {
-    if (window.triggerSave) window.triggerSave();
+    triggerSave();
 }
 
 // ==================== MENU HEADER ====================
@@ -18,8 +18,8 @@ function updateMenuHeader(menu) {
     const headerEl = document.getElementById(headerId);
 
     if (headerEl) {
-        const email = window.currentUserEmail || 'Guest';
         const p = recalculateStats();
+        const email = p.userName || 'Guest';
         const charName = p.name || 'Unknown';
         const charLevel = p.level || 1;
         const text = `${email} | ${charName} (Lv.${charLevel})`;
@@ -60,7 +60,7 @@ export function openMenu(menuId) {
     }
     if (fullMenuId === 'settings-panel') {
         refreshSettingsVisibility();
-        import('../firebase/firebase-service.js').then(({ getCurrentUser }) => {
+        import('../firebase/index.js').then(({ getCurrentUser }) => {
             const user = getCurrentUser();
             const input = document.getElementById('settings-nickname');
             if (user && input) {
@@ -69,7 +69,7 @@ export function openMenu(menuId) {
         });
     }
     if (fullMenuId === 'statistics-panel') {
-        if (window.switchStatsTab) window.switchStatsTab('me');
+        import('../combat/index.js').then(({ switchStatsTab }) => switchStatsTab?.('me'));
     }
 }
 
@@ -178,7 +178,7 @@ export function updateCharacterPanel() {
     }
 }
 
-window.allocateStat = function (statName) {
+export function allocateStat(statName) {
     if (gameState.player.statPoints > 0) {
         gameState.player.statPoints--;
         gameState.player[statName]++;
@@ -187,17 +187,22 @@ window.allocateStat = function (statName) {
         updateHUD();
         saveGame();
     }
-};
+}
 
 // ==================== SETTINGS ====================
 
 export function toggleSetting(setting) {
+    if (!setting || !(setting in gameState.settings)) return;
+
     gameState.settings[setting] = !gameState.settings[setting];
     updateSettingToggle(setting);
 
     if (setting === 'fog') {
-        document.getElementById('fog').style.display = gameState.settings.fog ? 'block' : 'none';
+        const fog = document.getElementById('fog');
+        if (fog) fog.style.display = gameState.settings.fog ? 'block' : 'none';
     }
+
+    saveGame();
 }
 
 function updateSettingToggle(setting) {
@@ -218,78 +223,20 @@ function updateSettingsPanel() {
 }
 
 export async function refreshSettingsVisibility() {
-    const { isAdmin, isModerator } = await import('../firebase/firebase-service.js');
-    const adminSettings = document.getElementById('admin-only-settings');
-    const advancedAdmin = document.getElementById('debug-advanced-admin');
-
+    const { isAdmin, isModerator } = await import('../firebase/index.js');
     const admin = isAdmin();
     const mod = isModerator();
 
-    if (adminSettings) {
-        if (admin || mod) {
-            adminSettings.classList.remove('hidden');
-
-            if (advancedAdmin) {
-                if (admin) {
-                    advancedAdmin.classList.remove('hidden');
-                } else {
-                    advancedAdmin.classList.add('hidden');
-                }
-            }
-        } else {
-            adminSettings.classList.add('hidden');
-        }
-    }
-}
-
-// ==================== NICKNAME ====================
-
-window.updateNickname = async function () {
-    const input = document.getElementById('settings-nickname');
-    const newName = input.value.trim();
-
-    if (!newName || newName.length < 3) {
-        showNotification('Name must be 3+ chars', 'warning');
-        return;
-    }
-
-    showNotification('Updating profile...', 'info');
-
-    try {
-        const { updateUserProfile } = await import('../firebase/firebase-service.js');
-        const success = await updateUserProfile(newName);
-
-        if (success) {
-            showNotification('✅ Nickname updated!', 'success');
-            gameState.player.name = newName;
-
-            const { playerMarker } = await import('../map/map.js');
-            if (playerMarker && playerMarker.getTooltip()) {
-                playerMarker.setTooltipContent(`
-                    <div class="text-xs">
-                        <div class="font-bold">${newName}</div>
-                        <div>Lv.${gameState.player.level || 1}</div>
-                    </div>
-                `);
-            }
-        } else {
-            showNotification('❌ Update failed', 'error');
-        }
-    } catch (e) {
-        console.error(e);
-        showNotification('Error updating', 'error');
-    }
-};
-
-window.refreshSettingsVisibility = async function () {
-    const { isAdmin } = await import('../firebase/firebase-service.js');
-    const { gameState } = await import('../core/gameState.js');
-    const admin = isAdmin();
-
     const settingsAdmin = document.getElementById('admin-only-settings');
     if (settingsAdmin) {
-        if (admin) settingsAdmin.classList.remove('hidden');
+        if (admin || mod) settingsAdmin.classList.remove('hidden');
         else settingsAdmin.classList.add('hidden');
+    }
+
+    const advancedAdmin = document.getElementById('debug-advanced-admin');
+    if (advancedAdmin) {
+        if (admin) advancedAdmin.classList.remove('hidden');
+        else advancedAdmin.classList.add('hidden');
     }
 
     const mpOverlay = document.getElementById('mp-admin-overlay');
@@ -307,26 +254,106 @@ window.refreshSettingsVisibility = async function () {
             if (panel) panel.classList.add('hidden');
         }
     }
-};
+}
 
-window.toggleJoystick = function () {
+// ==================== NICKNAME ====================
+
+export async function updateNickname() {
+    const input = document.getElementById('settings-nickname');
+    const newName = input?.value.trim() || '';
+
+    if (!newName || newName.length < 3) {
+        showNotification('Name must be 3+ chars', 'warning');
+        return;
+    }
+
+    showNotification('Updating profile...', 'info');
+
+    try {
+        const { updateUserProfile } = await import('../firebase/index.js');
+        const success = await updateUserProfile(newName);
+
+        if (success) {
+            showNotification('✅ Nickname updated!', 'success');
+            gameState.player.name = newName;
+
+            const { playerMarker } = await import('../map/index.js');
+            if (playerMarker && playerMarker.getTooltip()) {
+                playerMarker.setTooltipContent(`
+                    <div class="text-xs">
+                        <div class="font-bold">${newName}</div>
+                        <div>Lv.${gameState.player.level || 1}</div>
+                    </div>
+                `);
+            }
+        } else {
+            showNotification('❌ Update failed', 'error');
+        }
+    } catch (e) {
+        console.error(e);
+        showNotification('Error updating', 'error');
+    }
+}
+
+export function toggleJoystick() {
     const joystick = document.getElementById('joystick-container');
     if (joystick) {
         joystick.classList.toggle('hidden');
         showNotification(joystick.classList.contains('hidden') ? '🕹️ Joystick hidden' : '🕹️ Joystick visible', 'info');
     }
-};
+}
 
-// Window exports
-window.openMenu = openMenu;
-window.closeMenu = closeMenu;
-window.toggleSetting = toggleSetting;
-window.updateCharacterPanel = updateCharacterPanel;
+// Delegated click handler for UI panel/HUD actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.dataset.action;
+    switch (action) {
+        case 'open-menu': {
+            openMenu(actionEl.dataset.menu);
+            break;
+        }
+        case 'close-menu': {
+            closeMenu();
+            break;
+        }
+        case 'toggle-setting': {
+            toggleSetting(actionEl.dataset.setting);
+            break;
+        }
+        case 'toggle-joystick': {
+            toggleJoystick();
+            break;
+        }
+        case 'update-nickname': {
+            updateNickname();
+            break;
+        }
+        case 'logout': {
+            import('../firebase/index.js').then(({ logout }) => logout());
+            break;
+        }
+        case 'open-url': {
+            const url = actionEl.dataset.url;
+            if (url) window.location.href = url;
+            break;
+        }
+        case 'allocate-stat': {
+            allocateStat(actionEl.dataset.stat);
+            break;
+        }
+    }
+});
 
 // Subscribe to inventory changes (Event Bus)
 bus.on('player:inventory-changed', () => {
     updateEquipmentDisplay();
     updateInventoryStats();
     renderInventory();
+});
+
+bus.on('ui:character-panel-refresh', () => {
+    updateCharacterPanel();
 });
 

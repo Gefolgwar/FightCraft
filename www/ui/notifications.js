@@ -1,4 +1,4 @@
-import { gameState } from '../core/gameState.js';
+import { gameState } from '../player/index.js';
 import { bus } from '../core/event-bus.js';
 
 let eventLog = [];
@@ -77,14 +77,23 @@ export function updateEventLogDisplay() {
 
 export function toggleEventLog() {
     const panel = document.getElementById('event-log-panel');
-    panel.classList.toggle('hidden');
+    if (panel) panel.classList.toggle('hidden');
 }
 
 export function clearEventLog() {
-    document.getElementById('event-log-content').innerHTML = '';
+    const content = document.getElementById('event-log-content');
+    if (content) content.innerHTML = '';
 }
 
-window.showNotification = showNotification;
-window.addEventLog = addEventLog;
-window.toggleEventLog = toggleEventLog;
-window.clearEventLog = clearEventLog;
+// Delegated click handler for Event Log actions
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.dataset.action;
+    if (action === 'toggle-event-log') {
+        toggleEventLog();
+    } else if (action === 'clear-event-log') {
+        clearEventLog();
+    }
+});

@@ -1,13 +1,15 @@
-import { gameState } from '../core/gameState.js';
-import { saveGame } from '../core/app.js';
-import { ITEMS_DB } from '../gameplay/data.js';
-import { showNotification, updateHUD } from '../auth-ui/ui-controller.js';
+import { gameState, saveGame } from '../player/index.js';
+import { ITEMS_DB } from '../world/index.js';
+import { showNotification, updateHUD, showVaultDialog } from '../ui/index.js';
+import { startCombat } from '../combat/index.js';
 import { map, getDistance, poiCluster } from './map-init.js';
+import { session } from '../core/session.js';
 
 // POI State
 let nearbyPOIs = [];
 let poiMarkers = [];
 let lastFetchPos = null;
+let activeCastleDialogCastle = null;
 const FETCH_RADIUS = 500; // Reduced to 500m radius
 const VISIBLE_RADIUS = 50000; // Show shops/castles within 50km (effectively global)
 const MAX_VISIBLE_CASTLES = 999; // Essentially unlimited
@@ -111,7 +113,7 @@ export function renderPOIs(center) {
         const isCastle = poi.type === 'castle';
         const ownerName = poi.ownerName;
         const isCaptured = isCastle && ownerName;
-        const isMine = isCaptured && poi.ownerId === window._currentUserId;
+        const isMine = isCaptured && poi.ownerId === session.currentUserId;
 
         // PRIORITIZE icon from database object
         let iconChar = poi.icon;
@@ -207,10 +209,7 @@ export function renderPOIs(center) {
 
             const interactionRadius = gameState.player.interactionRadius || 25;
             if (getDistance(gameState.player.position.lat, gameState.player.position.lng, poi.lat, poi.lng) <= interactionRadius) {
-                if (isVault) {
-                    if (window.showVaultDialog) window.showVaultDialog(poi);
-                    else showNotification("Vault dialog not found", "error");
-                }
+                if (isVault) showVaultDialog(poi);
                 else if (isCastle) showCastleDialog(poi);
                 else showShopMenu(poi);
             } else {
@@ -233,6 +232,7 @@ export function renderPOIs(center) {
 
 export function showCastleDialog(castle) {
     const castleLevel = castle.level || 1;
+    activeCastleDialogCastle = castle;
     let dialog = document.getElementById('poi-dialog');
     if (!dialog) {
         dialog = document.createElement('div');
@@ -243,7 +243,7 @@ export function showCastleDialog(castle) {
 
     const ownerName = castle.ownerName;
     const isCaptured = !!ownerName;
-    const isMine = isCaptured && castle.ownerId === window._currentUserId;
+    const isMine = isCaptured && castle.ownerId === session.currentUserId;
 
     let ownerText = isMine ? `<p class="text-blue-400 text-xs font-bold mb-4">⭐ This is YOUR castle</p>` :
         (isCaptured ? `<p class="text-red-400 text-xs font-bold mb-4">🚩 Captured by ${ownerName}</p>` :
@@ -280,37 +280,39 @@ export function showCastleDialog(castle) {
             </div>
 
             <div class="flex flex-col gap-3">
-                <button id="attack-castle-btn" class="py-4 ${buttonClass} rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg transition-all">${buttonText}</button>
-                <button onclick="document.getElementById('poi-dialog').classList.add('hidden')" class="py-3 text-gray-400 hover:text-white uppercase text-[10px] font-bold">Leave</button>
+                <button id="attack-castle-btn" data-action="attack-castle" class="py-4 ${buttonClass} rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg transition-all">${buttonText}</button>
+                <button data-action="close-poi-dialog" class="py-3 text-gray-400 hover:text-white uppercase text-[10px] font-bold">Leave</button>
             </div>
         </div>
     `;
 
     dialog.classList.remove('hidden');
 
-    document.getElementById('attack-castle-btn').onclick = async () => {
-        // No action needed if already mine (button is disabled)
-        dialog.classList.add('hidden');
-        const guard = {
-            id: 'guard_' + castle.id,
-            name: 'Castle Guardian',
-            icon: '🛡️',
-            class: 'champion',
-            level: castleLevel,
-            maxHp: 50 + (castleLevel * 20),
-            hp: 50 + (castleLevel * 20),
-            damage: 5 + (castleLevel * 3),
-            defense: castleLevel * 2,
-            xpReward: castleLevel * 50,
-            goldReward: castleLevel * 20,
-            isCastleGuard: true,
-            castleId: castle.id,
-            castleName: castle.name,
-            lat: castle.lat,
-            lng: castle.lng
-        };
-        if (window.startCombat) window.startCombat(guard, true);
-    };
+}
+
+function attackActiveCastle() {
+    if (!activeCastleDialogCastle) return;
+    const castle = activeCastleDialogCastle;
+    const castleLevel = castle.level || 1;
+    document.getElementById('poi-dialog')?.classList.add('hidden');
+    startCombat({
+        id: 'guard_' + castle.id,
+        name: 'Castle Guardian',
+        icon: '🛡️',
+        class: 'champion',
+        level: castleLevel,
+        maxHp: 50 + (castleLevel * 20),
+        hp: 50 + (castleLevel * 20),
+        damage: 5 + (castleLevel * 3),
+        defense: castleLevel * 2,
+        xpReward: castleLevel * 50,
+        goldReward: castleLevel * 20,
+        isCastleGuard: true,
+        castleId: castle.id,
+        castleName: castle.name,
+        lat: castle.lat,
+        lng: castle.lng
+    }, true);
 }
 
 export function showShopMenu(shop) {
@@ -339,11 +341,7 @@ export function showShopMenu(shop) {
         const price = (item.rarity === 'common' ? 20 : item.rarity === 'uncommon' ? 50 : 150);
         return `
                         <div class="flex items-center justify-between p-3 bg-gray-900/50 rounded-xl border border-gray-800 hover:border-purple-500/50 transition-colors group relative"
-                             onmousedown="window.showItemPreview(event, '${id}')"
-                             onmouseup="window.hideItemPreview()"
-                             onmouseleave="window.hideItemPreview()"
-                             ontouchstart="window.showItemPreview(event, '${id}')"
-                             ontouchend="window.hideItemPreview()">
+                             data-item-preview-id="${id}">
                             <div class="flex items-center gap-3">
                                 <div class="relative">
                                     <span class="text-3xl group-hover:scale-110 transition-transform block">${item.icon}</span>
@@ -354,20 +352,20 @@ export function showShopMenu(shop) {
                                     <p class="text-[10px] text-yellow-500 font-bold">💰 ${price} Gold</p>
                                 </div>
                             </div>
-                            <button onclick="window.buyItem('${id}', ${price})" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg shadow-purple-900/20">Buy</button>
+                            <button data-action="buy-shop-item" data-item-id="${id}" data-price="${price}" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg shadow-purple-900/20">Buy</button>
                         </div>
                     `;
     }).join('')}
             </div>
 
-            <button onclick="document.getElementById('poi-dialog').classList.add('hidden')" class="w-full py-3 bg-gray-800 hover:bg-gray-700 rounded-xl font-bold uppercase text-xs text-gray-400">Exit Shop</button>
+            <button data-action="close-poi-dialog" class="w-full py-3 bg-gray-800 hover:bg-gray-700 rounded-xl font-bold uppercase text-xs text-gray-400">Exit Shop</button>
         </div>
     `;
 
     dialog.classList.remove('hidden');
 }
 
-window.showItemPreview = (event, itemId) => {
+export function showItemPreview(event, itemId) {
     const item = ITEMS_DB[itemId];
     if (!item) return;
 
@@ -411,14 +409,14 @@ window.showItemPreview = (event, itemId) => {
     tooltip.style.left = `${Math.max(10, Math.min(window.innerWidth - 210, x - 100))}px`;
     tooltip.style.top = `${y - tooltip.offsetHeight - 20}px`;
     tooltip.classList.remove('hidden');
-};
+}
 
-window.hideItemPreview = () => {
+export function hideItemPreview() {
     const tooltip = document.getElementById('item-preview-tooltip');
     if (tooltip) tooltip.classList.add('hidden');
-};
+}
 
-window.buyItem = (itemId, price) => {
+export function buyItem(itemId, price) {
     if (gameState.player.gold < price) {
         showNotification("Not enough gold!", "error");
         return;
@@ -432,8 +430,36 @@ window.buyItem = (itemId, price) => {
     showNotification(`Purchased: ${ITEMS_DB[itemId].name}`, "success");
     updateHUD();
     saveGame();
-};
+}
 
-// Export for global access
-window.showCastleDialog = showCastleDialog;
-window.showShopMenu = showShopMenu;
+document.addEventListener('click', (event) => {
+    const actionEl = event.target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+
+    if (action === 'close-poi-dialog') {
+        document.getElementById('poi-dialog')?.classList.add('hidden');
+    } else if (action === 'attack-castle') {
+        attackActiveCastle();
+    } else if (action === 'buy-shop-item') {
+        buyItem(actionEl.dataset.itemId, Number(actionEl.dataset.price));
+    }
+});
+
+document.addEventListener('mousedown', (event) => {
+    const itemEl = event.target.closest('[data-item-preview-id]');
+    if (itemEl) showItemPreview(event, itemEl.dataset.itemPreviewId);
+});
+
+document.addEventListener('mouseup', hideItemPreview);
+
+document.addEventListener('mouseout', (event) => {
+    if (event.target.closest('[data-item-preview-id]')) hideItemPreview();
+});
+
+document.addEventListener('touchstart', (event) => {
+    const itemEl = event.target.closest('[data-item-preview-id]');
+    if (itemEl) showItemPreview(event, itemEl.dataset.itemPreviewId);
+}, { passive: true });
+
+document.addEventListener('touchend', hideItemPreview);

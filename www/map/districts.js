@@ -1,7 +1,9 @@
 import { OverpassService } from "./overpass-service.js";
-import { gameState } from "../core/gameState.js";
+import { gameState } from "../player/index.js";
 import { isPointInPolygon } from "../core/geometry-utils.js";
-import { CITY_ANCHORS } from "../gameplay/data.js";
+import { CITY_ANCHORS } from "../world/index.js";
+import { updateDistrictHUD } from "../ui/index.js";
+import { openCitadelMenu } from "./kingdom.js";
 import {
   getTerritoryZones,
   getGlobalOwner,
@@ -26,9 +28,6 @@ export function initDistricts(mapInstance) {
 
   // Create a LayerGroup to hold all district elements (polygons, labels, citadels)
   districtLayers = L.layerGroup().addTo(mapRef);
-
-  // Expose toggle function globally for the UI button
-  window.toggleDistrictVisibility = toggleDistrictVisibility;
 
   // Initial load based on player position
   if (gameState.player && gameState.player.position) {
@@ -217,7 +216,7 @@ export async function fetchAndDrawDistricts(lat, lng) {
         );
         if (current) {
           gameState.currentDistrict = current;
-          if (window.updateDistrictHUD) window.updateDistrictHUD();
+          if (updateDistrictHUD) updateDistrictHUD();
         }
       }
 
@@ -261,7 +260,7 @@ export async function fetchAndDrawDistricts(lat, lng) {
       );
       if (current) {
         gameState.currentDistrict = current;
-        if (window.updateDistrictHUD) window.updateDistrictHUD();
+        if (updateDistrictHUD) updateDistrictHUD();
       }
     }
   } catch (e) {
@@ -342,8 +341,8 @@ export function renderDistricts(districts) {
 
         citadel.on('click', () => {
             console.log(`🏰 Citadel Debug | ID: ${d.id} | Coords: ${d.center.lat}, ${d.center.lng}`);
-            if (window.openCitadelMenu) {
-                window.openCitadelMenu(d.name, d.kingName || "None");
+            if (openCitadelMenu) {
+                openCitadelMenu(d.name, d.kingName || "None");
             }
         });
         districtLayers.addLayer(citadel);

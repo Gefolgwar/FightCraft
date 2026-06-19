@@ -1,14 +1,17 @@
-﻿import { gameState } from "../core/gameState.js";
-import { saveGame } from "../core/app.js";
+﻿import { gameState, saveGame } from "../player/index.js";
 import { getDistrictByCoords, refreshDistricts } from "./districts.js";
 import {
   showNotification,
   addEventLog,
   updateHUD,
-} from "../auth-ui/ui-controller.js";
+  updateDistrictHUD,
+  openStorage,
+} from "../ui/index.js";
 import { getDistance } from "./map-init.js";
-import { claimCastle } from "../firebase/firebase-service.js";
+import { claimCastle } from "../firebase/index.js";
 import { getCitadels, setCitadels } from "./territory-service.js";
+
+let activeCitadelDistrict = null;
 
 // ==================== KINGDOM MANAGER ====================
 
@@ -38,6 +41,7 @@ export function checkCitadelProximity() {
   }
 
   const district = gameState.currentDistrict;
+  activeCitadelDistrict = district;
   // Support new dynamic structure (center) or old structure (citadel object)
   const targetPos = district.citadel || district.center;
   const targetName = district.citadel
@@ -100,8 +104,7 @@ export function openCitadelMenu() {
   if (isKing) {
     statusText.textContent = "You are the King of this district.";
     actionBtn.textContent = "Manage Taxes";
-    actionBtn.onclick = () =>
-      showNotification("Tax management coming soon!", "info");
+    actionBtn.dataset.action = "citadel-tax-management";
     actionBtn.className =
       "w-full py-3 bg-blue-600 rounded-lg font-bold hover:bg-blue-500";
 
@@ -110,7 +113,7 @@ export function openCitadelMenu() {
     storageBtn.className =
       "w-full mt-2 py-3 bg-green-700 rounded-lg font-bold hover:bg-green-600";
     storageBtn.textContent = "📦 Open Safe Storage";
-    storageBtn.onclick = () => window.openStorage();
+    storageBtn.dataset.action = "open-storage";
     if (!document.getElementById("citadel-storage-btn")) {
       storageBtn.id = "citadel-storage-btn";
       actionBtn.parentNode.insertBefore(storageBtn, actionBtn.nextSibling);
@@ -118,13 +121,13 @@ export function openCitadelMenu() {
   } else if (hasKing) {
     statusText.textContent = `Controlled by ${district.kingName}. Win rate: 65%`;
     actionBtn.textContent = "⚔️ Challenge for the Throne";
-    actionBtn.onclick = () => showChallengeDialog(district);
+    actionBtn.dataset.action = "challenge-throne";
     actionBtn.className =
       "w-full py-3 bg-red-600 rounded-lg font-bold hover:bg-red-500 animate-pulse";
   } else {
     statusText.textContent = "This district has no ruler!";
     actionBtn.textContent = "👑 Claim Throne";
-    actionBtn.onclick = () => claimThrone(district);
+    actionBtn.dataset.action = "claim-throne";
     actionBtn.className =
       "w-full py-3 bg-yellow-600 rounded-lg font-bold hover:bg-yellow-500";
   }
@@ -199,7 +202,7 @@ function startKingBossFight(district) {
   };
 
   // Use existing combat system
-  import("../gameplay/combat.js").then(({ startCombat }) => {
+  import("../combat/index.js").then(({ startCombat }) => {
     startCombat(kingBoss);
   });
 }
@@ -265,10 +268,19 @@ async function claimThrone(district) {
 
     closeCitadelMenu();
     refreshDistricts();
-    if (window.updateDistrictHUD) window.updateDistrictHUD();
+    if (updateDistrictHUD) updateDistrictHUD();
   }
 }
 
-// Expose to window
-window.openCitadelMenu = openCitadelMenu;
-window.closeCitadelMenu = closeCitadelMenu;
+// Delegated click handler for citadel menu
+document.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    if (action === 'open-citadel-menu') openCitadelMenu();
+    else if (action === 'close-citadel-menu') closeCitadelMenu();
+    else if (action === 'citadel-tax-management') showNotification("Tax management coming soon!", "info");
+    else if (action === 'challenge-throne' && activeCitadelDistrict) showChallengeDialog(activeCitadelDistrict);
+    else if (action === 'claim-throne' && activeCitadelDistrict) claimThrone(activeCitadelDistrict);
+    else if (action === 'open-storage') openStorage();
+});

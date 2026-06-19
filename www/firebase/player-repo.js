@@ -2,8 +2,8 @@
 // Owns: player/character CRUD, leaderboard, database cleanup
 
 import { db, auth, currentUser, doc, setDoc, getDoc, getDocs, deleteDoc, updateDoc, collection, collectionGroup, query, where, writeBatch, serverTimestamp, monitoredGetDoc, monitoredGetDocs, fastHash } from './firebase-init.js';
-import { gameState, recalculateStats } from '../core/gameState.js';
-import { showNotification, addEventLog } from '../auth-ui/ui-controller.js';
+import { gameState, recalculateStats } from '../player/index.js';
+import { showNotification, addEventLog } from '../ui/index.js';
 import { isAdmin } from './auth-service.js';
 import { trackUsage, getUsageStatsFC } from './rtdb-service.js';
 import { bus } from '../core/event-bus.js';
@@ -451,9 +451,7 @@ export async function saveCharacter(userId, characterId, characterData) {
     console.log(`💾 Character saved: ${characterId}`);
   } catch (error) {
     console.error("Error saving character:", error);
-    if (window.addEventLog) {
-      window.addEventLog("Save failed: " + error.message, "error");
-    }
+    addEventLog("Save failed: " + error.message, "error");
   }
 }
 

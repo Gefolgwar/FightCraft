@@ -15,9 +15,11 @@ mockBrowserGlobals();
 // Pre-mock Firebase so any transitive import of firebase-service.js is safe
 vi.mock('@www/firebase/firebase-service.js', () => mockFirebaseService());
 vi.mock('../../../www/firebase/firebase-service.js', () => mockFirebaseService());
+vi.mock('@www/firebase/index.js', () => mockFirebaseService());
+vi.mock('../../../www/firebase/index.js', () => mockFirebaseService());
 
 // Pre-mock DOM-dependent modules that are transitively imported
-vi.mock('@www/auth-ui/ui-controller.js', () => ({
+vi.mock('@www/ui/index.js', () => ({
   showNotification: vi.fn(),
   addEventLog: vi.fn(),
   updateHUD: vi.fn(),
@@ -28,19 +30,6 @@ vi.mock('@www/auth-ui/ui-controller.js', () => ({
   refreshPlayersList: vi.fn(),
   updateMultiplayerDebugUI: vi.fn(),
   refreshSettingsVisibility: vi.fn(),
-}));
-
-vi.mock('@www/map/map.js', () => ({
-  getDistance: vi.fn(() => 0),
-  renderStaticMonsters: vi.fn(),
-  isInsideArena: vi.fn(() => true),
-  initMap: vi.fn(),
-  updatePlayerPosition: vi.fn(),
-  updateOtherPlayers: vi.fn(),
-  updateDebugCoords: vi.fn(),
-  centerOnPlayer: vi.fn(),
-  updateArenas: vi.fn(),
-  renderArena: vi.fn(),
 }));
 
 // Pre-mock the new map sub-modules so transitive imports in other tests are safe
@@ -75,6 +64,7 @@ vi.mock('@www/map/index.js', () => ({
   calculateFogRadius: vi.fn(() => 180),
   metersToPixels: vi.fn(() => 100),
   updateFog: vi.fn(),
+  updatePlayerInteractionRadius: vi.fn(),
 }));
 
 vi.mock('@www/core/app.js', () => ({

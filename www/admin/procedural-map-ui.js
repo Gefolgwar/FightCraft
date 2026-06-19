@@ -4,11 +4,11 @@ import {
   invalidateCitadelCache,
   generateViewportObjects,
   getViewportKey,
-} from "../core/procedural-world-renderer.js";
-import { generateZonesForCity, zonesToGeoJSON } from "../core/zone-engine.js";
-import { clearCellCityCache } from "../core/procedural-engine-v2.js";
-import { ensureH3Loaded } from "../core/h3-spatial.js";
-import { getTemplates } from "../firebase/firebase-service.js";
+} from "../procedural/index.js";
+import { generateZonesForCity, zonesToGeoJSON } from "../procedural/index.js";
+import { clearCellCityCache } from "../procedural/index.js";
+import { ensureH3Loaded } from "../procedural/index.js";
+import { getTemplates } from "../firebase/index.js";
 
 // Internal map state
 let map;
@@ -175,7 +175,18 @@ export async function initProceduralMap(containerId, options = {}) {
 }
 
 export function setRecipe(recipe) {
-  currentRecipe = { ...currentRecipe, ...recipe };
+  currentRecipe = {
+    ...currentRecipe,
+    ...recipe,
+    densityRatios: {
+      ...currentRecipe.densityRatios,
+      ...(recipe.densityRatios || {}),
+    },
+    layers: {
+      ...currentRecipe.layers,
+      ...(recipe.layers || {}),
+    },
+  };
 }
 
 export function toggleVisibility(layerName, isVisible) {
@@ -306,6 +317,10 @@ export async function generateWorld() {
   updateStats("citadels", worldCitadels.length);
   updateStats("total", worldCitadels.length);
   updateStats("cities", cities.length);
+  if (worldCitadels.length > 0) {
+    const first = worldCitadels[0];
+    map.setView([first.lat, first.lng], Math.max(map.getZoom(), 10));
+  }
 
   log(
     `✅ ${worldCitadels.length} citadels generated in ${genTime}ms for ${cities.length} cities`,
@@ -349,7 +364,7 @@ export function syncCitadelsWithZoneResults(worldCitadels, zones) {
 async function loadDependencies() {
   log("Loading world cities...", "info");
   try {
-    const resp = await fetch("../gameplay/world_cities.json");
+    const resp = await fetch("../world/world_cities.json");
     cities = await resp.json();
     log(`Loaded ${cities.length} cities`, "success");
   } catch (e) {
@@ -368,7 +383,7 @@ async function loadDependencies() {
   updateStats("cities", cities.length);
 
   try {
-    const bResp = await fetch("../gameplay/world_cities_boundaries.json");
+    const bResp = await fetch("../world/world_cities_boundaries.json");
     if (bResp.ok) {
       cityBoundaries = await bResp.json();
       window._cityBoundaries = cityBoundaries;
@@ -387,7 +402,7 @@ async function loadDependencies() {
   }
 
   try {
-    const pResp = await fetch("../gameplay/world_cities_pois.json");
+    const pResp = await fetch("../world/world_cities_pois.json");
     if (pResp.ok) {
       cityPOIs = await pResp.json();
       window._cityPOIs = cityPOIs;
@@ -488,7 +503,10 @@ function renderZones() {
   if (!visibility.district || worldCitadels.length === 0) return;
 
   const zoom = map.getZoom();
-  if (zoom < 10) return;
+  if (zoom < 10) {
+    log("Zoom in to level 10+ to render territory hexagons", "info");
+    return;
+  }
 
   const bounds = map.getBounds();
   const boundsObj = {

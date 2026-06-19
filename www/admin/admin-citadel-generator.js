@@ -1,7 +1,7 @@
 import { OverpassService } from "../map/overpass-service.js";
 import { generateCityTerritory } from "../map/territory-service.js";
-import { CITY_ANCHORS } from "../gameplay/data.js";
-import { createRNG, hashSeed } from "../gameplay/zone-generator.js";
+import { CITY_ANCHORS } from "../world/index.js";
+import { createRNG, hashSeed } from "../procedural/index.js";
 
 /**
  * Ensures Turf is loaded on window

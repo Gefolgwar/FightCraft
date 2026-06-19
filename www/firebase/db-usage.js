@@ -1,4 +1,4 @@
-import { getUsageStatsFC, clearUsageStatsFC, isAdmin, initFirebase } from './firebase-service.js';
+import { getUsageStatsFC, clearUsageStatsFC, isAdmin, initFirebase } from './index.js';
 import { AdminBundler } from '../admin/admin-bundler.js?v=debug_b7';
 
 let chart = null;

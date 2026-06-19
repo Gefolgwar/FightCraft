@@ -1,8 +1,9 @@
 // territory.js — H3 territory system: citadel markers, zone rendering, Voronoi computation
-import { gameState } from "../core/gameState.js";
-import { showNotification } from "../auth-ui/ui-controller.js";
+import { gameState } from "../player/index.js";
+import { showNotification } from "../ui/index.js";
 import { checkDiscovery } from "../core/discovery-service.js";
-import { citadelColor } from "../core/h3-territory.js";
+import { citadelColor } from "../procedural/index.js";
+import { openCitadelMenu } from "./kingdom.js";
 import {
   setCitadels,
   getCitadels,
@@ -60,7 +61,7 @@ export async function initH3Territory() {
 
     // Load citadels from Firestore castles collection
     const { subscribeToCastles } =
-      await import("../firebase/firebase-service.js");
+      await import("../firebase/index.js");
     subscribeToCastles((castlesMap) => {
       const citadels = Object.entries(castlesMap)
         .map(([id, data]) => ({
@@ -169,7 +170,7 @@ function _updateCitadelMarkers() {
         citadel.lng,
       );
       if (dist <= 50) {
-        if (window.openCitadelMenu) window.openCitadelMenu();
+        if (openCitadelMenu) openCitadelMenu();
       } else {
         showNotification(
           "❌ Get closer to interact with the Citadel!",
@@ -218,7 +219,7 @@ export function _updateTerritoryCanvas() {
 
       // Re-evaluate monsters now that the zones have updated
       setTimeout(async () => {
-        const { loadProceduralMonsters, renderStaticMonsters } = await import('./markers.js');
+        const { loadProceduralMonsters, renderStaticMonsters } = await import('./monster-markers.js');
         loadProceduralMonsters();
         renderStaticMonsters();
       }, 50);
@@ -377,5 +378,3 @@ export function toggleTerritoryCanvas() {
   const isVisible = territoryCanvasLayer._visible;
   territoryCanvasLayer.setVisible(!isVisible);
 }
-
-window.toggleTerritoryCanvas = toggleTerritoryCanvas;
